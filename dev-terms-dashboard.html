@@ -1,0 +1,3752 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>개발 기초 용어 사전 · Dev Terms Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg-0: #0a0a0d;
+    --bg-1: #0f0f13;
+    --bg-2: #14141b;
+    --bg-3: #1a1a23;
+    --bg-4: #232330;
+    --line: #1e1e28;
+    --line-soft: #16161e;
+    --text-0: #ffffff;
+    --text-1: #e8e4dc;
+    --text-2: #a8a8b0;
+    --text-3: #6b6b75;
+    --text-4: #3a3a44;
+    --text-5: #2a2a32;
+    --c-structure: #E8A87C;
+    --c-code: #7CB9E8;
+    --c-async: #A8D5A2;
+    --c-web: #C9A6E4;
+    --c-tools: #F4A460;
+    --c-db: #E87C7C;
+    --c-deploy: #9DD9D2;
+    --c-test: #F0C987;
+    --c-security: #DC7BAA;
+    --c-frontend: #B8B5FF;
+    --c-format: #D8E8A0;
+  }
+  html, body {
+    height: 100%;
+    background: var(--bg-0);
+    color: var(--text-1);
+    font-family: 'Noto Sans KR', 'Inter', -apple-system, sans-serif;
+    font-feature-settings: 'ss01', 'ss02';
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    background:
+      radial-gradient(circle at 20% 0%, rgba(232,168,124,0.04) 0%, transparent 40%),
+      radial-gradient(circle at 80% 100%, rgba(124,185,232,0.03) 0%, transparent 40%),
+      var(--bg-0);
+  }
+
+  /* === Layout === */
+  .app {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    grid-template-rows: 64px 1fr 36px;
+    grid-template-areas:
+      "header header"
+      "sidebar main"
+      "footer footer";
+    height: 100vh;
+  }
+
+  /* === Header === */
+  .header {
+    grid-area: header;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    gap: 24px;
+    background: rgba(15, 15, 19, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 10;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, var(--c-structure), var(--c-web));
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    color: #0a0a0d;
+    font-size: 14px;
+  }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+  .brand-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    color: var(--text-3);
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+  }
+  .brand-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-1);
+    letter-spacing: -0.2px;
+    margin-top: 2px;
+  }
+  .header-divider {
+    width: 1px; height: 28px; background: var(--line);
+  }
+  .search {
+    flex: 1;
+    max-width: 480px;
+    position: relative;
+  }
+  .search input {
+    width: 100%;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    color: var(--text-1);
+    font-family: inherit;
+    font-size: 13px;
+    padding: 9px 14px 9px 36px;
+    border-radius: 8px;
+    outline: none;
+    transition: all 0.2s;
+  }
+  .search input::placeholder { color: var(--text-4); }
+  .search input:focus {
+    border-color: var(--text-3);
+    background: var(--bg-3);
+  }
+  .search svg {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-4);
+    pointer-events: none;
+  }
+  .search-shortcut {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-4);
+    background: var(--bg-3);
+    border: 1px solid var(--line);
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+  .header-stats {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-3);
+  }
+  .stat-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .stat-pill .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--c-async);
+    box-shadow: 0 0 8px rgba(168, 213, 162, 0.6);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  /* === Sidebar === */
+  .sidebar {
+    grid-area: sidebar;
+    border-right: 1px solid var(--line);
+    background: var(--bg-1);
+    overflow-y: auto;
+    padding: 16px 12px;
+  }
+  .sidebar-section-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    color: var(--text-4);
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 8px 12px;
+    margin-bottom: 4px;
+  }
+  .cat-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 10px 12px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    color: var(--text-2);
+    font-family: inherit;
+    font-size: 13px;
+    text-align: left;
+    transition: all 0.15s;
+    margin-bottom: 2px;
+  }
+  .cat-btn:hover { background: var(--bg-2); color: var(--text-1); }
+  .cat-btn.active {
+    background: var(--bg-3);
+    border-color: var(--line);
+    color: var(--text-1);
+  }
+  .cat-btn .cat-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+  .cat-btn.active .cat-dot { transform: scale(1.3); }
+  .cat-btn .cat-label { flex: 1; font-weight: 500; }
+  .cat-btn .cat-count {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: var(--text-4);
+    font-weight: 500;
+  }
+  .cat-btn.active .cat-count { color: var(--text-2); }
+
+  .sidebar-divider {
+    height: 1px;
+    background: var(--line);
+    margin: 16px 4px;
+  }
+
+  .legend {
+    padding: 4px 12px;
+    font-size: 11px;
+    color: var(--text-3);
+    line-height: 1.7;
+  }
+  .legend-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+  }
+  .legend-row span:first-child { color: var(--text-4); }
+  .legend-row span:last-child {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text-2);
+    font-size: 10.5px;
+  }
+
+  /* === Main === */
+  .main {
+    grid-area: main;
+    overflow-y: auto;
+    padding: 24px 28px;
+    position: relative;
+  }
+  .main-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .main-title-block { display: flex; flex-direction: column; gap: 4px; }
+  .main-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+  .main-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--text-0);
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+  }
+  .main-subtitle {
+    font-size: 12px;
+    color: var(--text-3);
+    margin-top: 2px;
+  }
+  .view-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: var(--text-3);
+  }
+  .view-controls strong {
+    color: var(--text-1);
+    font-weight: 500;
+  }
+
+  /* === Term Grid === */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+  }
+  .term-card {
+    background: var(--bg-1);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .term-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 10px;
+    padding: 1px;
+    background: linear-gradient(135deg, var(--card-color, transparent) 0%, transparent 50%);
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.2s;
+    pointer-events: none;
+  }
+  .term-card:hover {
+    background: var(--bg-2);
+    border-color: var(--bg-4);
+    transform: translateY(-2px);
+  }
+  .term-card:hover::before { opacity: 0.6; }
+  .term-card.selected {
+    background: var(--bg-2);
+    border-color: var(--card-color);
+  }
+  .term-card.selected::before { opacity: 1; }
+
+  .term-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    gap: 8px;
+  }
+  .term-card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-0);
+    letter-spacing: -0.2px;
+    line-height: 1.2;
+  }
+  .term-card-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-4);
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+  .term-card-short {
+    font-size: 12px;
+    color: var(--text-2);
+    line-height: 1.5;
+    margin-bottom: 12px;
+    min-height: 36px;
+  }
+  .analogy-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 5px 9px;
+    font-size: 11px;
+    color: var(--card-color);
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+  .analogy-chip::before {
+    content: '≈';
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    opacity: 0.5;
+  }
+  .term-card-tech {
+    border-top: 1px dashed var(--line);
+    padding-top: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: var(--text-3);
+    line-height: 1.5;
+    word-break: break-word;
+  }
+
+  .term-card-detail {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .term-card.selected .term-card-detail {
+    max-height: 800px;
+  }
+  .term-card-detail-inner {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    font-size: 12.5px;
+    line-height: 1.75;
+    color: var(--text-2);
+    white-space: pre-wrap;
+  }
+  .term-card-detail-inner p {
+    margin-bottom: 10px;
+  }
+  .term-card-detail-inner p:last-child { margin-bottom: 0; }
+  .card-everyday {
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--text-1);
+    background: linear-gradient(135deg, rgba(232,168,124,0.1), rgba(168,213,162,0.06));
+    border: 1px dashed rgba(232,168,124,0.4);
+    border-radius: 6px;
+    padding: 8px 10px;
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+
+  /* Category dividers when showing all */
+  .cat-section { margin-bottom: 24px; }
+  .cat-section-title {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-1);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .cat-section-title .pip {
+    width: 10px; height: 10px; border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .cat-section-title .label { letter-spacing: -0.2px; }
+  .cat-section-title .count {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: var(--text-3);
+    font-weight: 500;
+    margin-left: auto;
+  }
+
+  /* Empty state */
+  .empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 20px;
+    color: var(--text-4);
+    text-align: center;
+  }
+  .empty-mono {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--text-3);
+  }
+  .empty-sub {
+    font-size: 11px;
+    color: var(--text-4);
+    margin-top: 6px;
+    letter-spacing: 0.5px;
+  }
+
+  /* === Footer === */
+  .footer {
+    grid-area: footer;
+    border-top: 1px solid var(--line);
+    background: var(--bg-1);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-4);
+    letter-spacing: 0.5px;
+  }
+  .footer-time { color: var(--text-2); }
+  .footer-categories {
+    display: flex;
+    gap: 14px;
+  }
+  .footer-cat-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .footer-cat-mark .pip {
+    width: 6px; height: 6px; border-radius: 1px;
+  }
+
+  /* Scrollbars */
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: var(--bg-3);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: var(--bg-4); }
+
+  /* Responsive smaller monitors */
+  @media (max-width: 1100px) {
+    .grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  }
+  @media (max-width: 850px) {
+    .app { grid-template-columns: 200px 1fr; }
+    .main { padding: 18px 20px; }
+    .header-stats { display: none; }
+  }
+
+  /* Subtle entrance animation on load */
+  .term-card {
+    animation: cardIn 0.4s ease both;
+  }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .highlight {
+    background: rgba(232, 168, 124, 0.18);
+    color: #fff;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+
+  /* === Prompt Forge Mode === */
+  .view { display: none; }
+  .view.active { display: block; }
+
+  .forge-intro {
+    background: var(--bg-1);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+  .forge-intro p {
+    font-size: 12.5px;
+    color: var(--text-2);
+    line-height: 1.7;
+    margin-bottom: 6px;
+  }
+  .forge-intro p:last-child { margin-bottom: 0; }
+  .forge-intro .hint {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: var(--text-4);
+    margin-top: 10px;
+    letter-spacing: 0.4px;
+  }
+
+  .forge-input-block {
+    background: var(--bg-1);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .forge-input-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    color: var(--text-4);
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: block;
+  }
+  .forge-input {
+    width: 100%;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    color: var(--text-1);
+    font-family: inherit;
+    font-size: 13.5px;
+    line-height: 1.7;
+    padding: 14px 16px;
+    border-radius: 10px;
+    outline: none;
+    transition: all 0.2s;
+    resize: vertical;
+    min-height: 120px;
+  }
+  .forge-input::placeholder { color: var(--text-4); white-space: pre-wrap; }
+  .forge-input:focus {
+    border-color: var(--text-3);
+    background: var(--bg-3);
+  }
+  .forge-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .forge-btn {
+    background: linear-gradient(135deg, var(--c-structure), var(--c-web));
+    color: #0a0a0d;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .forge-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(232,168,124,0.25);
+  }
+  .forge-btn-ghost {
+    background: var(--bg-2);
+    color: var(--text-2);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 9px 14px;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .forge-btn-ghost:hover { background: var(--bg-3); color: var(--text-1); }
+  .forge-examples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .forge-example-chip {
+    font-size: 11px;
+    color: var(--text-3);
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 5px 11px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .forge-example-chip:hover {
+    color: var(--text-1);
+    border-color: var(--bg-4);
+    background: var(--bg-3);
+  }
+
+  .forge-result-block {
+    background: var(--bg-1);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 14px;
+  }
+  .forge-result-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .forge-result-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-0);
+    letter-spacing: -0.2px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .forge-result-title .step {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    color: var(--text-4);
+    background: var(--bg-3);
+    border: 1px solid var(--line);
+    padding: 3px 7px;
+    border-radius: 4px;
+    letter-spacing: 1.5px;
+  }
+
+  .forge-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .forge-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 12px;
+    color: var(--text-1);
+  }
+  .forge-chip .chip-pip {
+    width: 8px; height: 8px; border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .forge-chip .chip-analogy {
+    color: var(--text-3);
+    font-size: 11px;
+  }
+  .forge-chip .chip-analogy::before {
+    content: '≈ ';
+    font-family: 'JetBrains Mono', monospace;
+    opacity: 0.6;
+  }
+  .forge-chip .chip-score {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-4);
+    margin-left: 4px;
+  }
+
+  .forge-story {
+    font-size: 13px;
+    color: var(--text-1);
+    line-height: 1.85;
+    background: linear-gradient(135deg, rgba(232,168,124,0.05), rgba(124,185,232,0.04));
+    border: 1px dashed var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .forge-story strong {
+    color: var(--c-structure);
+    font-weight: 600;
+  }
+
+  .forge-prompt-wrap { position: relative; }
+  .forge-prompt {
+    background: var(--bg-0);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px 18px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    line-height: 1.75;
+    color: var(--text-1);
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow-x: auto;
+  }
+  .forge-prompt h3 {
+    color: var(--c-structure);
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-top: 8px;
+    margin-bottom: 4px;
+  }
+  .forge-prompt h3:first-child { margin-top: 0; }
+  .forge-copy {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    color: var(--text-2);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .forge-copy:hover { background: var(--bg-3); color: var(--text-1); }
+  .forge-copy.copied {
+    background: rgba(168, 213, 162, 0.15);
+    color: var(--c-async);
+    border-color: rgba(168, 213, 162, 0.4);
+  }
+
+  .forge-empty {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-4);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+  }
+
+  /* === Code Interpreter Mode === */
+  .interpret-layout {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 1100px) {
+    .interpret-layout { grid-template-columns: 1fr; }
+  }
+
+  .interpret-input {
+    width: 100%;
+    background: var(--bg-0);
+    border: 1px solid var(--line);
+    color: var(--text-1);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    line-height: 1.65;
+    padding: 14px 16px;
+    border-radius: 10px;
+    outline: none;
+    resize: vertical;
+    min-height: 220px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .interpret-input::placeholder { color: var(--text-4); }
+  .interpret-input:focus {
+    border-color: var(--text-3);
+    background: var(--bg-1);
+  }
+
+  .interpret-block {
+    background: var(--bg-1);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 14px;
+  }
+  .interpret-step-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-0);
+    margin-bottom: 12px;
+  }
+  .interpret-step-title .step {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    color: var(--text-4);
+    background: var(--bg-3);
+    border: 1px solid var(--line);
+    padding: 3px 7px;
+    border-radius: 4px;
+    letter-spacing: 1.5px;
+  }
+
+  .stack-chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .stack-chip {
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 11.5px;
+    color: var(--text-1);
+  }
+  .input-type-pill {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, rgba(232,168,124,0.18), rgba(124,185,232,0.12));
+    color: var(--text-0);
+    border: 1px solid rgba(232,168,124,0.3);
+  }
+
+  .chunk-card {
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 10px;
+  }
+  .chunk-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .chunk-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-3);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .chunk-kind {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-4);
+    background: var(--bg-3);
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+  .chunk-code {
+    background: var(--bg-0);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    line-height: 1.55;
+    color: var(--text-2);
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-all;
+    max-height: 180px;
+    overflow-y: auto;
+  }
+  .chunk-summary {
+    margin-top: 10px;
+    font-size: 12.5px;
+    line-height: 1.75;
+    color: var(--text-1);
+  }
+  .chunk-summary p { margin-bottom: 4px; }
+
+  .inline-term {
+    background: rgba(232, 168, 124, 0.12);
+    color: var(--text-0);
+    border-bottom: 1px dashed var(--c-structure);
+    padding: 0 3px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.15s;
+  }
+  .inline-term:hover {
+    background: rgba(232, 168, 124, 0.25);
+    border-bottom-style: solid;
+  }
+  .inline-term.active {
+    background: var(--c-structure);
+    color: #0a0a0d;
+    border-bottom-color: transparent;
+  }
+
+  .term-grid-mini {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .term-grid-mini .inline-term {
+    border: 1px solid var(--line);
+    border-bottom: 1px dashed var(--c-structure);
+    padding: 5px 10px;
+    font-size: 11.5px;
+  }
+
+  /* Right inspector */
+  .inspector {
+    position: sticky;
+    top: 0;
+    background: var(--bg-1);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px;
+    max-height: calc(100vh - 140px);
+    overflow-y: auto;
+  }
+  .inspector-default {
+    text-align: center;
+    color: var(--text-4);
+    font-size: 12px;
+    padding: 30px 10px;
+    line-height: 1.7;
+  }
+  .inspector-default .icon {
+    font-size: 24px;
+    margin-bottom: 10px;
+    opacity: 0.5;
+  }
+  .inspector-color-bar {
+    height: 4px;
+    border-radius: 2px;
+    margin-bottom: 14px;
+  }
+  .inspector-cat {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    color: var(--text-3);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .inspector-term {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-0);
+    margin-bottom: 10px;
+    line-height: 1.25;
+  }
+  .inspector-analogy {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 12px;
+    margin-bottom: 12px;
+  }
+  .inspector-analogy::before {
+    content: '≈';
+    font-family: 'JetBrains Mono', monospace;
+    opacity: 0.6;
+  }
+  .inspector-everyday {
+    background: linear-gradient(135deg, rgba(232,168,124,0.08), rgba(168,213,162,0.06));
+    border: 1px dashed rgba(232,168,124,0.4);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+  }
+  .inspector-everyday-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    color: var(--text-3);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  .inspector-everyday-text {
+    font-size: 12.5px;
+    color: var(--text-1);
+    line-height: 1.55;
+    font-weight: 500;
+  }
+  .inspector-short {
+    font-size: 13px;
+    color: var(--text-1);
+    line-height: 1.55;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .inspector-detail {
+    font-size: 12.5px;
+    color: var(--text-2);
+    line-height: 1.8;
+    white-space: pre-wrap;
+  }
+  .inspector-detail p { margin-bottom: 8px; }
+  .inspector-example {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
+  }
+  .inspector-example-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    color: var(--text-4);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .inspector-example pre {
+    background: var(--bg-0);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--text-1);
+    overflow-x: auto;
+    white-space: pre-wrap;
+  }
+  .inspector-lang {
+    margin-top: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-3);
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+  .inspector-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: transparent;
+    border: none;
+    color: var(--text-3);
+    font-size: 16px;
+    cursor: pointer;
+    line-height: 1;
+  }
+  .inspector-close:hover { color: var(--text-1); }
+
+  .interpret-empty {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-4);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+  }
+
+  /* Gemini 키 입력 박스 */
+  .gemini-key-box {
+    background: linear-gradient(135deg, rgba(162,210,255,0.08), rgba(255,180,162,0.06));
+    border: 1px dashed rgba(162,210,255,0.5);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .gemini-key-box .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-3);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .gemini-key-box .desc {
+    font-size: 12px;
+    color: var(--text-2);
+    line-height: 1.6;
+  }
+  .gemini-key-box a {
+    color: var(--c-code);
+    text-decoration: underline dotted;
+  }
+  .gemini-key-row {
+    display: flex;
+    gap: 8px;
+  }
+  .gemini-key-input {
+    flex: 1;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    color: var(--text-1);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    outline: none;
+  }
+  .gemini-key-input:focus { border-color: var(--text-3); background: var(--bg-3); }
+  .gemini-key-status {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: var(--text-3);
+  }
+  .gemini-key-status.ok { color: var(--c-async); }
+  .gemini-key-status.err { color: var(--c-db); }
+  .gemini-loading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px;
+    background: var(--bg-2);
+    border-radius: 10px;
+    color: var(--text-2);
+    font-size: 12.5px;
+  }
+  .gemini-loading .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--c-code);
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+
+  /* 전체 프로세스 섹션 (STEP 02) */
+  .flow-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .flow-section {
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .flow-section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--c-structure);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .flow-section-list {
+    margin: 0;
+    padding-left: 18px;
+    list-style: '— ';
+  }
+  .flow-section-list li {
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: var(--text-1);
+    margin-bottom: 4px;
+  }
+  .flow-section-list li:last-child { margin-bottom: 0; }
+</style>
+</head>
+<body>
+<!-- 디버깅용: 페이지 어디서 JS가 죽는지 화면 하단 빨간 박스로 표시 -->
+<script>
+window.__pageErrors = [];
+function __showError(msg) {
+  window.__pageErrors.push(msg);
+  var div = document.getElementById('__errOverlay');
+  if (!div) {
+    if (!document.body) { document.addEventListener('DOMContentLoaded', function(){ __showError(msg); }); return; }
+    div = document.createElement('div');
+    div.id = '__errOverlay';
+    div.style.cssText = 'position:fixed; bottom:0; left:0; right:0; background:#7a0000; color:#fff; padding:12px 16px; font-family:monospace; font-size:11px; z-index:99999; max-height:35vh; overflow:auto; white-space:pre-wrap; border-top:2px solid #ff4444;';
+    div.innerHTML = '<button onclick="this.parentNode.remove()" style="float:right; background:#fff; color:#7a0000; border:none; padding:2px 8px; cursor:pointer; font-weight:bold;">닫기</button><strong>JS 오류 발생 — 사장님께 이 메시지를 보여주세요:</strong>';
+    document.body.appendChild(div);
+  }
+  var line = document.createElement('div');
+  line.style.cssText = 'margin-top:6px; padding-top:6px; border-top:1px dashed rgba(255,255,255,0.3);';
+  line.textContent = '[ERROR] ' + msg;
+  div.appendChild(line);
+}
+window.addEventListener('error', function(e) {
+  __showError((e.message || '?') + '  @  ' + (e.filename || '').split('/').pop() + ':' + (e.lineno || '?') + ':' + (e.colno || '?'));
+});
+window.addEventListener('unhandledrejection', function(e) {
+  __showError('Promise 실패: ' + (e.reason && e.reason.message || e.reason || '?'));
+});
+</script>
+<!-- 같은 폴더의 term-extensions.js (102개 신규 용어 + 149개 everyday 매핑) -->
+<script src="term-extensions.js" onerror="__showError('term-extensions.js 파일 로드 실패 — dev-terms-dashboard.html과 같은 폴더에 있는지 확인해 주세요.')"></script>
+<!-- 옵셔널: 개인 Gemini API 키 자동 세팅 (.gitignore 대상, 없어도 동작) -->
+<script src="gemini-key.local.js" onerror="void 0"></script>
+<div class="app">
+  <header class="header">
+    <div class="brand">
+      <div class="brand-mark">∂</div>
+      <div class="brand-text">
+        <span class="brand-eyebrow">Developer Glossary</span>
+        <span class="brand-title">개발 기초 용어 완전 정복</span>
+      </div>
+    </div>
+    <div class="header-divider"></div>
+    <div class="search">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="text" id="searchInput" placeholder="용어, 비유, 기술 스택 검색…" autocomplete="off">
+      <span class="search-shortcut">/</span>
+    </div>
+    <div class="header-stats">
+      <div class="stat-pill"><span class="dot"></span><span>Live · Read mode</span></div>
+      <div class="stat-pill" id="termCount">47 terms · 6 categories</div>
+    </div>
+  </header>
+
+  <aside class="sidebar">
+    <div class="sidebar-section-title">Mode</div>
+    <button class="mode-btn cat-btn active" data-mode="dictionary">
+      <div class="cat-dot" style="background: linear-gradient(135deg, var(--c-structure), var(--c-code));"></div>
+      <span class="cat-label">용어 사전</span>
+      <span class="cat-count">📖</span>
+    </button>
+    <button class="mode-btn cat-btn" data-mode="interpret">
+      <div class="cat-dot" style="background: linear-gradient(135deg, var(--c-web), var(--c-async));"></div>
+      <span class="cat-label">코드 해석기</span>
+      <span class="cat-count">🔍</span>
+    </button>
+
+    <div class="sidebar-divider"></div>
+
+    <div class="sidebar-section-title">Categories</div>
+    <button class="cat-btn active" data-cat="all">
+      <div class="cat-dot" style="background: linear-gradient(135deg, var(--c-structure), var(--c-web));"></div>
+      <span class="cat-label">전체 보기</span>
+      <span class="cat-count">149</span>
+    </button>
+    <button class="cat-btn" data-cat="structure">
+      <div class="cat-dot" style="background: var(--c-structure);"></div>
+      <span class="cat-label">구조 / 환경</span>
+      <span class="cat-count">18</span>
+    </button>
+    <button class="cat-btn" data-cat="code">
+      <div class="cat-dot" style="background: var(--c-code);"></div>
+      <span class="cat-label">코드 기본</span>
+      <span class="cat-count">22</span>
+    </button>
+    <button class="cat-btn" data-cat="async">
+      <div class="cat-dot" style="background: var(--c-async);"></div>
+      <span class="cat-label">실행 흐름</span>
+      <span class="cat-count">14</span>
+    </button>
+    <button class="cat-btn" data-cat="web">
+      <div class="cat-dot" style="background: var(--c-web);"></div>
+      <span class="cat-label">웹 / 네트워크</span>
+      <span class="cat-count">22</span>
+    </button>
+    <button class="cat-btn" data-cat="tools">
+      <div class="cat-dot" style="background: var(--c-tools);"></div>
+      <span class="cat-label">개발 도구</span>
+      <span class="cat-count">22</span>
+    </button>
+    <button class="cat-btn" data-cat="db">
+      <div class="cat-dot" style="background: var(--c-db);"></div>
+      <span class="cat-label">데이터베이스</span>
+      <span class="cat-count">14</span>
+    </button>
+    <button class="cat-btn" data-cat="deploy">
+      <div class="cat-dot" style="background: var(--c-deploy);"></div>
+      <span class="cat-label">배포 / 운영</span>
+      <span class="cat-count">6</span>
+    </button>
+    <button class="cat-btn" data-cat="test">
+      <div class="cat-dot" style="background: var(--c-test);"></div>
+      <span class="cat-label">테스트</span>
+      <span class="cat-count">5</span>
+    </button>
+    <button class="cat-btn" data-cat="security">
+      <div class="cat-dot" style="background: var(--c-security);"></div>
+      <span class="cat-label">보안</span>
+      <span class="cat-count">10</span>
+    </button>
+    <button class="cat-btn" data-cat="frontend">
+      <div class="cat-dot" style="background: var(--c-frontend);"></div>
+      <span class="cat-label">프론트 심화</span>
+      <span class="cat-count">8</span>
+    </button>
+    <button class="cat-btn" data-cat="format">
+      <div class="cat-dot" style="background: var(--c-format);"></div>
+      <span class="cat-label">데이터 형식</span>
+      <span class="cat-count">8</span>
+    </button>
+
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-section-title">Reading Tip</div>
+    <div class="legend">
+      <div class="legend-row"><span>카드 클릭</span><span>· 상세 펼침</span></div>
+      <div class="legend-row"><span>검색</span><span>/ 키</span></div>
+      <div class="legend-row"><span>닫기</span><span>ESC</span></div>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <div class="view active" id="viewDictionary">
+      <div class="main-header">
+        <div class="main-title-block">
+          <span class="main-eyebrow" id="mainEyebrow">All Categories</span>
+          <h1 class="main-title" id="mainTitle">개발 용어 한눈에 보기</h1>
+          <div class="main-subtitle" id="mainSubtitle">비유로 이해하는 개발 기초 — 모니터에 띄워두고 필요할 때 펼쳐 보세요</div>
+        </div>
+        <div class="view-controls">
+          <span>Showing</span>
+          <strong id="visibleCount">47</strong>
+          <span>of 47</span>
+        </div>
+      </div>
+      <div id="content"></div>
+    </div>
+
+    <div class="view" id="viewInterpreter">
+      <div class="main-header">
+        <div class="main-title-block">
+          <span class="main-eyebrow">Code Interpreter</span>
+          <h1 class="main-title">코드 해석기</h1>
+          <div class="main-subtitle">클로드가 보낸 코드/diff/패치를 붙여넣으면 사용된 기술과 단계별 동작을 한국어로 풀어드려요. 설명 안의 용어는 누르면 우측에 비유 정의가 펼쳐집니다.</div>
+        </div>
+      </div>
+
+      <div class="interpret-layout">
+        <div class="interpret-main-col">
+          <div class="forge-input-block">
+            <label class="forge-input-label" for="interpretInput">코드/diff/패치 붙여넣기</label>
+            <textarea id="interpretInput" class="interpret-input" placeholder="예시) Update(...) 형식 diff, HTML/JS/CSS 코드, JSON 응답, SQL 쿼리 등 무엇이든 붙여넣으세요. 분석은 100% 로컬 키워드 매칭이라 LLM 호출 없이 즉시 처리됩니다."></textarea>
+            <div class="forge-actions">
+              <button class="forge-btn" id="interpretRun">🔍 해석하기</button>
+              <button class="forge-btn-ghost" id="interpretClear">지우기</button>
+              <button class="forge-btn-ghost" id="interpretSample">샘플 넣기</button>
+            </div>
+          </div>
+
+          <div id="interpretResult">
+            <div class="interpret-empty">$ 코드를 붙여넣고 🔍 버튼을 눌러주세요.</div>
+          </div>
+        </div>
+
+        <aside class="inspector" id="inspector">
+          <div class="inspector-default">
+            <div class="icon">📖</div>
+            결과에 표시된 <strong style="color:var(--text-2)">밑줄 친 용어</strong>를 클릭하면<br>여기에 비유와 정의가 펼쳐져요.
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-time" id="footerTime">2025</div>
+    <div class="footer-categories">
+      <span class="footer-cat-mark"><span class="pip" style="background:var(--c-structure)"></span>구조</span>
+      <span class="footer-cat-mark"><span class="pip" style="background:var(--c-code)"></span>코드</span>
+      <span class="footer-cat-mark"><span class="pip" style="background:var(--c-async)"></span>실행</span>
+      <span class="footer-cat-mark"><span class="pip" style="background:var(--c-web)"></span>웹</span>
+      <span class="footer-cat-mark"><span class="pip" style="background:var(--c-tools)"></span>도구</span>
+      <span class="footer-cat-mark"><span class="pip" style="background:var(--c-db)"></span>DB</span>
+      <span class="footer-cat-mark"><span class="pip" style="background:var(--c-deploy)"></span>배포</span>
+      <span class="footer-cat-mark"><span class="pip" style="background:var(--c-test)"></span>테스트</span>
+      <span class="footer-cat-mark"><span class="pip" style="background:var(--c-security)"></span>보안</span>
+      <span class="footer-cat-mark"><span class="pip" style="background:var(--c-frontend)"></span>프론트</span>
+      <span class="footer-cat-mark"><span class="pip" style="background:var(--c-format)"></span>형식</span>
+    </div>
+    <div>v1.0 · ESC clear · / search</div>
+  </footer>
+</div>
+
+<script>
+const categories = [
+  {
+    id: "structure",
+    label: "구조 / 환경",
+    color: "var(--c-structure)",
+    terms: [
+      {
+        term: "프론트엔드", short: "사용자 눈에 보이는 화면", analogy: "식당의 홀",
+        detail: "당신이 식당에 들어갔을 때 보이는 모든 것 — 테이블, 메뉴판, 인테리어, 직원의 유니폼. 손님(사용자)이 직접 보고, 만지고, 주문하는 공간.\n\n웹사이트에서는 버튼, 글씨, 이미지, 레이아웃 전부 다 프론트엔드야. 네가 쿠팡에서 상품을 클릭하고 장바구니에 담는 그 화면.",
+        lang: "HTML / CSS / JavaScript, React, Vue"
+      },
+      {
+        term: "백엔드", short: "서버·데이터 처리", analogy: "식당의 주방",
+        detail: "손님은 주방에 못 들어가지. 그런데 주방에서 음식이 만들어지고, 재료가 관리되고, 요리사들이 일해.\n\n백엔드도 마찬가지야. 사용자 눈엔 안 보이지만 — 로그인 처리, 결제 계산, 데이터 저장 — 실제 중요한 일은 전부 백엔드에서 일어나.\n\n네가 스마트스토어에서 주문이 들어왔을 때 자동으로 재고가 줄어드는 것, 그게 백엔드가 하는 일이야.",
+        lang: "Node.js, Python, Java, Spring"
+      },
+      {
+        term: "데이터베이스 (DB)", short: "데이터를 저장하는 곳", analogy: "창고",
+        detail: "식당으로 치면 식재료 창고야. 쌀은 쌀 칸, 고기는 고기 칸 — 정해진 위치에 보관돼 있고 필요할 때 꺼내 쓰지.\n\n회원 정보, 주문 내역, 상품 목록 같은 데이터가 전부 여기 저장돼.\n\n그냥 파일에 저장하면 안 되냐고? 창고 없이 마당에 재료 던져두면 찾을 때 어떻게 돼? 그게 DB 없는 상태야.",
+        lang: "MySQL, PostgreSQL, MongoDB, Redis"
+      },
+      {
+        term: "서버", short: "요청을 받아 처리하는 컴퓨터", analogy: "항상 켜져 있는 직원",
+        detail: "24시간 가게 안에 서 있는 직원이야. 손님이 \"이거 주세요\" 하면 바로 반응하지.\n\n네 컴퓨터는 퇴근하면 꺼지잖아. 서버는 절대 안 꺼져. 밤 3시에 누군가 쿠팡 앱 켜도 상품 목록이 나오는 이유야.\n\nAWS, 네이버 클라우드 같은 데서 서버를 빌려 쓰는 거야. 직원을 직접 고용하냐, 파견 직원을 쓰냐 차이.",
+        lang: "AWS EC2, Vercel, Cloudflare"
+      },
+      {
+        term: "클라이언트", short: "요청을 보내는 쪽", analogy: "손님",
+        detail: "서버(직원)한테 요청하는 쪽이 클라이언트야. 주로 브라우저나 앱이 클라이언트 역할을 해.\n\n네가 크롬에서 네이버를 켜면 — 크롬이 클라이언트, 네이버 서버가 서버.\n\n앱 개발할 때 \"클라이언트 사이드에서 처리한다\"는 말은 서버한테 물어보지 않고 네 폰 안에서 다 해결한다는 뜻이야.",
+        lang: "Browser, iOS App, Android App"
+      },
+      {
+        term: "API", short: "서버와 클라이언트가 대화하는 규칙", analogy: "주문서 양식",
+        detail: "식당마다 주문서 양식이 있어. \"테이블 번호, 메뉴 이름, 수량\" — 이 양식대로 써야 주방에서 알아들어.\n\nAPI도 똑같아. 서버한테 뭔가 요청할 때 \"이런 형식으로 보내야 해\"라는 규칙이 API야.\n\n예를 들어 CJ대한통운 DX API — 운송장 번호 조회할 때 \"이 주소로, 이 형식으로 보내라\"는 규칙이 정해져 있어.",
+        lang: "REST API, GraphQL, Webhook"
+      },
+      {
+        term: "로컬", short: "내 컴퓨터 환경", analogy: "집에서 혼자 연습",
+        detail: "공연하기 전에 집에서 연습하잖아. 관객 없이, 실수해도 상관없이.\n\n로컬 환경이 딱 그거야. 인터넷에 아직 안 올라간, 내 컴퓨터 안에서만 돌아가는 개발 상태.\n\nlocalhost:3000 같은 주소가 로컬 환경 주소야. 이 주소는 너만 볼 수 있고 외부에선 아무도 못 들어와.",
+        lang: "localhost"
+      },
+      {
+        term: "배포 (Deploy)", short: "만든 걸 실제 서비스에 올리는 것", analogy: "가게 오픈",
+        detail: "집에서 요리 연습을 다 했어. 이제 진짜 식당 문을 여는 게 배포야.\n\n그 순간부터 전 세계 사람들이 접속할 수 있어. 로컬에서 잘 됐는데 배포하면 안 되는 경우가 있어 — 집에서 연습할 때랑 실전이 다르니까.\n\n\"배포 나갔는데 터졌다\"는 표현, 개발자들이 자주 쓰는 말이야.",
+        lang: "Vercel, AWS, GitHub Actions"
+      },
+      {
+        term: "환경변수 (.env)", short: "외부에 숨겨야 할 설정값", analogy: "금고 비밀번호",
+        detail: "API 키, DB 비밀번호, 서버 주소 같은 것들은 코드에 직접 쓰면 안 돼. 깃헙에 올리는 순간 누구나 볼 수 있으니까.\n\n.env 파일에 따로 보관해. 이 파일만 절대 깃헙에 올리지 않아.\n\nNaver Commerce API 시크릿 키 같은 거 — 그게 환경변수로 관리해야 하는 거야. 코드에 직접 박으면 위험해.",
+        lang: ".env, dotenv"
+      },
+      {
+        term: "도커 (Docker)", aliases: ["Docker", "도커", "컨테이너", "container"],
+        triggers: ["docker", "Dockerfile", "docker-compose", "container", "image", "docker run", "docker build"],
+        short: "앱을 통째로 담는 컨테이너", analogy: "이삿짐 박스",
+        detail: "도커는 네 프로그램을 관련된 모든 짐(코드, 설정, 라이브러리 버전 등)이랑 같이 박스 하나에 통째로 담아두는 도구야.\n\n예를 들어 네가 CJ 자동화 스크립트를 만들었는데, 네 노트북에선 잘 돌아가는데 다른 컴퓨터에선 'Node 버전이 다르다, 라이브러리가 없다' 하면서 안 돌아가잖아. 도커는 이걸 막아주는 이삿짐 박스라고 보면 돼.\n\n박스 안에 Node, 코드, 환경변수, OS까지 다 넣어놨으니까 어디 가져가도 박스만 풀면 똑같이 돌아가. AWS 서버든 네이버 클라우드든 이사 가는 즉시 작동하는 거지.",
+        example: "docker build -t cj-bot .\ndocker run -d cj-bot",
+        lang: "Docker, 인프라"
+      },
+      {
+        term: "CDN (콘텐츠 전송 네트워크)", aliases: ["CDN", "Content Delivery Network", "콘텐츠 전송망"],
+        triggers: ["CDN", "Cloudflare", "cdn.", "edge", "akamai", "cloudfront"],
+        short: "전국 곳곳의 짐 보관소", analogy: "전국 택배 거점",
+        detail: "CDN은 네 사이트 이미지·동영상·파일을 전 세계 여러 곳에 미리 복사해놓고, 사용자랑 가장 가까운 데서 보내주는 시스템이야.\n\n예를 들어 네 스마트스토어 상품 이미지가 서울 서버에만 있으면, 부산 손님은 좀 느리고 미국 손님은 더 느려. CDN 쓰면 부산 거점·LA 거점에 미리 사진을 깔아두니까 어디서든 빠르게 뜬다.\n\nCJ 택배가 전국에 허브를 깔아두고 가까운 데서 배송 보내는 거랑 똑같아. Cloudflare, AWS CloudFront 같은 게 대표적인 CDN이야. 영상편집 결과물 같은 무거운 파일도 CDN 태우면 클릭하자마자 재생되는 느낌으로 빨라져.",
+        example: "<img src=\"https://cdn.kojon.co.kr/product/123.jpg\">",
+        lang: "인프라, 웹"
+      },
+      {
+        term: "도메인 / DNS", aliases: ["domain", "DNS", "도메인", "네임서버", "nameserver"],
+        triggers: ["DNS", "domain", "nslookup", "A record", "CNAME", "TXT record", "도메인"],
+        short: "주소 → IP 변환 전화번호부", analogy: "전화번호부",
+        detail: "도메인은 'kojon.co.kr' 같은 사람이 외우기 쉬운 주소고, DNS는 그걸 컴퓨터가 알아듣는 IP 숫자(예: 123.45.67.89)로 바꿔주는 전화번호부야.\n\n네가 브라우저에 'smartstore.naver.com' 치면, 컴퓨터는 DNS한테 '얘 전화번호가 뭐야?'라고 물어보고, DNS가 IP 알려주면 그때야 그 서버에 접속하는 거지.\n\n옛날에 전화번호부 책 펴서 '김철수 번호 뭐지?' 찾던 거랑 똑같아. 네가 새로 도메인 사면 DNS에 '이 주소는 이 IP로 연결해' 등록해야 사람들이 찾아올 수 있어. 카페24나 가비아에서 도메인 사면 DNS 설정 화면이 있는데, 거기서 A레코드·CNAME 같은 거 만지는 게 그 작업이야.",
+        example: "nslookup smartstore.naver.com",
+        lang: "네트워크, 인프라"
+      },
+      {
+        term: "포트 (Port)", aliases: ["port", "포트번호", "TCP port"],
+        triggers: ["port", ":80", ":443", ":3000", ":8080", "listen", "EADDRINUSE"],
+        short: "서버 건물의 출입구 번호", analogy: "건물 호수",
+        detail: "포트는 서버 컴퓨터 한 대 안에 여러 프로그램이 동시에 돌아갈 때, 각각 어느 문으로 들어가야 할지 알려주는 '호수 번호'야.\n\nIP가 건물 주소라면 포트는 그 건물 안의 호수 번호. 같은 건물(서버)에 1층은 웹사이트(80), 2층은 API(3000), 3층은 DB(5432) 이렇게 나눠서 살고 있는 거지.\n\n네이버 톡톡 봇 서버를 3000번 포트로 띄우고, CJ 자동화 스크립트는 4000번 포트로 띄우면 둘 다 한 노트북에서 안 부딪치고 돌아가. 'EADDRINUSE' 에러 뜨면 그 호수에 이미 누가 들어와 있다는 뜻이야 — 다른 번호 쓰거나 기존 거 끄면 돼.",
+        example: "app.listen(3000, () => console.log('포트 3000번 대기 중'))",
+        lang: "네트워크, Node.js"
+      },
+      {
+        term: "캐시 (Cache)", aliases: ["cache", "캐싱", "caching", "임시 저장"],
+        triggers: ["cache", "Cache-Control", "Redis", "memcache", "localStorage", "sessionStorage"],
+        short: "자주 쓰는 거 가까이 보관", analogy: "책상 위 자주 쓰는 펜",
+        detail: "캐시는 자주 쓰는 데이터를 빠르게 꺼낼 수 있는 곳에 임시로 베껴둬서, 매번 멀리까지 가져오지 않게 하는 거야.\n\n예를 들어 네가 1688에서 환율을 가져오는데, 매번 API 호출하면 느리고 호출 한도도 까먹잖아. 그래서 한 번 받아온 환율을 5분간 노트북 메모리에 저장해두고, 그 5분 안에는 거기서 꺼내 쓰는 거지.\n\n책상 서랍 안쪽 깊숙이 있는 펜 매번 꺼내 쓰지 말고, 책상 위에 자주 쓰는 펜 하나 올려두는 거랑 같아. 브라우저가 사진을 한 번 받으면 다음번엔 안 받고 컴퓨터에 저장된 거 보여주는 것도 캐시고, Redis 같은 별도 캐시 서버 쓰는 것도 캐시야.",
+        example: "const cache = new Map()\nif (!cache.has('rate')) cache.set('rate', await fetchRate())\nreturn cache.get('rate')",
+        lang: "Node.js, 성능"
+      },
+      {
+        term: "SSL / TLS / HTTPS (인증서)", aliases: ["SSL", "TLS", "HTTPS", "인증서", "certificate", "보안 통신"],
+        triggers: ["https://", "SSL", "TLS", "certificate", "Let's Encrypt", "HTTPS", "cert"],
+        short: "암호화된 통신", analogy: "밀봉 봉투",
+        detail: "HTTPS는 너랑 사이트 사이 통신을 암호로 잠가서, 중간에 누가 훔쳐봐도 못 알아보게 하는 기술이야. SSL/TLS는 그걸 가능하게 해주는 자물쇠 규격.\n\n옛날엔 일반 우편처럼 누구나 뜯어볼 수 있었는데(HTTP), 지금은 밀봉 봉투에 넣고 봉인 도장 찍어서 보내(HTTPS). 네가 토스에 로그인할 때 비밀번호가 그냥 평문으로 가면 와이파이 옆 사람이 다 볼 수 있는데, HTTPS 덕에 못 보는 거지.\n\n그 봉투에 찍힌 도장이 'SSL 인증서'야. Let's Encrypt 같은 데서 무료로 발급받을 수 있고, 카페24·가비아에서도 클릭 한 번으로 붙여줘. 주소창에 자물쇠 아이콘 뜨는 게 인증서 잘 붙었다는 뜻이야.",
+        example: "https://smartstore.naver.com  (자물쇠 아이콘 표시)",
+        lang: "네트워크, 보안"
+      },
+      {
+        term: "호스팅 (Hosting)", aliases: ["hosting", "호스팅", "서버 호스팅", "웹호스팅"],
+        triggers: ["hosting", "AWS", "Vercel", "Netlify", "카페24", "가비아", "cloudflare pages"],
+        short: "서버 빌려 쓰기", analogy: "사무실 임대",
+        detail: "호스팅은 네 사이트나 프로그램을 24시간 켜놓을 컴퓨터를 회사한테 빌리는 거야.\n\n네가 직접 노트북을 24시간 켜놓고 인터넷에 연결해서 서버로 쓸 수도 있긴 한데, 정전 한 번 나면 사이트 다 죽고 전기세도 무섭잖아. 그래서 AWS, Vercel, 카페24 같은 데 월 얼마씩 내고 '이 컴퓨터 좀 빌려줘' 하는 거지.\n\n사업할 때 매장을 직접 짓냐, 임대 사무실 빌리냐 차이랑 똑같아. 스마트스토어 운영용 자동화 스크립트를 24시간 돌리고 싶으면 AWS EC2나 네이버 클라우드 서버 빌리는 게 호스팅이고, 영상편집 포트폴리오 사이트만 띄우려면 Vercel·Netlify 같은 무료 호스팅으로도 충분해.",
+        example: "vercel deploy  →  https://kojon.vercel.app 자동 발급",
+        lang: "인프라"
+      },
+      {
+        term: "스케줄러 (Cron / Task Scheduler)", aliases: ["cron", "scheduler", "스케줄러", "예약 작업", "Task Scheduler", "node-cron"],
+        triggers: ["cron", "schedule", "node-cron", "setInterval", "Task Scheduler", "0 0 * * *"],
+        short: "정해진 시간에 자동 실행", analogy: "알람 시계",
+        detail: "스케줄러는 '매일 새벽 3시에 이거 실행해' 같은 예약을 걸어두면, 그 시간이 되면 자동으로 프로그램을 돌려주는 거야.\n\n네가 매일 아침 9시에 CJ 발주 엑셀을 만들어야 한다면, 매일 손으로 스크립트 돌리는 건 귀찮잖아. cron이나 Windows 작업 스케줄러에 '오전 9시에 make_excel.js 실행' 등록해두면 알아서 돌아가.\n\n알람 시계 맞춰놓으면 매일 같은 시간에 울리는 거랑 같아. Linux에선 cron, Windows에선 작업 스케줄러, Node.js 안에서는 node-cron 라이브러리. '0 9 * * *' 같이 생긴 암호 같은 표기는 '매일 9시 0분'이라는 뜻이야 — 분/시/일/월/요일 순서.",
+        example: "// node-cron: 매일 오전 9시\ncron.schedule('0 9 * * *', () => makeCjExcel())",
+        lang: "Node.js, 운영"
+      },
+      {
+        term: "가상머신 (VM)", aliases: ["VM", "Virtual Machine", "가상머신", "VirtualBox", "VMware"],
+        triggers: ["VM", "VirtualBox", "VMware", "Hyper-V", "가상머신", "EC2", "virtual machine"],
+        short: "컴퓨터 안의 컴퓨터", analogy: "건물 안 셰어하우스",
+        detail: "가상머신(VM)은 진짜 컴퓨터 한 대를 쪼개서 그 안에 또 다른 컴퓨터를 흉내 내는 거야. Windows 노트북 안에 리눅스 컴퓨터를 또 하나 켜놓을 수 있어.\n\n예를 들어 네 노트북은 Windows인데, 1688 크롤링 스크립트는 리눅스에서 더 잘 돌아간다 치면, VirtualBox로 리눅스 VM 만들어서 그 안에서만 돌리면 돼. 본체는 그대로고, VM이 망가져도 진짜 컴퓨터엔 영향 없고.\n\n큰 건물 안에 셰어하우스 여러 채 만들어서 각각 따로 사는 거랑 비슷해. AWS EC2도 사실 거대한 서버 컴퓨터에서 가상머신 한 칸 빌려주는 거고, 도커보다 훨씬 무겁지만 OS 자체를 통째로 격리하니까 안전하게 실험할 때 유용해.",
+        example: "// AWS EC2 인스턴스 = 가상머신 한 대\n// VirtualBox에서 Ubuntu VM 생성",
+        lang: "인프라, 가상화"
+      }
+    ]
+  },
+  {
+    id: "code",
+    label: "코드 기본",
+    color: "var(--c-code)",
+    terms: [
+      {
+        term: "변수", short: "값을 담는 그릇", analogy: "이름표 붙은 박스",
+        detail: "\"사과\"라고 이름표 붙은 박스 안에 사과를 넣어. 나중에 그 박스를 열면 사과가 나오지.\n\n변수도 똑같아. name = \"현준\" 이라고 하면 name이라는 박스 안에 \"현준\"이 들어간 거야.\n\n박스 내용물은 바꿀 수 있어 (let). 절대 못 바꾸게 봉인할 수도 있어 (const). 이름표가 없으면 나중에 어디 뭐가 있는지 모르겠지.",
+        lang: "let name = '현준' / const price = 10000"
+      },
+      {
+        term: "함수", short: "특정 동작을 묶어둔 것", analogy: "레시피 한 장",
+        detail: "\"김치찌개 레시피\"에는 순서대로 동작이 적혀 있잖아. 재료만 넣으면 항상 같은 방식으로 결과가 나와.\n\n함수도 마찬가지야. \"이 함수 실행해\" 하면 안에 적힌 동작들이 순서대로 실행돼.\n\n같은 동작을 여러 번 쓸 때 함수로 만들어두면 — 레시피 한 장으로 1000번 요리하는 것처럼 — 코드를 반복 안 써도 돼.",
+        lang: "function cook(재료) { return 결과 }"
+      },
+      {
+        term: "클래스", short: "비슷한 것들의 설계도", analogy: "붕어빵 틀",
+        detail: "붕어빵 틀은 그 자체로는 아무것도 아니야. 반죽을 넣어야 붕어빵이 나오지.\n\n클래스도 설계도야. \"사람\" 클래스를 만들면 이름, 나이, 인사하기() 같은 공통 구조를 정의해.\n\n이 설계도로 \"현준\", \"민지\", \"지수\" 여러 사람 객체를 찍어낼 수 있어. 틀 하나로 붕어빵 100개 굽는 것처럼.",
+        lang: "class Person { constructor(name) {...} }"
+      },
+      {
+        term: "객체 (Object)", short: "클래스로 만든 실제 결과물", analogy: "틀로 찍은 붕어빵",
+        detail: "붕어빵 틀(클래스)로 찍어낸 실제 붕어빵이 객체야.\n\n{ name: '현준', age: 24, job: '사장' } — 이게 객체야. 중괄호 안에 키:값 형태로 데이터가 담겨 있어.\n\n객체들은 각자 다른 내용물을 가질 수 있어. 팥 붕어빵, 크림 붕어빵 — 같은 틀에서 나왔지만 내용이 달라.",
+        lang: "const me = { name: '현준', age: 24 }"
+      },
+      {
+        term: "조건문 (if)", short: "상황에 따라 다르게 실행", analogy: "비 오면 우산 챙겨",
+        detail: "\"비가 오면 우산 챙겨. 안 오면 그냥 나가.\" — 조건에 따라 행동이 달라지잖아.\n\n코드에서도 똑같이 써. \"로그인 했으면 마이페이지 보여줘. 안 했으면 로그인 페이지로 보내.\"\n\nelse if로 조건을 여러 개 달 수 있어. \"비 오면 우산, 흐리면 바람막이, 맑으면 그냥\" 처럼.",
+        lang: "if (로그인) { ... } else { ... }"
+      },
+      {
+        term: "반복문 (for/while)", short: "같은 걸 반복 실행", analogy: "엑셀 자동채우기",
+        detail: "100개 셀에 1~100 번호 채울 때 하나씩 입력 안 하잖아. 자동채우기 써.\n\nfor문이 딱 그거야. \"상품 100개를 화면에 출력해\" — 하나씩 100번 코드 쓸 필요 없이 반복문 하나면 끝.\n\n쿠팡 주문 목록 가져올 때 주문들을 하나씩 처리하는 것 — 다 반복문으로 돌아가.",
+        lang: "for (let i=0; i<100; i++) { ... }"
+      },
+      {
+        term: "배열 (Array)", short: "순서 있는 목록", analogy: "번호 매긴 줄",
+        detail: "줄 세우기야. 1번, 2번, 3번 — 순서가 있어.\n\n['사과', '배', '감'] — 이게 배열이야. 0번이 사과, 1번이 배, 2번이 감.\n\n쇼핑몰 카테고리 목록, 주문 상품 리스트, 이미지 URL 모음 — 순서 있는 여러 개의 데이터는 다 배열에 담아.",
+        lang: "const items = ['사과', '배', '감']"
+      },
+      {
+        term: "null / undefined", short: "값이 없음", analogy: "빈 박스 vs 박스가 없음",
+        detail: "null은 \"박스는 있는데 비어 있어.\" 일부러 비워둔 거야.\n\nundefined는 \"그 박스 자체가 없어.\" 선언도 안 된 상태.\n\n예를 들어 회원 프로필에서 전화번호를 아직 안 입력했으면 null. 전화번호 항목 자체가 없는 거라면 undefined.",
+        lang: "let phone = null vs let phone (undefined)"
+      },
+      {
+        term: "return", short: "함수가 결과를 돌려주는 것", analogy: "주문한 음식 가져다주기",
+        detail: "주방(함수)에 \"김치찌개 만들어줘\" 요청했잖아. 만들고 나면 테이블로 가져다줘야 먹을 수 있지.\n\nreturn이 그 순간이야. 함수가 결과를 호출한 쪽으로 돌려주는 것.\n\nreturn 없으면 주방에서 요리했는데 아무도 안 가져다줘 — 결과를 사용할 수가 없어.",
+        lang: "function add(a,b) { return a + b }"
+      },
+      {
+        term: "스코프 (Scope)", aliases: ["scope", "유효범위", "변수 범위"],
+        triggers: ["scope", "스코프", "let", "const", "var", "block scope", "function scope"],
+        short: "변수가 살 수 있는 영역", analogy: "방마다 따로 사는 가족",
+        detail: "스코프는 변수가 통하는 영역이야. 같은 집이라도 안방 물건은 안방에서만 쓰고, 거실 물건은 거실에서만 쓰는 거지.\n\n자바스크립트에서는 `{ }` 중괄호 블록이 한 방이라고 생각하면 돼. `let`이나 `const`로 만든 변수는 그 블록 안에서만 살아있어. 함수 안에서 만든 변수는 함수 밖에선 안 보여.\n\n스토어자동화 코드에서 주문 처리 함수 안에 `const orderId`를 만들면, 그 함수 밖에선 그 `orderId`를 못 써. 이게 좋은 거야 — 안 그러면 변수들이 서로 엉켜서 버그 천지가 돼.",
+        example: "function 주문처리() {\n  const id = 'A123'; // 이 함수 안에서만 살아있음\n}\nconsole.log(id); // 에러! 밖에선 안 보임",
+        lang: "JavaScript"
+      },
+      {
+        term: "클로저 (Closure)", aliases: ["closure", "폐쇄함수"],
+        triggers: ["closure", "클로저", "lexical scope", "내부 함수"],
+        short: "함수가 자기 태어난 방을 기억함", analogy: "도시락 싸들고 외출",
+        detail: "클로저는 함수가 만들어진 환경(주변 변수들)을 기억하고 다니는 현상이야. 도시락을 싸서 회사로 출근해도 집밥을 먹을 수 있는 거랑 똑같아.\n\n함수 안에 또 함수를 만들면, 안쪽 함수는 바깥 함수의 변수를 계속 기억해. 바깥 함수가 끝나도 그 기억은 안 사라져.\n\n예를 들어 카운터를 만들 때 `count` 변수를 함수로 감싸두면, 외부에서 직접 못 건드리고 오로지 그 함수를 통해서만 건드릴 수 있어. 비밀 금고 같은 거야. 1688 API 토큰을 안전하게 가둬둘 때도 자주 써.",
+        example: "function 카운터() {\n  let n = 0;\n  return () => ++n; // n을 기억함\n}\nconst c = 카운터();\nc(); // 1\nc(); // 2",
+        lang: "JavaScript"
+      },
+      {
+        term: "호이스팅 (Hoisting)", aliases: ["hoisting", "끌어올림"],
+        triggers: ["hoisting", "호이스팅", "변수 끌어올림", "var", "function declaration"],
+        short: "선언이 위로 끌려 올라감", analogy: "이삿짐 미리 풀어놓기",
+        detail: "호이스팅은 자바스크립트가 코드를 실행하기 전에 변수와 함수 선언을 미리 위로 끌어올려 두는 동작이야. 이삿짐을 새 집에 넣기 전에 \"여기 침대 둘 자리\" 하고 미리 자리를 잡아두는 느낌이지.\n\n근데 끌어올려지는 건 \"선언\"뿐이고 \"값\"은 안 따라와. `var`는 끌려 올라가서 `undefined`로 미리 깔리고, `let/const`는 자리는 잡되 값을 넣기 전엔 못 쓰게 막아 (TDZ).\n\n그래서 요즘은 그냥 `const`/`let`만 쓰고 변수는 쓰기 직전에 선언해. 헷갈리는 일이 줄어들어.",
+        example: "console.log(x); // undefined (호이스팅됨)\nvar x = 10;\n\nconsole.log(y); // 에러!\nlet y = 20;",
+        lang: "JavaScript"
+      },
+      {
+        term: "타입 (Type) / TypeScript", aliases: ["type", "타입", "TypeScript", "TS", "타입스크립트"],
+        triggers: ["type", "TypeScript", ".ts", "타입", "interface", "type annotation"],
+        short: "값의 종류를 정해두는 약속", analogy: "택배 송장 라벨",
+        detail: "타입은 값이 어떤 종류인지 적어두는 라벨이야. 택배 박스에 \"깨지기 쉬움\", \"냉장 보관\" 라벨 붙여두면 다루는 사람이 헷갈리지 않잖아? 그거랑 똑같아.\n\n자바스크립트는 원래 타입에 너그러워서 숫자에 문자를 더하고 그래도 일단 돌아가. 근데 그게 나중에 버그가 돼. TypeScript는 \"이 변수는 숫자, 이 함수는 문자열을 받아\" 하고 미리 약속해두면 코드 짤 때부터 잘못된 걸 빨간 줄로 알려줘.\n\n네이버 API에서 주문 데이터 받을 때 `orderId: string`, `quantity: number` 이렇게 타입을 박아두면 나중에 코드가 커져도 안 망가져.",
+        example: "// TypeScript\nfunction 합치기(a: number, b: number): number {\n  return a + b;\n}\n합치기(1, '2'); // 컴파일 에러!",
+        lang: "TypeScript"
+      },
+      {
+        term: "인터페이스 (Interface)", aliases: ["interface", "인터페이스"],
+        triggers: ["interface", "인터페이스", "type", "object shape"],
+        short: "객체 모양 약속서", analogy: "주문서 양식",
+        detail: "인터페이스는 객체가 어떤 모양이어야 하는지 미리 적어둔 양식이야. 네이버 발주서 양식처럼 \"여기 주문번호, 여기 수량, 여기 주소\" 자리를 정해둔 종이 같은 거지.\n\nTypeScript에서 `interface 주문 { id: string; qty: number; }` 이렇게 적어두면, 이제부터 \"주문\" 타입을 쓰는 모든 데이터는 반드시 이 양식을 지켜야 해. 빠뜨리거나 타입이 다르면 바로 빨간 줄.\n\n팀이 커지거나 코드가 복잡해질수록 진가가 드러나. CJ 송장 데이터, 1688 상품 데이터처럼 형식이 정해진 외부 API 연동할 때 특히 유용해.",
+        example: "interface 주문 {\n  id: string;\n  qty: number;\n  주소?: string; // ?는 선택\n}",
+        lang: "TypeScript"
+      },
+      {
+        term: "매개변수 / 인수 (Parameter / Argument)", aliases: ["parameter", "argument", "매개변수", "인수", "파라미터", "인자"],
+        triggers: ["parameter", "argument", "매개변수", "인수", "파라미터", "인자"],
+        short: "함수가 받는 입력값", analogy: "자판기 동전 투입구",
+        detail: "매개변수(parameter)는 함수를 정의할 때 \"여기 뭐 받을게\" 하고 적어둔 자리이고, 인수(argument)는 실제로 함수를 부를 때 그 자리에 넣는 값이야.\n\n자판기로 비유하면, 동전 투입구는 매개변수(\"500원짜리 받아\"), 실제로 넣는 동전은 인수야. 자판기를 만들 땐 \"투입구\"가 있어야 하고, 쓸 땐 거기에 \"진짜 동전\"을 넣지.\n\n둘을 섞어 불러도 의미는 통하지만, 정확히 구분하면 코드 리뷰나 에러 메시지 읽을 때 빨라져. \"argument 개수가 부족\"이라는 에러는 \"동전을 덜 넣었다\"는 뜻이거든.",
+        example: "function 인사(이름) { // 이름 = 매개변수\n  return `안녕 ${이름}`;\n}\n인사('사장님'); // '사장님' = 인수",
+        lang: "JavaScript"
+      },
+      {
+        term: "구조 분해 할당 (Destructuring)", aliases: ["destructuring", "구조 분해", "디스트럭처링"],
+        triggers: ["destructuring", "구조 분해", "{ a, b } =", "[ a, b ] ="],
+        short: "객체/배열에서 값 꺼내 변수에 담기", analogy: "택배 박스 한 번에 풀기",
+        detail: "구조 분해 할당은 객체나 배열 안에 든 값을 한 번에 꺼내서 변수로 만드는 문법이야. 택배 박스 하나 받았는데 안에 컵, 접시, 수저가 들어있을 때 \"컵은 컵 자리, 접시는 접시 자리\" 하고 단번에 정리하는 느낌이지.\n\n예전 같으면 `const id = order.id; const qty = order.qty;` 한 줄씩 적어야 했는데, 이제는 `const { id, qty } = order;` 한 줄이면 끝. 코드가 짧아지고 보기 좋아져.\n\n네이버 주문 API 응답이나 1688 상품 정보처럼 깊은 객체에서 필요한 필드만 골라낼 때 진짜 자주 써.",
+        example: "const order = { id: 'A1', qty: 3 };\nconst { id, qty } = order;\nconst [첫째, 둘째] = [10, 20];",
+        lang: "JavaScript"
+      },
+      {
+        term: "스프레드 연산자 (...)", aliases: ["spread", "스프레드", "전개 연산자", "..."],
+        triggers: ["spread", "스프레드", "...", "전개", "rest"],
+        short: "묶음을 풀어 펼치는 ...", analogy: "지퍼백 거꾸로 털기",
+        detail: "스프레드는 점 세 개(`...`)로 배열이나 객체를 \"열어서 펼치는\" 연산자야. 지퍼백을 거꾸로 들어 안에 든 걸 한꺼번에 쏟아내는 느낌이지.\n\n배열 합치기: `[...a, ...b]`로 두 배열을 하나로. 복사: `{...obj}`로 객체 얕은 복사. 함수 호출: `func(...args)`로 배열을 인수로 풀어 넘기기.\n\n반대로 함수 매개변수 자리에서 `...args`로 쓰면 \"나머지 다 모아서 배열로 받아\"라는 뜻이 돼 (rest 파라미터). CJ 주문들 합치기, 기존 설정에 새 옵션 덮어쓰기 같은 데 매일 써.",
+        example: "const a = [1, 2];\nconst b = [...a, 3, 4]; // [1,2,3,4]\nconst opt = { ...기본, 추가: true };",
+        lang: "JavaScript"
+      },
+      {
+        term: "화살표 함수 (Arrow Function)", aliases: ["arrow function", "화살표 함수", "=>", "람다"],
+        triggers: ["arrow function", "화살표", "=>", "lambda"],
+        short: "짧게 쓰는 함수 문법", analogy: "축약 메모",
+        detail: "화살표 함수는 `function` 키워드 대신 `=>`(화살표)로 짧게 쓰는 함수야. 긴 메모를 \"내일 9시 미팅\"처럼 줄여 적는 거랑 비슷해.\n\n`function add(a, b) { return a + b; }`를 `const add = (a, b) => a + b;`로 단축. 인수 하나면 괄호도 생략 가능 (`x => x * 2`).\n\n중요한 차이가 하나 있는데, 화살표 함수는 자기만의 `this`를 안 만들어. 그래서 콜백 안에서 `this`가 엉키는 문제를 피할 수 있어. `array.map(x => ...)`, `setTimeout(() => ...)` 같은 곳에서 자연스러워. 1688 상품 리스트 변환할 때 `map` + 화살표가 황금 조합.",
+        example: "const 두배 = x => x * 2;\nconst 합 = (a, b) => a + b;\nlist.map(item => item.price);",
+        lang: "JavaScript"
+      },
+      {
+        term: "정규식 (Regex / RegExp)", aliases: ["regex", "regexp", "정규식", "정규표현식"],
+        triggers: ["regex", "regexp", "정규식", "정규표현식", "/.../", "패턴 매칭"],
+        short: "글자 패턴 찾는 마법 문법", analogy: "도서관 책 검색식",
+        detail: "정규식은 글자 패턴을 묘사하는 작은 언어야. 도서관에서 \"제목에 '자동화' 들어간 책 다 찾아줘\" 하는 검색식을 훨씬 강력하게 만든 버전이라고 보면 돼.\n\n예를 들어 `/\\d{3}-\\d{4}/`는 \"숫자 3개 + 하이픈 + 숫자 4개\" 패턴이야. 전화번호 추출, 이메일 검증, 송장번호 뽑기, 상품명에서 옵션 분리 같은 데 다 쓰여.\n\n처음엔 외계어 같지만, `\\d`(숫자), `\\w`(글자), `+`(하나 이상), `*`(0개 이상) 정도만 알아도 80%는 해결돼. 복잡한 건 ChatGPT나 regex101.com에 \"이런 패턴 만들어줘\" 시키면 됨.",
+        example: "const 전화 = '010-1234-5678';\n전화.match(/\\d{3}-\\d{4}-\\d{4}/);\n'abc123'.replace(/\\d+/g, '*');",
+        lang: "JavaScript"
+      },
+      {
+        term: "템플릿 리터럴 (Template Literal)", aliases: ["template literal", "템플릿 리터럴", "백틱", "backtick"],
+        triggers: ["template literal", "템플릿 리터럴", "`", "${", "백틱"],
+        short: "백틱으로 변수 끼워 쓰는 문자열", analogy: "빈칸 채우기 학습지",
+        detail: "템플릿 리터럴은 백틱(\\`)으로 감싼 문자열이야. 빈칸 채우기 학습지처럼 ${'$'}{변수} 자리에 값을 끼워 넣을 수 있어.\n\n예전엔 `'안녕 ' + 이름 + '님, 주문 ' + id + '번'` 이런 식으로 `+`로 이어 붙였잖아. 이제는 백틱 안에 ${'$'}{이름}님, 주문 ${'$'}{id}번처럼 한 줄이면 깔끔해.\n\n줄바꿈도 자연스럽게 들어가서 여러 줄 메시지 만들 때 편해. 톡톡 자동 응답 메시지, 발주 메일 본문, 로그 출력 같은 데 매일 써. ${'$'}{expression} 안에는 변수뿐 아니라 계산식, 함수 호출도 다 들어가.",
+        lang: "JavaScript"
+      },
+      {
+        term: "모듈 (Module / import / export)", aliases: ["module", "import", "export", "모듈", "ESM", "CommonJS", "require"],
+        triggers: ["module", "import", "export", "모듈", "require", "ESM"],
+        short: "코드 파일을 부품으로 나누기", analogy: "레고 블록 조립",
+        detail: "모듈은 코드를 작은 파일들로 쪼개고, 필요할 때 가져다 쓰는 시스템이야. 레고 블록처럼 부품을 따로 만들어두고 본체에서 \"이 블록 가져와\" 하는 느낌이지.\n\n자바스크립트에서는 `export`로 \"이거 밖에서 써도 돼\" 표시하고, `import`로 \"저기서 가져올게\"라고 가져와. Node.js 옛날 코드는 `require`/`module.exports`(CommonJS)를 쓰기도 해.\n\n네이버 API 호출 함수, CJ 송장 변환 함수, 1688 가격 계산 로직을 각각 다른 파일로 나눠두면 한 파일이 1000줄 넘어가는 지옥을 피할 수 있어. 재사용도 쉬워지고.",
+        example: "// utils.js\nexport const 합 = (a,b) => a+b;\n\n// main.js\nimport { 합 } from './utils.js';\n합(1, 2);",
+        lang: "JavaScript"
+      },
+      {
+        term: "비교 연산자 (== / === / !=)", aliases: ["==", "===", "!=", "!==", "비교 연산자", "동등 연산자", "일치 연산자"],
+        triggers: ["==", "===", "!=", "!==", "비교", "equality", "동등"],
+        short: "값이 같은지 확인하는 기호", analogy: "신분증 vs 얼굴 확인",
+        detail: "`==`는 값만 같으면 OK라고 하는 헐렁한 비교, `===`는 값과 타입 둘 다 같아야 OK라고 하는 엄격한 비교야. 클럽에서 \"얼굴만 비슷하면 통과\" vs \"신분증 + 얼굴 둘 다 일치해야 통과\" 차이라고 보면 돼.\n\n예를 들어 `0 == '0'`은 `true`야. 자바스크립트가 알아서 타입을 맞춰주거든. 근데 `0 === '0'`은 `false`. 숫자랑 문자는 다른 거니까.\n\n실무에서는 거의 항상 `===`/`!==`만 써. `==`는 예상 못한 버그를 만들어. \"수량이 0이면\"을 `qty == 0`으로 쓰면 빈 문자열도 통과해서 사고 나거든. 무조건 `===`.",
+        example: "0 == '0';   // true (헐렁)\n0 === '0';  // false (엄격)\nnull == undefined;  // true\nnull === undefined; // false",
+        lang: "JavaScript"
+      }
+    ]
+  },
+  {
+    id: "async",
+    label: "실행 흐름",
+    color: "var(--c-async)",
+    terms: [
+      {
+        term: "동기 (Sync)", short: "순서대로 기다리며 실행", analogy: "번호표 뽑고 내 차례 기다리기",
+        detail: "은행에서 번호표 뽑고 앞사람 다 끝날 때까지 자리에서 기다리는 거야.\n\n동기 코드는 줄 세워서 하나씩 차례대로 실행해. 앞 줄이 끝나야 다음 줄로 가.\n\n간단하고 예측 가능한데, 기다리는 시간이 오래 걸리면 화면이 멈춰 보여. 로딩 중에 다른 거 못 하는 경험, 그게 동기 처리야.",
+        lang: "순차 실행"
+      },
+      {
+        term: "비동기 (Async)", short: "기다리지 않고 다음 걸 실행", analogy: "번호표 뽑고 카페 다녀오기",
+        detail: "번호표 뽑고 \"되면 문자 줘\" 해놓고 카페 가서 커피 마시는 거야. 기다리는 동안 다른 거 해.\n\n서버에 데이터 요청해놓고 — 응답 오는 동안 화면 다른 부분 먼저 그리는 것. 그래서 웹이 버벅이지 않는 거야.\n\n네이버 상세페이지 로드될 때 이미지가 나중에 하나씩 뜨는 거, 비동기 때문이야.",
+        lang: "setTimeout, fetch, axios"
+      },
+      {
+        term: "Promise", short: "비동기 작업의 결과를 약속하는 것", analogy: "\"곧 완료될게요\" 영수증",
+        detail: "식당에서 주문하면 주는 영수증이야. \"지금 당장 음식은 못 줘도, 곧 줄게.\"\n\nPromise는 세 가지 상태가 있어:\n• Pending (대기중): 아직 주방에서 요리 중\n• Fulfilled (성공): 음식 나왔어\n• Rejected (실패): 재료 떨어져서 못 만들어\n\n.then()은 성공했을 때, .catch()는 실패했을 때 뭐 할지 적는 거야.",
+        lang: "fetch(url).then(...).catch(...)"
+      },
+      {
+        term: "async / await", short: "비동기를 동기처럼 쉽게 쓰기", analogy: "영수증 없이 그냥 기다리는 척",
+        detail: "Promise가 영수증 들고 기다리는 거라면, async/await은 그냥 카운터 앞에 서 있는 거야.\n\n내부적으론 비동기인데, 코드 읽을 때는 동기처럼 위에서 아래로 읽혀.\n\nawait 앞에 붙이면 \"이게 끝날 때까지 기다려\" 하는 거야. Promise보다 훨씬 읽기 쉬워서 요즘 다 이걸 써.",
+        lang: "const data = await fetch(url)"
+      },
+      {
+        term: "콜백 (Callback)", short: "작업 끝나면 실행할 함수", analogy: "\"다 되면 전화해줘\"",
+        detail: "택배 기다릴 때 \"도착하면 전화해줘\"라고 해놓는 거야. 내가 계속 문 앞에 서 있는 게 아니라.\n\n함수 안에 또 다른 함수를 넣어서, 작업 완료 후 그 함수가 자동 실행되도록 하는 거야.\n\n문제는 콜백 안에 콜백 안에 콜백... 이러다 보면 \"콜백 지옥\"이라고 코드가 오른쪽으로 계속 들여써져서 읽기 힘들어져.",
+        lang: "setTimeout(() => { ... }, 1000)"
+      },
+      {
+        term: "에러 처리 (try/catch)", short: "오류 났을 때 대처", analogy: "보험 들기",
+        detail: "서버가 죽을 수도 있고, 인터넷이 끊길 수도 있어. 그때 대처 안 하면 앱이 그냥 뻗어버려.\n\ntry { 해봐 } catch { 실패하면 이렇게 해 } — 보험이야.\n\n\"배달 중 파손되면 환불해드립니다\" — 미리 실패 상황을 대비해두는 것. 이거 없으면 에러 하나에 전체 서비스가 멈춰.",
+        lang: "try { await fetch() } catch(e) { console.error(e) }"
+      },
+      {
+        term: "이벤트 루프 (Event Loop)", aliases: ["Event Loop", "이벤트루프"],
+        triggers: ["이벤트 루프", "event loop", "이벤트루프", "Node 비동기"],
+        short: "비동기 작업 순서를 정리하는 심판", analogy: "은행 번호표 호출 시스템",
+        detail: "은행 창구를 떠올려봐. 손님이 한꺼번에 몰려도 번호표 뽑고 순서대로 호출해주는 시스템이 있잖아. 이벤트 루프가 딱 그 역할이야.\n\nNode.js는 한 번에 한 가지 일만 처리하는데, setTimeout이나 fetch처럼 시간이 걸리는 일은 따로 빼두고 \"끝나면 알려줘\" 해놓거든. 이벤트 루프는 메인 작업이 다 끝났는지 계속 확인하다가, 끝나면 대기 중이던 콜백을 하나씩 꺼내서 실행해. 네가 CJ API에 주문 100건 보낼 때 동시에 처리되는 것처럼 보이는 게 다 이벤트 루프 덕분이야.",
+        example: "console.log('1');\nsetTimeout(() => console.log('2'), 0);\nconsole.log('3'); // 1, 3, 2 순서",
+        lang: "JavaScript / Node.js"
+      },
+      {
+        term: "큐 (Queue)", aliases: ["Queue", "대기열", "큐"],
+        triggers: ["큐", "queue", "대기열", "FIFO"],
+        short: "먼저 들어온 게 먼저 나가는 줄", analogy: "맛집 웨이팅 줄",
+        detail: "맛집 앞에 줄 서본 적 있지? 먼저 온 사람이 먼저 들어가고, 늦게 온 사람은 뒤에서 기다려. 큐가 정확히 그래. FIFO(First In, First Out)라고 부르는데 \"먼저 들어온 게 먼저 나간다\"는 뜻이야.\n\n네가 1688에서 상품 100개를 한꺼번에 등록할 때, 한 번에 다 처리할 수 없으니 큐에 차곡차곡 쌓아두고 하나씩 꺼내 처리하는 거야. 주문 처리, 메시지 발송, 이미지 업로드 같이 \"순서대로 차례차례\"가 중요한 곳에 다 큐가 쓰여.",
+        example: "const queue = [];\nqueue.push('주문1'); // 뒤에 추가\nconst next = queue.shift(); // 앞에서 꺼냄",
+        lang: "JavaScript / 자료구조"
+      },
+      {
+        term: "스택 (Stack / Call Stack)", aliases: ["Stack", "Call Stack", "콜스택", "호출 스택"],
+        triggers: ["스택", "stack", "콜스택", "call stack", "호출 스택"],
+        short: "나중에 쌓은 게 먼저 나오는 더미", analogy: "쌓아둔 책더미",
+        detail: "책상 위에 책을 쌓아본 적 있지? 맨 위에서 빼야지, 밑에서 빼면 다 무너지잖아. 스택이 그거야. LIFO(Last In, First Out) \"나중에 쌓인 게 먼저 나간다\".\n\n자바스크립트는 함수를 호출할 때마다 콜스택에 차곡차곡 쌓아. A함수가 B함수를 부르면 A 위에 B가 올라가고, B가 끝나면 B가 빠지고 다시 A로 돌아와. 에러 메시지에서 \"Stack trace\"가 나오는 게 이거야 — 어떤 순서로 함수가 쌓였다가 터졌는지 보여주는 거지. 콜스택이 너무 많이 쌓이면 \"Maximum call stack exceeded\" 에러가 나.",
+        example: "function a() { b(); }\nfunction b() { c(); }\nfunction c() { console.trace(); }\na();",
+        lang: "JavaScript"
+      },
+      {
+        term: "재귀 (Recursion)", aliases: ["Recursion", "재귀호출", "recursive"],
+        triggers: ["재귀", "recursion", "recursive", "재귀호출"],
+        short: "함수가 자기 자신을 다시 부르는 것", analogy: "거울 속 거울",
+        detail: "마주보는 거울 두 개 사이에 서면 끝없이 자기 모습이 비치잖아. 재귀가 그 느낌이야. 함수가 자기 자신을 다시 호출하는 기법이지.\n\n예를 들어 폴더 안에 폴더가 있고 그 안에 또 폴더가 있는 구조에서 영상 파일을 다 찾아야 한다고 해봐. \"이 폴더 안 파일을 다 검사하고, 하위 폴더가 있으면 똑같은 함수를 그 폴더에 또 적용\" — 이게 재귀야. 다만 멈추는 조건(탈출 조건)을 꼭 넣어야 해. 안 그러면 콜스택이 무한히 쌓여서 프로그램이 죽어버려.",
+        example: "function 폴더탐색(경로) {\n  if (파일아님) return;\n  하위들.forEach(폴더탐색);\n}",
+        lang: "JavaScript / 알고리즘"
+      },
+      {
+        term: "setTimeout / setInterval", aliases: ["setTimeout", "setInterval", "타이머"],
+        triggers: ["setTimeout", "setInterval", "타이머", "지연 실행"],
+        short: "정해진 시간 뒤 또는 주기마다 실행", analogy: "전자레인지 타이머",
+        detail: "전자레인지에 3분 맞춰놓으면 3분 뒤 띵 하고 끝나잖아. setTimeout이 그거야. \"몇 ms 뒤에 이 함수 실행해줘\" 하고 예약하는 거지.\n\nsetInterval은 알람시계처럼 \"매 5분마다 반복\"이야. 네가 스마트스토어 주문을 5분마다 자동으로 가져오게 만들고 싶다면 setInterval(가져오기, 5*60*1000) 이렇게 쓰면 돼. 멈추고 싶으면 clearTimeout, clearInterval로 끄면 되고. 중요한 건 둘 다 비동기라서, 예약만 해놓고 메인 코드는 계속 흘러간다는 점이야.",
+        example: "setTimeout(() => console.log('3초 뒤'), 3000);\nconst id = setInterval(주문가져오기, 300000);",
+        lang: "JavaScript / Node.js"
+      },
+      {
+        term: "fetch (네트워크 요청)", aliases: ["fetch", "HTTP 요청", "API 호출"],
+        triggers: ["fetch", "네트워크 요청", "HTTP 요청", "API 호출", "axios"],
+        short: "서버에 데이터를 요청하는 명령", analogy: "치킨 배달 주문",
+        detail: "치킨집에 전화해서 \"양념 한 마리 보내주세요\" 하면 한참 기다렸다가 도착하잖아. fetch가 딱 그래. 서버한테 \"이 데이터 좀 줘\" 요청하고 응답을 기다리는 함수야.\n\n네가 CJ대한통운 운송장 조회나 1688 상품 정보를 가져올 때 다 fetch로 해. 비동기라서 await을 붙여서 \"올 때까지 기다려\" 해야 하고, 네트워크 사정에 따라 실패할 수 있으니 try/catch로 감싸는 게 안전해. 응답은 보통 JSON이라 .json() 한 번 더 풀어줘야 객체로 쓸 수 있어.",
+        example: "const res = await fetch('https://api.cj.com/track');\nconst data = await res.json();",
+        lang: "JavaScript / Node.js"
+      },
+      {
+        term: "이벤트 / 이벤트 리스너 (Event Listener)", aliases: ["Event", "Event Listener", "이벤트 핸들러"],
+        triggers: ["이벤트", "이벤트 리스너", "event listener", "addEventListener", "이벤트 핸들러"],
+        short: "특정 일이 일어났을 때 실행되는 코드", analogy: "초인종과 응답",
+        detail: "집에 초인종 누르면 누가 와서 문 열어주잖아. 초인종 = 이벤트, 문 여는 사람 = 이벤트 리스너야. \"이런 일이 생기면 이 함수 실행해\"라고 미리 등록해두는 거지.\n\n웹페이지에서 버튼 클릭, 키보드 입력, 마우스 움직임 다 이벤트야. addEventListener('click', 함수) 이렇게 등록해. 네 톡톡봇이 카카오 메시지를 받았을 때 자동 답장하는 것도 \"메시지 수신\" 이벤트에 리스너를 단 거야. 한 이벤트에 여러 리스너를 달 수도 있고, 안 쓰면 removeEventListener로 떼야 메모리가 새지 않아.",
+        example: "button.addEventListener('click', () => {\n  console.log('눌렸어!');\n});",
+        lang: "JavaScript"
+      },
+      {
+        term: "디바운스 / 쓰로틀 (Debounce / Throttle)", aliases: ["Debounce", "Throttle", "디바운스", "쓰로틀"],
+        triggers: ["디바운스", "쓰로틀", "debounce", "throttle"],
+        short: "이벤트 너무 자주 발생할 때 빈도 줄이기", analogy: "엘리베이터 닫힘 버튼",
+        detail: "엘리베이터 닫힘 버튼을 연타하면 마지막 누름이 기준이 되잖아. 디바운스가 그래. \"마지막 누름 후 N초간 조용하면 그제야 실행\"이야. 검색창에 타이핑할 때마다 API 호출하면 부담되니까, 입력 멈춘 0.5초 뒤에 한 번만 호출하는 식이지.\n\n쓰로틀은 \"N초에 한 번만 실행\"이야. 무전기처럼 \"3초에 한 번만 송신 가능\". 스크롤 이벤트가 초당 수백 번 발생할 때 쓰로틀로 0.1초마다 한 번만 처리하면 부드러워져. 1688 상품 자동 검색이나 주문 폴링에서 서버 보호용으로 자주 써.",
+        example: "let t; input.oninput = () => {\n  clearTimeout(t);\n  t = setTimeout(검색, 500);\n};",
+        lang: "JavaScript"
+      }
+    ]
+  },
+  {
+    id: "web",
+    label: "웹 / 네트워크",
+    color: "var(--c-web)",
+    terms: [
+      {
+        term: "HTTP", short: "웹에서 데이터 주고받는 규칙", analogy: "택배 운송 규칙",
+        detail: "택배 보낼 때 규칙이 있잖아. 박스 크기, 주소 쓰는 형식, 취급주의 스티커 위치.\n\nHTTP는 인터넷에서 데이터 주고받는 규칙이야. 이 규칙이 없으면 서버가 뭘 원하는지 알아들을 수 없어.\n\nHTTPS는 거기에 암호화까지 추가한 버전. 택배 내용물을 잠금 박스에 넣어 보내는 것. 요즘은 거의 다 HTTPS 써.",
+        lang: "HTTP / HTTPS"
+      },
+      {
+        term: "GET", short: "데이터 조회 요청", analogy: "\"이거 보여줘\"",
+        detail: "도서관에 가서 \"이 책 어디 있어요?\" 물어보는 거야. 정보를 가져오는 것. 아무것도 바꾸지 않아.\n\n상품 목록 보기, 주문 내역 조회 — 다 GET 요청이야.\n\nGET은 URL에 파라미터가 붙어. ?keyword=에어팟&page=1 이렇게. 그래서 검색 결과 URL을 복붙하면 같은 결과가 나와.",
+        lang: "GET /api/products?page=1"
+      },
+      {
+        term: "POST", short: "데이터 생성/전송 요청", analogy: "\"이거 새로 만들어줘\"",
+        detail: "도서관에 새 책을 기증하는 거야. 새로운 데이터를 서버에 전송해.\n\n회원가입, 댓글 달기, 주문하기 — 다 POST야.\n\nGET이랑 달리 데이터가 URL에 안 보이고 내부(body)에 숨겨져 보내져. 비밀번호, 결제 정보 같은 민감한 데이터는 POST로.",
+        lang: "POST /api/orders { productId, qty }"
+      },
+      {
+        term: "PUT / PATCH", short: "데이터 수정 요청", analogy: "\"이거 고쳐줘\"",
+        detail: "PUT은 전체 교체야. 책 전체를 새 책으로 바꾸는 것.\n\nPATCH는 일부 수정이야. 책에서 특정 페이지만 고치는 것.\n\n회원정보 수정할 때 — 전화번호만 바꾸면 PATCH, 전체 프로필 다시 저장하면 PUT.\n\n실무에서는 PATCH를 더 자주 써. 안 바뀐 데이터까지 다 보낼 필요 없으니까.",
+        lang: "PATCH /api/users/1 { phone: '010-...' }"
+      },
+      {
+        term: "상태코드", short: "요청 결과를 나타내는 숫자", analogy: "배달 상태 알림",
+        detail: "배달 앱에서 \"배달중\", \"배달완료\", \"주문취소\" 상태 뜨잖아.\n\nHTTP도 숫자로 결과 알려줘:\n• 200: 성공 (\"배달완료\")\n• 201: 생성 성공 (\"주문접수\")\n• 400: 내 요청이 잘못됨 (\"주소가 잘못됐어요\")\n• 401: 인증 안 됨 (\"로그인 먼저요\")\n• 404: 없는 페이지 (\"그 주소엔 가게가 없어요\")\n• 500: 서버 오류 (\"가게 시스템이 뻗었어요\")",
+        lang: "200 OK / 404 Not Found / 500 Server Error"
+      },
+      {
+        term: "JSON", short: "데이터 주고받는 표준 형식", analogy: "표준 서식지",
+        detail: "서로 다른 나라 회사끼리 계약서 쓸 때 표준 양식을 써야 오해가 없잖아.\n\nJSON은 서버-클라이언트 사이의 표준 데이터 형식이야. 어떤 언어든 읽고 쓸 수 있어.\n\n{ \"name\": \"현준\", \"age\": 24, \"shops\": [\"코존코리아\", \"미니멀리스트\"] } — 이 형식이 JSON이야.",
+        lang: '{ "key": "value" }'
+      },
+      {
+        term: "토큰 / JWT", short: "로그인 증명서", analogy: "공연 입장 팔찌",
+        detail: "공연장 입장하면 팔찌 채워줘. 그 다음부터는 티켓 안 보여줘도 팔찌만 있으면 재입장 가능하지.\n\n로그인하면 서버가 JWT 토큰을 줘. 그 다음 API 요청할 때마다 이 토큰을 함께 보내. 서버가 \"아 이 사람 인증된 사람\" 알아봐.\n\n팔찌에 유효기간 있듯이 토큰도 만료 시간 있어. 만료되면 다시 로그인해야 해.",
+        lang: "Authorization: Bearer eyJhbGci..."
+      },
+      {
+        term: "CORS (Cross-Origin Resource Sharing)", aliases: ["CORS", "교차 출처 리소스 공유", "크로스 오리진"],
+        triggers: ["CORS", "cors", "Access-Control-Allow", "교차출처", "cors 에러", "blocked by CORS"],
+        short: "다른 도메인 호출 허가 규칙", analogy: "옆 가게 출입증",
+        detail: "브라우저가 보안상 '내 사이트(A.com)에서 다른 사이트(B.com)에 함부로 요청 보내지 마!'라고 막아놓은 규칙이야. 이걸 풀려면 받는 쪽 서버(B.com)가 '응, A.com은 들어와도 돼' 하고 응답 헤더에 Access-Control-Allow-Origin을 넣어줘야 해.\n\n예를 들어 네가 만든 웹페이지에서 1688 도매 API를 직접 fetch로 부르면 CORS 에러가 펑펑 터질 거야. 1688 서버가 너희 도메인을 허용 안 했으니까. 그래서 보통 이런 외부 API는 네 Node.js 서버를 한 번 거쳐서(프록시) 호출해. 서버끼리 통신은 CORS 규칙이 안 적용되거든.",
+        example: "// 서버에서 CORS 허용\napp.use(cors({ origin: 'https://kojon.kr' }));",
+        lang: "Web/Browser"
+      },
+      {
+        term: "WebSocket", aliases: ["WebSocket", "웹소켓", "ws"],
+        triggers: ["websocket", "웹소켓", "ws://", "wss://", "실시간 통신"],
+        short: "서버-클라이언트 양방향 실시간 통로", analogy: "전화 통화",
+        detail: "보통 HTTP는 '편지 한 통 보내고 답장 받고 끝'이야. 그런데 WebSocket은 한 번 연결하면 전화처럼 계속 이어져 있어서, 서버가 먼저 말 거는 것도 가능해.\n\n예를 들어 토스증권 시세 알림처럼 '주가 바뀔 때마다 알려줘'를 구현하려면 HTTP로는 매초 새로 물어봐야 하니 비효율적이야. WebSocket을 쓰면 서버가 바뀐 순간 푸시해주니까 즉시 받아볼 수 있지. 네이버 톡톡 챗봇 실시간 메시지나, 인스타 라이브 댓글 같은 것도 내부적으로 WebSocket을 써.",
+        example: "const ws = new WebSocket('wss://api.example.com');\nws.onmessage = (e) => console.log(e.data);",
+        lang: "Web Protocol"
+      },
+      {
+        term: "쿠키 (Cookie)", aliases: ["Cookie", "쿠키", "cookies"],
+        triggers: ["cookie", "쿠키", "Set-Cookie", "document.cookie"],
+        short: "브라우저가 저장하는 작은 메모지", analogy: "손등 도장",
+        detail: "놀이공원 갔을 때 손등에 도장 찍어주잖아? 다음에 다시 들어올 때 그 도장 보여주면 '아, 아까 그 사람이네' 하고 통과시켜주지. 쿠키가 딱 그 역할이야. 서버가 'Set-Cookie' 헤더로 도장을 찍어주면, 브라우저는 그 사이트에 갈 때마다 자동으로 그 쿠키를 같이 보내.\n\n네이버 스마트스토어 로그인 한 번 하면 한참 동안 다시 안 물어보는 것도 쿠키에 세션 ID가 저장돼 있어서야. Puppeteer로 자동화 짤 때도 로그인 쿠키만 잘 저장해두면 매번 로그인 안 해도 돼.",
+        example: "// 쿠키 읽기\nconsole.log(document.cookie);",
+        lang: "Web/HTTP"
+      },
+      {
+        term: "세션 (Session)", aliases: ["Session", "세션", "session"],
+        triggers: ["session", "세션", "session id", "세션만료"],
+        short: "서버가 기억하는 사용자 상태", analogy: "찜질방 옷장키",
+        detail: "찜질방 들어가면 옷장키 하나 받지? 그 키 번호로 신발이랑 옷장이랑 식대 다 관리되잖아. 세션도 똑같아. 로그인하면 서버가 너한테 '세션 ID' 키 하나를 주고, 너 정보(이름, 권한, 장바구니 등)는 서버 안에 보관해둬. 다음에 요청 보낼 때 키 번호만 보여주면 서버가 '아, 이 손님이군' 하고 알아봐.\n\n쿠키랑 자주 같이 등장하는데, 보통 세션 ID를 쿠키에 담아서 주고받아. 네이버 커머스 API처럼 OAuth 토큰 방식이 아니라 옛날 로그인 방식 사이트들은 거의 다 세션을 써.",
+        lang: "Web/Server"
+      },
+      {
+        term: "OAuth", aliases: ["OAuth", "OAuth2", "오어스", "OAuth 2.0"],
+        triggers: ["oauth", "OAuth", "access_token", "refresh_token", "권한위임"],
+        short: "비번 안 주고 권한만 빌려주는 방식", analogy: "발렛파킹 키",
+        detail: "네 차 발렛파킹 맡길 때 마스터키 안 주고 '주차만 가능한 임시키' 주잖아? OAuth가 그거야. 네가 '카카오로 로그인' 누르면 카카오는 비번 안 알려주고 '이 앱은 너 이메일/이름만 볼 수 있는 토큰' 하나만 발급해줘.\n\n네이버 커머스 API, 인스타그램 그래프 API, 토스증권 API 전부 OAuth 2.0이야. 보통 흐름이 1) 사장님이 로그인해서 인가코드 발급 → 2) 그 코드로 access_token 교환 → 3) API 호출할 때 토큰을 헤더에 넣어 보냄. 토큰은 보통 1~24시간 만료돼서 refresh_token으로 갱신해야 해.",
+        example: "headers: { Authorization: 'Bearer ' + accessToken }",
+        lang: "Auth Protocol"
+      },
+      {
+        term: "헤더 (HTTP Header)", aliases: ["Header", "헤더", "HTTP Header", "request header"],
+        triggers: ["header", "헤더", "Authorization", "Content-Type", "User-Agent"],
+        short: "요청·응답에 붙는 메타 정보", analogy: "택배 송장",
+        detail: "택배 박스 위에 송장 붙어있지? 보내는 사람, 받는 사람, 무게, 취급주의 같은 정보. HTTP 헤더가 딱 그거야. 본문(body)은 진짜 내용물이고, 헤더는 그걸 어떻게 처리할지 알려주는 부속 정보지.\n\n중요한 헤더 몇 개: Authorization(인증 토큰), Content-Type(본문이 JSON인지 폼인지), User-Agent(어떤 브라우저/봇인지), Accept(어떤 응답을 원하는지). CJ대한통운 DX API 호출할 때도 Authorization에 토큰 넣고 Content-Type을 application/json으로 설정해야 정상 응답이 와. 헤더 하나 빠지면 401, 415 같은 에러로 직행이야.",
+        example: "headers: {\n  'Authorization': 'Bearer xxx',\n  'Content-Type': 'application/json'\n}",
+        lang: "HTTP"
+      },
+      {
+        term: "바디 (Request/Response Body)", aliases: ["Body", "바디", "본문", "request body", "response body"],
+        triggers: ["body", "바디", "본문", "request body", "JSON body", "payload"],
+        short: "요청·응답의 진짜 내용물", analogy: "택배 박스 안 물건",
+        detail: "헤더가 송장이라면 바디는 박스 안에 든 진짜 물건이야. 서버한테 '이 주문 처리해줘'라고 보낼 때 주문 정보(상품명, 수량, 주소)가 들어가는 곳이 바로 바디지.\n\nGET 요청은 보통 바디 없이 쿼리 파라미터로 끝내고, POST/PUT/PATCH는 바디에 데이터를 담아 보내. 형식은 보통 JSON. 예를 들어 1688 도매 주문 API에 상품 100개를 한 번에 발주할 때, 그 100개 리스트가 바디에 JSON으로 들어가. 응답도 마찬가지야 — 서버가 처리 결과를 JSON 바디로 돌려줘.",
+        example: "fetch(url, {\n  method: 'POST',\n  body: JSON.stringify({ orderId: 123 })\n})",
+        lang: "HTTP"
+      },
+      {
+        term: "쿼리 파라미터 (Query Parameter)", aliases: ["Query Parameter", "쿼리스트링", "query string", "쿼리파라미터"],
+        triggers: ["query parameter", "쿼리파라미터", "쿼리스트링", "?key=value", "URLSearchParams"],
+        short: "URL 뒤 ? 다음에 붙는 옵션", analogy: "주문서 옵션칸",
+        detail: "치킨 주문할 때 '후라이드 1마리, 무 추가, 콜라 빼고' 옵션 적는 칸 있지? URL의 쿼리 파라미터가 딱 그거야. 주소(URL) 뒤에 ?를 붙이고 key=value 형태로 옵션을 넘겨. 여러 개면 &로 이어붙여.\n\n예를 들어 CJ대한통운 송장 조회 API: `https://api.cj.com/track?invoice=123456&type=express`. 여기서 invoice=123456이 송장번호, type=express가 배송 종류야. GET 요청에 주로 쓰고, 검색·필터링·페이지네이션(?page=2&size=20)에 거의 항상 등장해. 한글이나 특수문자 들어가면 encodeURIComponent로 인코딩해야 깨지지 않아.",
+        example: "?orderId=123&status=ready",
+        lang: "HTTP/URL"
+      },
+      {
+        term: "URL / URI", aliases: ["URL", "URI", "주소", "링크"],
+        triggers: ["url", "URL", "uri", "주소", "엔드포인트", "endpoint"],
+        short: "인터넷 자원의 주소", analogy: "도로명 주소",
+        detail: "URL은 인터넷에서 자원(웹페이지, API, 이미지)이 어디 있는지 가리키는 주소야. 구조는 [프로토콜]://[도메인]:[포트]/[경로]?[쿼리]#[프래그먼트] 이렇게 생겼어.\n\n예: `https://api.commerce.naver.com:443/external/v1/orders?from=2026-01-01`\n- https → 프로토콜(암호화 통신)\n- api.commerce.naver.com → 도메인\n- /external/v1/orders → 경로(엔드포인트)\n- ?from=... → 쿼리 파라미터\n\nURI는 더 큰 개념인데 일상에서는 URL이랑 거의 같은 의미로 써도 무방해. 네이버 커머스든 1688이든 토스든 모든 API는 결국 URL을 호출하는 일이야.",
+        lang: "Web/HTTP"
+      },
+      {
+        term: "IP 주소", aliases: ["IP", "IP 주소", "IP address", "아이피"],
+        triggers: ["IP", "ip", "아이피", "IP주소", "127.0.0.1", "localhost"],
+        short: "기기마다 부여되는 인터넷 번호", analogy: "전화번호",
+        detail: "전화번호처럼 인터넷에 연결된 모든 기기는 고유한 IP 주소를 가져. 사람은 google.com 같은 도메인 이름을 외우지만, 컴퓨터 끼리는 결국 142.250.66.46 같은 숫자 IP로 통신해. DNS가 그 둘을 연결해주는 전화번호부 역할이고.\n\nIPv4는 0~255 숫자 4개(예: 192.168.0.1), IPv6는 더 길고 복잡해. 127.0.0.1 또는 localhost는 '내 컴퓨터 자기 자신'을 가리키는 특별한 주소야. 1688 API나 CJ API에 화이트리스트 등록할 때 '서버 IP 알려달라'고 하는 게 이거야 — 허락된 IP에서만 접속 받겠다는 보안 정책이지.",
+        lang: "Network"
+      },
+      {
+        term: "웹훅 (Webhook)", aliases: ["Webhook", "웹훅", "webhooks"],
+        triggers: ["webhook", "웹훅", "callback url", "콜백URL"],
+        short: "이벤트 발생 시 서버가 먼저 알려주는 콜백", analogy: "초인종",
+        detail: "API 호출은 네가 매번 서버한테 '주문 들어왔어?' '들어왔어?' 물어보는 거야(폴링). 그런데 웹훅은 반대로, 서버가 '주문 들어왔다!' 하고 네 서버 URL로 먼저 알려줘. 마치 초인종처럼.\n\n예를 들어 네이버 톡톡은 고객이 메시지 보내면 네가 등록해둔 콜백 URL로 POST 요청을 쏴줘. 인스타그램 그래프 API도 새 댓글/DM 알림을 웹훅으로 받을 수 있고. 토스페이먼츠 결제 완료 알림도 웹훅이야. 폴링보다 훨씬 효율적이지만, 네 서버가 외부에서 접근 가능해야 하고(공인 IP/도메인), HTTPS 권장되며, 보통 서명 검증으로 위조 방지해야 해.",
+        lang: "Web Integration"
+      },
+      {
+        term: "REST / RESTful API", aliases: ["REST", "RESTful", "REST API", "레스트"],
+        triggers: ["REST", "rest api", "RESTful", "레스트", "GET POST PUT DELETE"],
+        short: "HTTP 메서드 기반 API 설계 스타일", analogy: "도서관 분류 규칙",
+        detail: "도서관에서 책을 '문학/철학/역사' 식으로 일관된 규칙으로 분류해두면 누구든 쉽게 찾잖아? REST가 그런 약속이야. URL은 자원(주문, 상품, 고객)을 가리키고, HTTP 메서드(GET=조회, POST=생성, PUT=전체수정, PATCH=부분수정, DELETE=삭제)로 동작을 표현해.\n\n예를 들어:\n- GET /orders → 주문 목록 조회\n- GET /orders/123 → 123번 주문 조회\n- POST /orders → 주문 생성\n- DELETE /orders/123 → 123번 주문 취소\n\n네이버 커머스 API, CJ DX API, 1688 OpenAPI 거의 다 REST 스타일이야. 깔끔하고 직관적이라 가장 널리 쓰이지.",
+        lang: "API Design"
+      },
+      {
+        term: "GraphQL", aliases: ["GraphQL", "그래프QL"],
+        triggers: ["graphql", "GraphQL", "쿼리언어", "Apollo"],
+        short: "필요한 데이터만 골라 요청하는 API", analogy: "맞춤형 뷔페 접시",
+        detail: "REST는 '5번 메뉴 통째로 주세요'라면, GraphQL은 '계란찜이랑 김치만 골라 담아주세요' 같은 거야. 클라이언트가 원하는 필드만 명세해서 요청하면 서버가 딱 그것만 돌려줘.\n\n예를 들어 인스타그램 그래프 API의 일부 영역, 깃허브 API v4, 쿠팡 일부 내부 API가 GraphQL이야. 장점은 한 번 호출로 여러 자원을 가져올 수 있고 over-fetching(필요없는 데이터까지 받음)을 줄여. 단점은 캐싱이 REST보다 까다롭고 학습곡선이 살짝 있어. 사장님이 주로 다루는 CJ/네이버 커머스/1688은 다 REST라 당장 쓸 일은 적지만, 인스타 자동화 깊게 파면 만나게 돼.",
+        example: "query { order(id: 123) { id, status, items { name } } }",
+        lang: "API Query Language"
+      },
+      {
+        term: "fetch / axios", aliases: ["fetch", "axios", "HTTP 클라이언트"],
+        triggers: ["fetch", "axios", "HTTP 요청", "API 호출"],
+        short: "JS에서 HTTP 요청 보내는 도구", analogy: "퀵서비스 기사",
+        detail: "네가 다른 서버한테 뭔가 부탁하려면 직접 못 가니까 심부름꾼이 필요하잖아. fetch랑 axios가 그 심부름꾼이야. JavaScript/Node.js에서 HTTP 요청 보내는 가장 흔한 두 가지.\n\nfetch는 브라우저랑 Node 18+에 기본 내장이라 추가 설치 없이 바로 써. axios는 npm으로 따로 설치해야 하지만 자동 JSON 변환, 인터셉터, 타임아웃 같은 편의 기능이 강해. CJ대한통운 송장 발행, 1688 상품 검색, 토스증권 시세 조회 — 사장님 자동화 코드 99%가 이 둘 중 하나로 짜여 있을 거야. 둘 다 await 키워드랑 같이 쓰는 게 정석.",
+        example: "const res = await fetch(url);\nconst data = await res.json();",
+        lang: "JavaScript"
+      },
+      {
+        term: "multipart / form-data (파일 업로드)", aliases: ["multipart", "form-data", "multipart/form-data", "파일업로드"],
+        triggers: ["multipart", "form-data", "FormData", "파일업로드", "이미지 업로드"],
+        short: "파일 보낼 때 쓰는 인코딩 방식", analogy: "여러 칸 도시락",
+        detail: "JSON으로는 텍스트밖에 못 보내는데, 이미지·동영상·엑셀 같은 파일을 서버에 보내려면 다른 포장이 필요해. multipart/form-data가 그거야. 한 요청 안에 여러 파일과 텍스트 필드를 칸막이로 나눠 담아 보내.\n\n예를 들어 인스타그램 그래프 API에 사진 올릴 때, 네이버 커머스 API에 상품 이미지 업로드할 때, 1688에 SKU 이미지 보낼 때 전부 multipart로 보내. JS에서는 FormData 객체 만들어서 파일 append하고 fetch에 넘기면 돼. Content-Type 헤더는 직접 설정하지 마 — boundary 값 때문에 자동으로 두는 게 맞아.",
+        example: "const fd = new FormData();\nfd.append('image', fileBlob);\nfetch(url, { method: 'POST', body: fd });",
+        lang: "HTTP/Upload"
+      }
+    ]
+  },
+  {
+    id: "tools",
+    label: "개발 도구",
+    color: "var(--c-tools)",
+    terms: [
+      {
+        term: "Git", short: "코드 변경 이력 관리", analogy: "문서 버전 관리",
+        detail: "워드 문서 작업할 때 \"보고서_최종.docx\", \"보고서_최최종.docx\", \"보고서_진짜최종.docx\" 이런 적 있지.\n\nGit은 그걸 자동으로 체계적으로 해줘. 언제, 누가, 뭘 바꿨는지 모든 이력이 남아.\n\n실수로 코드 망쳤어? 이전 버전으로 돌아가면 돼. 혼자 개발하든 팀으로 하든 Git 없이는 일 못 해.",
+        lang: "git init / git add / git commit"
+      },
+      {
+        term: "커밋 (Commit)", short: "변경사항 저장", analogy: "게임 중간저장",
+        detail: "RPG 게임에서 세이브 포인트 찍는 거야. \"여기까지 완료\" 하고 기록 남기는 것.\n\n커밋할 때 메시지를 써. \"로그인 기능 추가\", \"버그 수정\" 같은 것들. 나중에 이 메시지 보고 언제 뭘 했는지 알아볼 수 있어.\n\n커밋 자주 할수록 좋아. 세이브 자주 안 하다가 게임 꺼지면 다 날아가잖아.",
+        lang: "git commit -m '로그인 기능 추가'"
+      },
+      {
+        term: "브랜치 (Branch)", short: "독립적인 작업 공간", analogy: "원본 건드리지 않고 복사본 작업",
+        detail: "요리법 책 원본은 그대로 두고 복사본에 새 레시피 테스트해보는 거야.\n\nmain 브랜치가 원본이야. 새 기능 만들 때 새 브랜치 파서 거기서 작업해. 실패해도 원본은 멀쩡해.\n\n여러 명이 동시에 다른 기능 개발할 수 있어. A는 결제 브랜치, B는 회원가입 브랜치 — 서로 안 겹쳐.",
+        lang: "git checkout -b feature/login"
+      },
+      {
+        term: "머지 (Merge)", short: "브랜치를 합치는 것", analogy: "복사본 작업을 원본에 반영",
+        detail: "복사본에서 테스트 다 끝났어. 잘 돼. 이제 원본에 반영하는 게 머지야.\n\n근데 내가 작업하는 동안 팀원도 같은 부분을 바꿨으면? 충돌(Conflict)이 나. 두 버전을 보고 어떤 걸 살릴지 정해야 해.\n\nGitHub에서는 Pull Request(PR) 형태로 \"이거 원본에 합쳐도 될까요?\" 하고 리뷰 받는 프로세스가 있어.",
+        lang: "git merge feature/login"
+      },
+      {
+        term: "GitHub", short: "Git 저장소를 올리는 플랫폼", analogy: "코드 구글드라이브",
+        detail: "Git이 내 컴퓨터에서 버전 관리하는 거라면, GitHub는 그걸 인터넷에 올려서 보관하고 공유하는 곳.\n\n컴퓨터 뻗어도 GitHub에 올려뒀으면 코드 안 날아가.\n\n오픈소스 라이브러리 코드도 다 GitHub에 공개돼 있어. 사람들이 별(Star)로 좋아요 누르고, 이슈 남기고, 코드 기여해.",
+        lang: "github.com"
+      },
+      {
+        term: "npm / pip", short: "패키지 설치 도구", analogy: "앱스토어",
+        detail: "앱스토어에서 앱 검색해서 설치하잖아. npm도 똑같아. 누군가 만들어둔 코드 패키지를 명령어 한 줄로 설치해.\n\nnpm install axios — axios라는 HTTP 요청 라이브러리 설치. 직접 만들 필요 없이 가져다 써.\n\npip은 파이썬 버전이야. 네가 CJ 배송 API Node.js로 짤 때 npm 썼잖아.",
+        lang: "npm install 패키지명 / pip install 패키지명"
+      },
+      {
+        term: "라이브러리", short: "가져다 쓰는 코드 묶음", analogy: "반조리 식품",
+        detail: "밀키트야. 손질된 재료가 다 담겨 있어. 조리법대로만 하면 요리 완성.\n\nHTTP 요청 라이브러리, 날짜 계산 라이브러리, 엑셀 파싱 라이브러리 — 남이 다 만들어놨어. 가져다 쓰면 돼.\n\n바퀴를 재발명하지 말라는 개발 격언이 있어. 이미 있는 거 굳이 다시 만들지 마.",
+        lang: "axios, lodash, dayjs, xlsx"
+      },
+      {
+        term: "프레임워크", short: "개발 구조를 잡아주는 틀", analogy: "조립식 건물 뼈대",
+        detail: "건물 지을 때 뼈대 먼저 세우잖아. 프레임워크는 뼈대야. 어디에 방 만들고, 어디에 화장실 둘지 미리 정해진 구조.\n\n라이브러리는 내가 필요할 때 가져다 쓰는 것, 프레임워크는 내가 그 안에 들어가서 작업하는 것.\n\nReact, Next.js, Vue, Express — 이게 다 프레임워크야. 프레임워크가 정한 규칙 안에서 개발해야 해.",
+        lang: "React, Next.js, Express, NestJS"
+      },
+      {
+        term: "터미널 / CLI", short: "명령어로 컴퓨터에 지시", analogy: "음성 명령",
+        detail: "마우스 클릭 없이 타이핑으로 컴퓨터한테 지시하는 거야. \"이 폴더로 이동해\", \"서버 실행해\" 같은 명령들.\n\n처음엔 무서워 보이는데 익숙해지면 마우스보다 빨라. 개발자들이 까만 화면에 타이핑하는 거, 그게 터미널이야.\n\ncd, ls, npm start, git push — 이런 명령어들 몇 개만 외워도 개발 작업 다 돼.",
+        lang: "bash / zsh / PowerShell"
+      },
+      {
+        term: "디버깅", short: "오류 찾아 고치기", analogy: "고장난 곳 찾아 수리",
+        detail: "형광등이 안 켜져. 전구 문제야? 스위치 문제야? 전선 문제야? 하나씩 찾는 게 디버깅이야.\n\nBug(버그)는 코드의 오류. Debug는 그 오류를 잡는 것. 진짜 나방(bug)이 초기 컴퓨터 안에 들어가서 오작동을 일으켰던 데서 유래된 단어.\n\nconsole.log로 중간중간 값 찍어보거나, 브레이크포인트 걸어서 코드 한 줄씩 실행해보면서 어디서 문제인지 찾아내.",
+        lang: "console.log / breakpoint / DevTools"
+      },
+      {
+        term: "IDE / VSCode", aliases: ["VS Code", "비주얼 스튜디오 코드", "통합개발환경", "Visual Studio Code"],
+        triggers: ["IDE", "VSCode", "VS Code", "에디터", "편집기"],
+        short: "코드 작성용 만능 작업대", analogy: "다기능 작업대",
+        detail: "IDE는 'Integrated Development Environment(통합 개발 환경)'의 줄임말이야. 쉽게 말하면 코드를 쓰고, 실행하고, 디버깅하고, 깃에 올리는 작업을 한 화면에서 다 할 수 있게 해주는 만능 작업대야.\n\n네가 쓰는 VSCode가 대표적인 IDE야. 무료에 가볍고, 확장(Extension)을 깔면 무한히 기능을 늘릴 수 있어. 지금 사장님이 쓰는 Claude Code도 VSCode 안에서 굴러가고, Pixel Agents 같은 시각화 확장도 여기 붙어있지.\n\n메모장으로 코드 짜는 건 망치 하나로 집 짓는 거고, VSCode 쓰는 건 전동 공구 풀세트 들고 가는 거라고 보면 돼.",
+        example: "code .  # 현재 폴더를 VSCode로 열기",
+        lang: "공통"
+      },
+      {
+        term: "ESLint / Prettier (코드 스타일 검사)", aliases: ["eslint", "prettier", "린터", "린트", "포매터"],
+        triggers: ["ESLint", "Prettier", "린트", "lint", "포매터", "코드스타일"],
+        short: "코드 맞춤법·정렬 검사기", analogy: "맞춤법 검사기",
+        detail: "ESLint는 '이 코드 문법 이상해, 버그 날 거야'라고 잡아주는 검사기고, Prettier는 '들여쓰기랑 따옴표 통일해줄게'라고 자동으로 줄 맞춰주는 정리기야.\n\n네가 워드에서 글 쓸 때 빨간 줄(맞춤법)과 자동 정렬 둘 다 켜놓는 거랑 같아. 혼자 작업할 땐 몰라도, 여러 명이 같이 코드 쓸 때 스타일이 제각각이면 서로 미쳐버리거든. 이 둘이 자동으로 통일해줘서 협업이 편해져.\n\nVSCode에 확장으로 깔면 저장할 때마다 알아서 정리해줘. Claude가 짠 코드도 이걸 통과해야 깔끔해진다.",
+        example: "npm install --save-dev eslint prettier",
+        lang: "JS/TS"
+      },
+      {
+        term: "Webpack / Vite (번들러)", aliases: ["webpack", "vite", "번들러", "bundler"],
+        triggers: ["webpack", "vite", "번들러", "bundler", "빌드도구"],
+        short: "여러 파일을 한 덩어리로 묶는 도구", analogy: "이삿짐 패킹",
+        detail: "프론트엔드 프로젝트 하나엔 자바스크립트 파일이 수백 개씩 들어있어. 이걸 그대로 브라우저에 보내면 너무 느려. 번들러는 이 파일들을 잘 압축하고 합쳐서 한두 개의 깔끔한 파일로 묶어주는 도구야.\n\n이삿짐 옮길 때 옷, 책, 그릇을 따로 들고 다니는 게 아니라 박스 하나에 잘 패킹해서 옮기는 거랑 똑같지. Webpack은 옛날부터 쓰던 큰 박스 트럭, Vite는 요즘 나온 빠른 퀵서비스라고 보면 돼.\n\n사장님이 직접 설정할 일은 거의 없고 React/Vue 같은 거 시작할 때 자동으로 깔려있어. '빌드(build)'한다고 하면 보통 이 친구들이 일하는 거야.",
+        example: "npm run build  # 번들러가 한 덩어리로 묶음",
+        lang: "JS/TS"
+      },
+      {
+        term: "Babel (트랜스파일러)", aliases: ["babel", "바벨", "트랜스파일러", "transpiler"],
+        triggers: ["babel", "바벨", "트랜스파일", "transpile"],
+        short: "최신 JS를 옛날 JS로 번역", analogy: "통역사",
+        detail: "자바스크립트는 매년 새 문법이 추가돼. 그런데 사용자 컴퓨터의 옛날 브라우저(IE 같은 거)는 그 문법을 못 알아들어. Babel이 이걸 해결해줘. 최신 문법으로 짠 코드를 옛날 브라우저도 알아듣는 옛날 문법으로 자동 번역해주는 통역사야.\n\n네가 한국말로 말하면 영어로 바꿔주는 통역사 같은 거지. 덕분에 개발자는 마음껏 최신 문법을 쓰고, 사용자는 어떤 브라우저에서든 잘 돌아가는 사이트를 보게 돼.\n\n요즘은 Vite 같은 번들러가 비슷한 일을 해주기도 하지만, 큰 프로젝트에선 여전히 Babel이 뒤에서 일하고 있어.",
+        example: "npm install --save-dev @babel/core @babel/cli",
+        lang: "JS/TS"
+      },
+      {
+        term: "package.json", aliases: ["패키지 제이슨", "패키지json", "package json"],
+        triggers: ["package.json", "패키지json", "패키지 정보"],
+        short: "프로젝트 설계도/명함", analogy: "프로젝트 명함",
+        detail: "Node.js 프로젝트 폴더에 꼭 있는 파일이야. 이 프로젝트 이름이 뭔지, 버전이 뭔지, 어떤 라이브러리(npm 패키지)들을 깔아 써야 하는지, 어떤 명령어를 만들어놨는지 다 적혀있어.\n\n식당으로 치면 사업자등록증 + 메뉴판 + 식자재 발주서를 한 장에 합친 거야. 새 컴퓨터에서 프로젝트를 받았을 때 `npm install`만 치면 이 파일을 보고 필요한 라이브러리를 자동으로 다 깔아줘.\n\nscripts 항목에 자주 쓰는 명령을 등록해두면 `npm run dev`처럼 짧게 부를 수 있어. 사장님 CJ 자동화 스크립트도 여기에 등록해두면 편해진다.",
+        example: "npm init -y  # package.json 자동 생성",
+        lang: "Node.js"
+      },
+      {
+        term: ".gitignore", aliases: ["깃이그노어", "깃 이그노어", "gitignore"],
+        triggers: [".gitignore", "gitignore", "깃 무시"],
+        short: "Git이 무시할 파일 목록", analogy: "이사 안 가져갈 짐 목록",
+        detail: ".gitignore는 'Git아, 이 파일들은 추적하지 마'라고 알려주는 목록 파일이야. 여기 적힌 파일은 `git add`해도 무시되고, GitHub에 올라가지 않아.\n\n이사할 때 '이 박스는 안 가져갈게요' 표시하는 거랑 같아. node_modules 폴더는 너무 커서 무시, .env 파일은 비밀번호가 들어있어서 무시, 임시 빌드 결과물도 무시. 이런 식으로 깔끔하고 안전하게 깃을 관리하는 핵심 파일이야.\n\n사장님 글로벌 규칙에도 적혀있지. .env, .credentials.json은 무조건 .gitignore에 넣기. 1688/CJ API 키가 GitHub에 올라가면 사고 나니까.",
+        example: "echo node_modules/ >> .gitignore",
+        lang: "Git"
+      },
+      {
+        term: "PR / Pull Request", aliases: ["풀 리퀘스트", "PR", "merge request", "MR"],
+        triggers: ["PR", "Pull Request", "풀리퀘", "풀 리퀘스트"],
+        short: "내 코드 합쳐달라는 요청", analogy: "결재 올리기",
+        detail: "Pull Request(줄여서 PR)는 '내가 짠 코드를 메인 코드에 합쳐주세요'라고 GitHub에 정식으로 요청하는 거야. 회사로 치면 결재서류 올리는 거랑 똑같지.\n\n네가 새 기능을 따로 만든 가지(브랜치)에서 짜고, '이거 본가지(main)에 합쳐도 될까요?' 하고 PR을 열어. 그러면 동료들이 코드를 보고 '여기 이상해', '좋네, 합쳐도 됨' 하고 리뷰해줘. 승인되면 합쳐(merge)지는 거고.\n\n혼자 일해도 PR을 쓰면 좋은 게, 변경 내역이 한 묶음으로 기록돼서 나중에 '이 기능 누가 왜 추가했지'를 추적하기 쉬워. Claude Code가 PR 만들어주는 기능도 자주 쓸 거야.",
+        example: "gh pr create --title \"제목\" --body \"설명\"",
+        lang: "Git"
+      },
+      {
+        term: "코드 리뷰 (Code Review)", aliases: ["code review", "코드리뷰", "리뷰"],
+        triggers: ["코드리뷰", "코드 리뷰", "code review", "리뷰어"],
+        short: "내 코드 다른 사람이 검토", analogy: "원고 교정",
+        detail: "코드 리뷰는 내가 짠 코드를 합치기 전에 다른 사람이 한 번 읽어보고 '여기 버그 날 거 같아', '이 변수명 더 좋게 짓자' 하고 피드백 주는 과정이야.\n\n출판사에서 책 내기 전에 편집자가 원고 교정 봐주는 거랑 똑같아. 본인은 자기 코드의 함정을 못 보거든. 남이 봐야 보여. 사장님이 직접 짠 코드도 Claude한테 '이거 리뷰해줘'라고 하면 한 단계 점검 받을 수 있어.\n\n좋은 리뷰의 핵심은 사람을 까는 게 아니라 코드를 본다는 거. '이렇게 짜면 안 되지'가 아니라 '이 부분 이렇게 바꾸면 더 안전할 것 같아'라는 톤이 맞아.",
+        example: "/review  # Claude Code 리뷰 슬래시 명령",
+        lang: "공통"
+      },
+      {
+        term: "컴파일러 vs 인터프리터", aliases: ["compiler", "interpreter", "컴파일", "인터프리트"],
+        triggers: ["컴파일러", "인터프리터", "compiler", "interpreter"],
+        short: "코드 번역 두 방식", analogy: "번역책 vs 동시통역",
+        detail: "컴퓨터는 자바스크립트 같은 사람말 코드를 못 읽어. 번역이 필요한데 두 가지 방식이 있어.\n\n컴파일러는 코드를 통째로 미리 기계어로 번역해놓고, 그 결과물을 실행해. 책 한 권을 통째로 번역해서 출판한 다음 독자가 읽는 거랑 같아. 빠르지만 처음 번역에 시간이 걸려. C, Java가 이 방식이지.\n\n인터프리터는 한 줄씩 그때그때 번역하면서 바로 실행해. 회의장 동시통역사 같은 거지. 시작은 빠른데 매번 번역하니까 실행은 좀 느려. 자바스크립트, 파이썬이 이 방식이야.\n\nNode.js는 사실 V8이라는 엔진이 'JIT(필요할 때 컴파일)' 방식으로 둘 장점을 섞어 써. 그래서 JS도 요즘은 꽤 빨라.",
+        example: "node script.js  # 인터프리터 방식 실행",
+        lang: "공통"
+      },
+      {
+        term: "package-lock.json (lock 파일)", aliases: ["패키지 락", "lock 파일", "lockfile", "락파일"],
+        triggers: ["package-lock", "lock 파일", "락파일", "lockfile"],
+        short: "라이브러리 버전 고정 영수증", analogy: "납품 영수증",
+        detail: "package.json에는 'lodash 4.x버전 깔아줘' 같이 대충 적혀있어. 그런데 실제로 깔린 건 4.17.21일 수 있거든. package-lock.json은 '실제로 이 버전이 깔렸음'을 정확히 기록해두는 영수증이야.\n\n납품받을 때 '쌀 한 가마니'라고만 적힌 주문서랑, '○○쌀 2024년산 정확히 80kg' 영수증이 따로 있는 거랑 같아. 새 컴퓨터에서 npm install 할 때 lock 파일이 있으면 그 사람 컴퓨터에 깔린 거랑 똑같은 버전이 깔려서 '내 컴에선 잘 됐는데?' 사고를 막아줘.\n\n절대 직접 수정하지 말고, .gitignore에도 넣지 말고 같이 커밋해라. yarn은 yarn.lock, pnpm은 pnpm-lock.yaml 이름만 다를 뿐 같은 역할.",
+        example: "npm ci  # lock 파일 그대로 정확히 설치",
+        lang: "Node.js"
+      },
+      {
+        term: "node_modules", aliases: ["노드 모듈스", "node modules"],
+        triggers: ["node_modules", "노드모듈"],
+        short: "라이브러리 보관 창고", analogy: "부품 창고",
+        detail: "npm install 명령을 치면 자바스크립트 라이브러리들이 전부 이 폴더 안에 깔려. 그래서 이 폴더는 보통 수만 개 파일에 수백 MB까지 부푼다. 농담으로 'node_modules는 우주에서 가장 무거운 폴더'라고 해.\n\n공장에 부품 창고가 있는 거랑 같아. 네가 직접 만든 게 아니라 사다 쓴 부품들이 다 여기 들어있어. 코드가 'lodash 가져와' 하면 이 창고에서 꺼내 쓰는 거지.\n\n중요한 건 .gitignore에 꼭 넣어야 한다는 거야. 너무 크고, package.json + lock 파일만 있으면 npm install 한 번으로 똑같이 복원되니까 굳이 GitHub에 올릴 필요가 없어. 사고 나서 꼬이면 그냥 통째로 지우고 다시 npm install 하면 돼.",
+        example: "rm -rf node_modules && npm install",
+        lang: "Node.js"
+      },
+      {
+        term: "nvm / npm / yarn / pnpm (패키지 매니저 비교)", aliases: ["npm", "yarn", "pnpm", "nvm", "패키지매니저"],
+        triggers: ["npm", "yarn", "pnpm", "nvm", "패키지 매니저"],
+        short: "라이브러리 설치 도구들", analogy: "택배 회사 종류",
+        detail: "넷 다 비슷해 보여도 역할이 달라.\n\nnvm은 'Node Version Manager'야. Node.js 자체의 버전을 바꿔치기하는 도구. 'Node 18 vs 20 둘 다 써야 돼' 할 때 필요해.\n\n나머지 셋(npm, yarn, pnpm)은 라이브러리를 설치하는 택배 회사 같은 거야. npm은 Node에 기본 들어있는 정통 택배. yarn은 Facebook이 만든 빠른 택배. pnpm은 디스크 공간을 아주 적게 쓰는 효율 택배(같은 라이브러리를 한 번만 깔고 링크 공유).\n\n셋 다 package.json을 읽고 같은 일을 해. 사장님은 일단 npm 하나만 알면 충분하고, 나중에 디스크 가득 차면 pnpm으로 갈아타면 돼. 한 프로젝트에선 한 가지만 써야 lock 파일이 안 꼬여.",
+        example: "npm i lodash   # 또는 yarn add lodash, pnpm add lodash",
+        lang: "Node.js"
+      }
+    ]
+  },
+  {
+    id: "db",
+    label: "데이터베이스",
+    color: "var(--c-db)",
+    terms: [
+      {
+        term: "SQL", short: "DB에 명령하는 언어", analogy: "창고 직원한테 말하는 방식",
+        detail: "창고 직원한테 \"3번 선반에서 빨간 박스 가져와\" 라고 말하잖아. SQL이 그 말하는 방식이야.\n\nSELECT, INSERT, UPDATE, DELETE — 4가지 기본 동작이야. 조회, 추가, 수정, 삭제.\n\n\"SELECT * FROM orders WHERE status='배송중'\" — \"주문 테이블에서 배송중인 거 전부 가져와\" 라는 뜻.",
+        lang: "SELECT / INSERT / UPDATE / DELETE"
+      },
+      {
+        term: "테이블", short: "데이터를 담는 표", analogy: "엑셀 시트 한 장",
+        detail: "DB 안에 엑셀 시트가 여러 장 있다고 생각해. 각 시트가 테이블이야.\n\nusers 테이블, products 테이블, orders 테이블 — 이렇게 종류별로 나눠서 관리해.\n\n엑셀이랑 다른 점은 데이터가 수백만 개여도 빠르게 검색 가능하고, 동시에 여러 사람이 접근해도 괜찮아.",
+        lang: "CREATE TABLE users (...)"
+      },
+      {
+        term: "행 (Row)", short: "데이터 한 건", analogy: "엑셀 한 줄",
+        detail: "엑셀에서 한 사람의 데이터가 한 줄에 들어가잖아. 그 한 줄이 Row(행)이야.\n\n주문 1건 = 1 Row, 회원 1명 = 1 Row, 상품 1개 = 1 Row.\n\nRow가 100만 개면 데이터가 100만 건 있는 거야. 쿠팡 orders 테이블 Row가 몇 억 개는 됐겠지.",
+        lang: "{ id:1, name:'현준', age:24 }"
+      },
+      {
+        term: "열 (Column)", short: "데이터 항목", analogy: "엑셀 항목 제목",
+        detail: "엑셀 맨 위 줄에 \"이름\", \"나이\", \"전화번호\" 써놓잖아. 그게 Column(열)이야.\n\nusers 테이블이면 id, name, email, password, created_at 같은 컬럼들이 있어.\n\n컬럼 설계를 잘 해야 해. 나중에 추가하거나 바꾸기 힘드니까. 창고 선반 처음에 잘 구획해놔야 나중에 안 고생하지.",
+        lang: "id | name | email | created_at"
+      },
+      {
+        term: "쿼리 (Query)", short: "DB에 보내는 요청문", analogy: "창고에 보내는 메모",
+        detail: "\"3번 선반 빨간 박스 중에서 2024년 이후 입고된 것만 가져와\" — 이게 쿼리야.\n\nDB에게 데이터 꺼내달라고 쓰는 요청문. SQL로 작성해.\n\n쿼리를 잘 짜면 빠르고 효율적으로 데이터 가져와. 못 짜면 DB가 힘들어서 서비스 전체가 느려져. \"쿼리 최적화\"는 개발자 핵심 역량 중 하나야.",
+        lang: "SELECT * FROM orders WHERE user_id=1"
+      },
+      {
+        term: "JOIN", short: "여러 테이블 연결", analogy: "두 엑셀을 VLOOKUP으로 연결",
+        detail: "주문 테이블엔 user_id만 있어. 사용자 이름을 보려면 users 테이블을 끌어와야 해.\n\nVLOOKUP처럼 두 표를 연결해서 한 번에 보는 게 JOIN이야.\n\n\"주문한 사람 이름이랑 주문 상품명이랑 같이 봐\" — 이런 거 할 때 orders 테이블과 users 테이블을 JOIN해서 조회해.",
+        lang: "SELECT * FROM orders JOIN users ON ..."
+      },
+      {
+        term: "인덱스 (Index)", aliases: ["index", "DB index", "색인"],
+        triggers: ["인덱스", "index", "색인", "검색 빠르게", "쿼리 느림"],
+        short: "DB 검색을 빠르게 하는 색인", analogy: "도서관 책 카드함",
+        detail: "네가 도서관에서 '해리포터' 책을 찾을 때 1층부터 한 칸씩 다 뒤지면 하루 종일 걸리겠지? 근데 입구에 카드함(작가별/제목별 정렬)이 있으면 5초 만에 'F-3-12 칸'을 알아내잖아. 인덱스가 딱 그거야.\n\n네 스마트스토어 주문 DB에 주문 100만 건 쌓였다고 해봐. '주문번호 20260510-XXX 찾아' 하면 인덱스 없으면 100만 줄 다 읽어. 인덱스 걸어두면 0.001초. 대신 인덱스도 공간 먹고, 새 주문 들어올 때마다 인덱스도 같이 갱신하니까 쓰기는 살짝 느려져. 자주 검색하는 컬럼(주문번호/고객전화)에만 거는 게 정답이야.",
+        example: "CREATE INDEX idx_order_no ON orders(order_no);\n-- 이제 WHERE order_no = '...' 검색이 100배 빨라짐",
+        lang: "SQL / DB"
+      },
+      {
+        term: "트랜잭션 (Transaction)", aliases: ["transaction", "트랜잭션", "TX"],
+        triggers: ["트랜잭션", "transaction", "commit", "rollback", "원자성"],
+        short: "전부 성공 아니면 전부 취소", analogy: "계좌이체 한 묶음",
+        detail: "네가 친구한테 5만원 송금한다고 쳐. 내 계좌 -5만원, 친구 계좌 +5만원, 이 두 개가 동시에 일어나야지. 만약 내 계좌만 빠지고 친구 계좌에 안 들어가면? 5만원이 공중분해되잖아. 트랜잭션은 '둘 다 성공하든지 둘 다 없던 일로 하든지' 보장하는 묶음이야.\n\n네 스토어에서 주문이 들어오면 (1) 주문 테이블에 추가 (2) 재고 -1 (3) 결제내역 추가, 이 3개를 트랜잭션으로 묶어. 중간에 DB 끊기면 BEGIN한 거 다 ROLLBACK 되고, 다 성공하면 COMMIT. 안 묶으면 재고는 빠졌는데 주문은 안 들어간 좀비 상태가 생겨.",
+        example: "BEGIN;\nUPDATE stock SET qty = qty - 1 WHERE sku = 'A001';\nINSERT INTO orders (...) VALUES (...);\nCOMMIT; -- 또는 에러나면 ROLLBACK",
+        lang: "SQL / DB"
+      },
+      {
+        term: "ORM (Object-Relational Mapping)", aliases: ["ORM", "오알엠", "Sequelize", "Prisma", "TypeORM"],
+        triggers: ["ORM", "Prisma", "Sequelize", "TypeORM", "객체 관계 매핑"],
+        short: "DB 테이블을 객체로 다루는 도구", analogy: "한영 자동 통역기",
+        detail: "DB는 SQL이라는 언어를 쓰고 네 Node.js 코드는 자바스크립트 객체를 쓰지. 둘이 말이 안 통해. ORM은 그 사이에 앉아서 자동 통역해주는 통역사야.\n\n네가 그냥 `Order.findAll({ where: { status: '발송준비' } })` 하면 ORM이 뒤에서 `SELECT * FROM orders WHERE status = '발송준비'`로 바꿔서 DB한테 보내줘. CJ 송장번호 받아온 다음 `order.tracking = 'CJ123'; await order.save();` 하면 UPDATE 쿼리 자동 생성. SQL 직접 안 짜도 돼. 단점은 복잡한 조회는 ORM이 비효율 쿼리를 만들 수 있어서 가끔 SQL 직접 써야 해.",
+        example: "// Prisma 예시\nconst orders = await prisma.order.findMany({\n  where: { status: '발송준비' }\n});",
+        lang: "JavaScript / Node.js"
+      },
+      {
+        term: "NoSQL", aliases: ["NoSQL", "노에스큐엘", "MongoDB", "Redis", "DynamoDB"],
+        triggers: ["NoSQL", "MongoDB", "Redis", "비관계형", "도큐먼트 DB"],
+        short: "표 형식 아닌 자유 구조 DB", analogy: "파일별로 다른 메모장",
+        detail: "관계형 DB(MySQL 같은 거)는 엑셀처럼 칸이 딱 정해져 있어. '주문' 시트는 무조건 [주문번호/고객명/금액] 칸. 한 칸이라도 어기면 안 받아줘. NoSQL은 메모장 폴더 같은 거야. 주문1.json엔 [주문번호/고객명], 주문2.json엔 [주문번호/고객명/메모/이미지URL] 이래도 OK.\n\n1688 상품 데이터를 받아오면 어떤 상품은 옵션 5개, 어떤 건 30개, 어떤 건 동영상 URL까지 있잖아. 이런 들쭉날쭉한 데이터는 MongoDB 같은 NoSQL이 편해. 정형화된 주문/회계 데이터는 관계형 DB(PostgreSQL/MySQL), 비정형 상품/로그 데이터는 NoSQL, 이렇게 섞어 써.",
+        example: "// MongoDB 도큐먼트 예시 - 상품마다 필드 다름\n{ sku: 'A001', name: '필터', options: ['일반'] }\n{ sku: 'B002', name: '램프', options: [/*30개*/], video: '...' }",
+        lang: "DB"
+      },
+      {
+        term: "마이그레이션 (Migration)", aliases: ["migration", "마이그레이션", "스키마 변경", "DB 이전"],
+        triggers: ["마이그레이션", "migration", "스키마 변경", "테이블 추가"],
+        short: "DB 구조 변경을 코드로 관리", analogy: "창고 구조 개조 설계도",
+        detail: "네 주문 DB에 '배송메모' 칸을 새로 추가하고 싶다고 쳐. 그냥 운영 DB에서 ALTER TABLE 때리면? 백업도 안 했고, 다른 PC에선 그 칸이 없어서 코드가 터져. 마이그레이션은 '이번에 이 칸 추가했음' 같은 변경 이력을 파일로 남겨서, 어느 환경에서든 같은 상태로 맞춰주는 거야.\n\n네가 로컬에서 테스트하다 칸 추가했으면 마이그레이션 파일이 자동 생성돼. 운영 서버 배포할 때 `npx prisma migrate deploy` 한 줄이면 운영 DB도 똑같이 칸이 추가돼. 또 잘못 바꿨으면 down 마이그레이션으로 되돌릴 수도 있어. 안 쓰면 '왜 내 PC에선 되는데 서버에선 안 됨?' 지옥 옴.",
+        example: "// 20260510_add_memo.js\nup: () => queryInterface.addColumn('orders', 'memo', DataTypes.TEXT),\ndown: () => queryInterface.removeColumn('orders', 'memo')",
+        lang: "DB / Node.js"
+      },
+      {
+        term: "백업 (Backup)", aliases: ["backup", "백업", "스냅샷", "snapshot"],
+        triggers: ["백업", "backup", "복원", "restore", "스냅샷"],
+        short: "DB 통째로 복사 보관", analogy: "금고 사본",
+        detail: "네가 5년치 주문 데이터, 고객 연락처, CJ 송장 매칭 기록을 DB에 다 넣어뒀다고 쳐. 어느 날 실수로 DELETE FROM orders 쳤어(WHERE 빼먹고). 5년이 0초 만에 증발해. 백업이 없으면 그날로 사업 끝.\n\n백업은 DB를 통째로 떠서 다른 곳에 사본을 두는 거야. 매일 새벽 3시에 자동으로 떠서 외장하드/AWS S3/구글 드라이브에 보내. 종류는 (1) 풀백업: 통째로 다 (2) 증분백업: 어제 이후 바뀐 것만 - 두 개 섞어 써. 사고 났을 때 백업에서 '어제 자정 상태'로 복원(restore)하면 살아나. 백업은 매일 자동, 복원은 1년에 한 번 직접 테스트해봐야 진짜 살아있는 거야.",
+        example: "# MySQL 풀백업\nmysqldump -u root -p kojon_db > backup_20260510.sql",
+        lang: "DB"
+      },
+      {
+        term: "외래 키 (Foreign Key)", aliases: ["foreign key", "FK", "외래키"],
+        triggers: ["외래키", "foreign key", "FK", "참조 무결성"],
+        short: "다른 표를 가리키는 연결 칸", analogy: "주민등록번호 참조",
+        detail: "네가 [고객] 표랑 [주문] 표를 따로 만들었어. 주문마다 고객 정보를 통째로 적으면 똑같은 정보 100번 중복되잖아. 그래서 [주문] 표에는 customer_id 칸만 두고, 거기에 [고객] 표의 id를 적어. 이 customer_id가 외래 키야. '내 정보는 [고객] 표 가서 봐' 하는 포인터.\n\n외래 키 걸어두면 좋은 점: (1) DB가 '없는 고객 id 적었네?' 하고 거부해줘 - 잘못된 데이터 차단. (2) 고객 삭제할 때 '주문이 남아있는데 고객을 지우면 안 되지' 하고 막아줘. 네 스토어에서 [상품]-[주문]-[고객]-[배송] 표가 다 외래 키로 연결돼 있어야 데이터가 꼬이지 않아.",
+        example: "CREATE TABLE orders (\n  id INT PRIMARY KEY,\n  customer_id INT,\n  FOREIGN KEY (customer_id) REFERENCES customers(id)\n);",
+        lang: "SQL"
+      },
+      {
+        term: "기본 키 (Primary Key)", aliases: ["primary key", "PK", "기본키", "주키"],
+        triggers: ["기본키", "primary key", "PK", "유일 식별자"],
+        short: "행마다 유일한 식별 번호", analogy: "사원번호",
+        detail: "회사 직원 명부 만들 때 '홍길동'이 두 명이면 누가 누군지 모르잖아. 그래서 사원번호를 따로 부여해. 1번 홍길동, 2번 홍길동. 사원번호는 절대 안 겹치고, 비어있을 수 없고, 한 명당 하나. 이게 기본 키야.\n\nDB 모든 테이블은 기본 키가 있어야 해. 네 [주문] 표라면 order_id가 PK. 같은 PK가 두 번 들어가면 DB가 거부해(중복 차단). NULL도 못 들어가(빈 값 차단). 보통 INT AUTO_INCREMENT로 1, 2, 3... 자동 증가시키거나, UUID(랜덤 32자)를 써. 외래 키는 다른 표의 PK를 가리키는 거니까, PK 없으면 외래 키도 못 걸어. 모든 데이터 관계의 출발점이야.",
+        example: "CREATE TABLE customers (\n  id INT AUTO_INCREMENT PRIMARY KEY,\n  name VARCHAR(50)\n);",
+        lang: "SQL"
+      }
+    ]
+  },
+  {
+    id: "deploy",
+    label: "배포 / 운영",
+    color: "var(--c-deploy)",
+    terms: [
+      {
+        term: "CI/CD", aliases: ["CI/CD", "Continuous Integration", "Continuous Deployment", "자동 배포 파이프라인"],
+        triggers: ["CI/CD", "pipeline", "Jenkins", "GitLab CI", "deploy pipeline", "build pipeline"],
+        short: "자동 빌드·자동 배포", analogy: "자동 컨베이어 벨트",
+        detail: "CI/CD는 네가 코드를 고치고 git push만 하면, 알아서 테스트 돌리고 빌드하고 서버에 배포까지 해주는 자동화 파이프라인이야.\n\n옛날엔 코드 고치면 직접 서버 접속해서 파일 올리고, 재시작하고, 안 되면 롤백하고… 손으로 다 했어. CI(지속적 통합)는 푸시할 때마다 자동으로 테스트하고, CD(지속적 배포)는 통과한 코드를 서버에 자동으로 올려.\n\n공장 컨베이어 벨트랑 같아. 한 번 라인 깔아두면, 부품 올리기만 하면 끝까지 알아서 흘러가. 네가 CJ 자동화 봇을 매일 고치는데 매번 수동 배포하면 시간이 너무 들잖아. CI/CD 깔아두면 push 한 번에 5분 뒤 서버에 반영. 사고도 줄어.",
+        example: "git push origin main  →  자동으로 테스트 → 빌드 → 배포",
+        lang: "DevOps"
+      },
+      {
+        term: "GitHub Actions", aliases: ["GitHub Actions", "GHA", "github 액션", "workflow"],
+        triggers: ["GitHub Actions", ".github/workflows", "uses:", "runs-on:", "actions/checkout"],
+        short: "깃허브가 주는 자동화 일꾼", analogy: "깃허브 알바생",
+        detail: "GitHub Actions는 깃허브가 무료로 빌려주는 자동화 일꾼이야. 코드를 푸시하거나 PR을 올리면, 미리 적어둔 일을 알아서 처리해줘.\n\n네 깃허브 저장소에 `.github/workflows/deploy.yml` 같은 파일 하나 만들어두면, 거기 적은 대로 '푸시할 때마다 npm test 돌리고, 통과하면 Vercel에 배포해' 같은 일을 자동으로 해. 노트북 꺼져 있어도 깃허브 서버에서 돌아감.\n\n깃허브가 고용해준 알바생한테 매뉴얼(.yml 파일) 던져주는 느낌이야. 1688 크롤러 코드를 깃허브에 올려놓으면, 매일 아침 알바생이 '코드 켜서 1688 데이터 받아오기' 자동 실행 → 결과 저장. 월 2000분까지 무료라 개인 프로젝트엔 사실상 공짜.",
+        example: "# .github/workflows/deploy.yml\non: push\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    steps:\n      - run: npm test",
+        lang: "DevOps, GitHub"
+      },
+      {
+        term: "로깅 (Logging)", aliases: ["logging", "로깅", "log", "로그", "console.log"],
+        triggers: ["console.log", "logger", "winston", "pino", "log.info", "logging"],
+        short: "프로그램의 일기장", analogy: "비행기 블랙박스",
+        detail: "로깅은 프로그램이 뭘 했는지 시간순으로 기록해두는 거야. 나중에 문제 생기면 이 기록(로그) 뒤져서 어디서 뭐가 잘못됐는지 추적해.\n\n예를 들어 CJ 발주 자동화가 새벽에 갑자기 멈췄다 치면, 로그가 없으면 '왜 멈췄지?' 미궁이지. 근데 '03:14 주문 12건 가져옴 → 03:15 환율 API 응답 없음 → 03:16 종료' 이렇게 적혀 있으면 환율 API 문제구나 바로 알지.\n\n비행기 블랙박스랑 똑같아. 사고 나기 전에 뭘 하고 있었는지 다 적혀 있어야 원인 파악이 돼. console.log도 로깅이긴 한데, 진짜 운영에선 winston·pino 같은 라이브러리 써서 시간/레벨(info/warn/error)/파일 저장까지 묶어서 관리해.",
+        example: "logger.info('주문 12건 처리 완료')\nlogger.error('환율 API 실패', err)",
+        lang: "Node.js, 운영"
+      },
+      {
+        term: "모니터링 / 알림", aliases: ["monitoring", "모니터링", "alerting", "알림", "observability", "관제"],
+        triggers: ["monitoring", "alert", "Sentry", "Datadog", "Grafana", "Slack webhook", "uptime"],
+        short: "이상 생기면 즉시 알람", analogy: "병원 심전도",
+        detail: "모니터링은 네 서버·프로그램이 잘 돌아가는지 계속 지켜보고, 이상하면 카톡이나 슬랙으로 즉시 알려주는 거야.\n\n예를 들어 네이버 톡톡 봇 서버가 새벽 3시에 죽었는데, 다음 날 아침에 발견하면 손님 항의 폭주잖아. 모니터링 깔아두면 봇이 응답 안 하기 시작한 1분 안에 'CPU 100%, 응답 없음' 카톡이 옴. 바로 일어나서 재시작 가능.\n\n중환자실 심전도 모니터랑 같아. 환자 상태가 이상해지면 삐삐 울려서 간호사 호출하잖아. Sentry는 에러 자동 수집, Datadog·Grafana는 CPU/메모리 그래프, UptimeRobot은 사이트 죽었나 1분마다 체크. 영상 자동화 서버처럼 24시간 돌아야 하는 거엔 필수야.",
+        example: "// Sentry 에러 자동 보고\nSentry.captureException(err)",
+        lang: "DevOps, 운영"
+      },
+      {
+        term: "롤백 (Rollback)", aliases: ["rollback", "롤백", "되돌리기", "revert"],
+        triggers: ["rollback", "git revert", "vercel rollback", "이전 버전", "되돌리기"],
+        short: "이전 버전으로 되돌리기", analogy: "엘리베이터 1층 버튼",
+        detail: "롤백은 새로 배포한 버전이 망했을 때, 직전에 잘 돌아가던 버전으로 즉시 되돌리는 거야.\n\n예를 들어 네가 CJ 자동화 봇을 새 코드로 배포했는데, 5분 뒤에 주문 처리가 다 실패한다는 걸 발견했어. 원인 찾아 고치는 데 1시간 걸리면 그동안 손님 다 놓치잖아. 롤백 한 번 누르면 30초 안에 어제 버전으로 돌아감 — 일단 살려놓고 천천히 원인 분석.\n\n엘리베이터에서 잘못 눌렀을 때 '1층' 다시 누르면 내려오는 거랑 같아. Vercel·AWS는 클릭 한 번으로 롤백 지원하고, git에서는 'git revert'로 특정 커밋만 취소 가능. 배포할 땐 항상 '되돌릴 수 있는지'부터 확인하는 게 운영의 기본기야.",
+        example: "vercel rollback  # 이전 배포로 즉시 복귀\ngit revert HEAD  # 마지막 커밋 취소",
+        lang: "DevOps, Git"
+      },
+      {
+        term: "헬스 체크 (Health Check)", aliases: ["health check", "헬스체크", "헬스 체크", "ping", "/health"],
+        triggers: ["health check", "/health", "/healthz", "ping", "liveness", "readiness"],
+        short: "서버 살아있나 확인", analogy: "건강검진",
+        detail: "헬스 체크는 '너 살아있냐?' 묻는 짧은 신호야. 서버가 평소 30초마다 '응 살아있어'라고 답하면 정상, 답 없으면 죽은 걸로 판단.\n\n보통 서버에 `/health`라는 주소를 하나 만들어두고, 거기 접속하면 'OK' 한 줄만 돌려주게 해. 그러면 모니터링 시스템이 1분마다 그 주소 찔러보고, 응답 없으면 자동으로 알람 보내거나 서버 재시작시켜.\n\n매일 아침 출근하자마자 '혈압 정상, 맥박 정상' 체크하는 거랑 같아. 네가 1688 크롤링 봇을 24시간 돌릴 때, 헬스 체크 안 깔아두면 죽어도 모르고 며칠 지나가. AWS·쿠버네티스 같은 데서는 헬스 체크 실패하면 자동으로 그 서버 죽이고 새로 띄워주기까지 함.",
+        example: "app.get('/health', (req, res) => res.send('OK'))",
+        lang: "Node.js, 운영"
+      }
+    ]
+  },
+  {
+    id: "test",
+    label: "테스트",
+    color: "var(--c-test)",
+    terms: [
+      {
+        term: "단위 테스트 (Unit Test)", aliases: ["Unit Test", "유닛 테스트", "단위테스트"],
+        triggers: ["단위 테스트", "unit test", "유닛 테스트", "단위테스트"],
+        short: "함수 하나만 따로 검증하는 테스트", analogy: "공장 부품 검수",
+        detail: "자동차 공장에서 완성차를 만들기 전에 나사 하나, 볼트 하나가 제대로 만들어졌는지 따로 검사하잖아. 단위 테스트가 그거야. 함수 하나, 작은 모듈 하나만 떼서 \"이 입력 넣으면 이 결과가 나와야 해\" 확인하는 거지.\n\n예를 들어 네가 운송장번호 형식 검증 함수를 만들었으면, \"123456789 넣으면 true, abc 넣으면 false\" 이런 케이스를 다 테스트해. Jest나 Vitest 같은 도구를 많이 써. 단위 테스트가 잘 갖춰져 있으면 코드를 고쳐도 어디 망가졌는지 바로 알 수 있어서 마음 편히 수정할 수 있어.",
+        example: "test('합계', () => {\n  expect(sum(2, 3)).toBe(5);\n});",
+        lang: "JavaScript / 테스팅"
+      },
+      {
+        term: "통합 테스트 (Integration Test)", aliases: ["Integration Test", "통합테스트"],
+        triggers: ["통합 테스트", "integration test", "통합테스트"],
+        short: "여러 모듈이 같이 잘 작동하는지 검증", analogy: "음식점 풀코스 시식",
+        detail: "음식점에서 재료 하나하나 맛보는 게 아니라, 전채-메인-디저트가 어울리는지 풀코스로 먹어보는 게 통합 테스트야. 각 모듈은 단위 테스트로 통과했어도, 합쳐놓으면 안 맞는 경우가 있거든.\n\n네 스마트스토어 주문 자동화로 치면 \"주문 가져오기 → 운송장 매칭 → CJ API 발송\"이 한 번에 잘 돌아가는지 보는 거야. 실제 DB나 API에 연결해서 흐름 전체를 검증하니까 단위 테스트보다 느리지만, \"진짜로 끝까지 돌아가는가\"를 보증해줘. 보통 단위 테스트가 80%, 통합 테스트가 15% 정도 비율로 짠다고 해.",
+        example: "test('주문→발송 플로우', async () => {\n  const r = await 주문처리(주문);\n  expect(r.운송장).toBeDefined();\n});",
+        lang: "JavaScript / 테스팅"
+      },
+      {
+        term: "모킹 (Mocking / Mock)", aliases: ["Mock", "Mocking", "모의객체", "스텁"],
+        triggers: ["모킹", "mock", "mocking", "모의객체", "stub", "스텁"],
+        short: "진짜 대신 가짜 객체로 대체하기", analogy: "영화 촬영 더미",
+        detail: "영화에서 실제 폭발 대신 더미를 쓰거나, 위험한 장면에서 스턴트맨이 대신 하잖아. 모킹이 그거야. 테스트할 때 진짜 API나 DB 대신 \"가짜\"를 끼워서 원하는 응답을 미리 정해놓는 거지.\n\n네가 CJ 발송 함수를 테스트할 때 진짜 CJ API를 호출하면 매번 돈 들고 운송장이 진짜로 발급돼버리잖아. 그래서 fetch를 모킹해서 \"이 요청 들어오면 가짜 운송장 반환\" 이렇게 만들어. 외부 의존성을 끊고 빠르고 안전하게 테스트할 수 있어. Jest의 jest.mock()이나 sinon이 대표적인 도구야.",
+        example: "jest.mock('axios');\naxios.get.mockResolvedValue({ data: '가짜응답' });",
+        lang: "JavaScript / 테스팅"
+      },
+      {
+        term: "테스트 커버리지 (Coverage)", aliases: ["Coverage", "커버리지", "test coverage"],
+        triggers: ["커버리지", "coverage", "테스트 커버리지"],
+        short: "코드의 몇 %가 테스트되었는지 비율", analogy: "건강검진 항목 체크",
+        detail: "건강검진 받을 때 \"심장, 폐, 위, 간\" 중 몇 군데 검사했는지 체크리스트가 있잖아. 커버리지가 그거야. 네가 짠 코드 중 몇 %가 테스트로 \"한 번이라도 실행됐는지\" 측정해주는 지표지.\n\n80% 커버리지면 코드 100줄 중 80줄이 테스트에서 한 번이라도 거쳐갔다는 뜻이야. 100%가 무조건 좋은 건 아냐 — 의미 없는 줄까지 억지로 테스트하느라 시간 낭비할 수 있거든. 보통 핵심 로직 80~90% 정도를 목표로 해. Jest는 --coverage 옵션 하나로 리포트를 쫙 뽑아주고, 안 테스트된 줄에 빨간색이 칠해져서 한눈에 보여.",
+        example: "// package.json\n\"test\": \"jest --coverage\"",
+        lang: "JavaScript / 테스팅"
+      },
+      {
+        term: "어설션 (Assertion / expect)", aliases: ["Assertion", "expect", "단언"],
+        triggers: ["어설션", "assertion", "expect", "assert", "단언"],
+        short: "결과가 기대와 같은지 단언하는 구문", analogy: "도장 찍기 검수",
+        detail: "택배 받을 때 \"이거 내가 주문한 거 맞지?\" 하면서 송장이랑 대조해서 도장 찍잖아. 어설션이 그거야. \"이 값은 반드시 5여야 한다\" \"이 객체는 반드시 운송장번호를 가져야 한다\" 같은 단언을 코드로 박아두는 거지.\n\nJest에서는 expect(값).toBe(5) 형태로 쓰고, 기대와 다르면 테스트가 실패해. expect(...).toEqual(...), .toContain(...), .toThrow() 등 다양한 매처가 있어. 한 테스트에 여러 어설션을 둘 수 있고, 하나라도 틀리면 그 테스트는 빨간불이야. 좋은 테스트는 어설션이 명확하고 구체적이야.",
+        example: "expect(주문.상태).toBe('발송완료');\nexpect(목록).toHaveLength(3);",
+        lang: "JavaScript / 테스팅"
+      }
+    ]
+  },
+  {
+    id: "security",
+    label: "보안",
+    color: "var(--c-security)",
+    terms: [
+      {
+        term: "인증 (Authentication / Auth)", aliases: ["Authentication", "Auth", "인증", "authn"],
+        triggers: ["authentication", "인증", "로그인", "auth", "401"],
+        short: "너 누구야? 신원 확인", analogy: "공항 여권 검사",
+        detail: "공항에서 '여권 보여주세요' 하는 게 인증이야. '당신이 진짜 그 사람인지' 확인하는 절차지. ID/비번, OAuth 토큰, 지문, 얼굴인식 다 인증 수단이야.\n\n네이버 커머스 API는 OAuth 토큰으로, CJ대한통운 DX API는 발급받은 API 키로, 1688은 AppKey+서명으로 인증해. 토스증권 API는 사용자 OAuth + 모바일 인증서까지 요구하지. 인증 실패하면 보통 401 Unauthorized 에러를 돌려줘. 인증(Authn)이랑 다음 항목 인가(Authz)는 자주 헷갈리는데 — 인증은 '너 누구야', 인가는 '너 뭐 할 수 있어'야.",
+        lang: "Security"
+      },
+      {
+        term: "인가 (Authorization)", aliases: ["Authorization", "인가", "권한", "authz"],
+        triggers: ["authorization", "인가", "권한", "권한없음", "403"],
+        short: "너 이거 해도 돼? 권한 확인", analogy: "VIP 라운지 출입증",
+        detail: "공항에서 여권 검사(인증) 통과해도, 일등석 라운지는 일등석 티켓 있어야 들어가잖아. 그게 인가야. '신원 확인됐는데, 이 행동을 할 권한이 있나?' 확인하는 단계지.\n\n예를 들어 네이버 스마트스토어에 직원 계정 만들어서 인증은 됐는데, 정산금 인출 권한은 사장님 계정에만 있을 수 있어. CJ DX API도 송장 조회는 되는데 발행은 권한 없는 키가 있고. 1688도 마찬가지. 인가 실패는 보통 403 Forbidden을 돌려줘. 401(인증실패)이랑 403(인가실패)은 다른 거니까 헷갈리지 마.",
+        lang: "Security"
+      },
+      {
+        term: "해싱 (Hashing / bcrypt)", aliases: ["Hashing", "Hash", "해싱", "bcrypt", "SHA"],
+        triggers: ["hash", "해싱", "bcrypt", "SHA-256", "비밀번호 저장"],
+        short: "되돌릴 수 없는 일방향 변환", analogy: "고기 분쇄기",
+        detail: "고기 갈아서 다진고기 만들면 다시 원래 덩어리로 못 되돌리잖아? 해싱이 그거야. 어떤 입력(비밀번호 'kojon1234')을 한 방향 변환해서 의미없어 보이는 고정 길이 문자열로 만들어. 같은 입력은 항상 같은 결과지만, 결과만 보고 원본 추론이 (이론상) 불가능해.\n\n비밀번호 DB에 절대 평문으로 저장하면 안 되고 반드시 해싱해서 저장해. 사용자가 로그인하면 입력한 비번을 해싱해서 DB값과 비교하는 거지. bcrypt는 일부러 느리게 만들어서 무차별 대입 공격을 어렵게 한 알고리즘이야. SHA-256, MD5 같은 일반 해시는 비번 저장에 쓰면 안 돼 — 너무 빨라서 해킹 쉬워. 꼭 bcrypt/argon2/scrypt 써.",
+        example: "const hash = await bcrypt.hash('myPw', 10);",
+        lang: "Security"
+      },
+      {
+        term: "암호화 (Encryption)", aliases: ["Encryption", "암호화", "encrypt", "decrypt"],
+        triggers: ["encryption", "암호화", "복호화", "AES", "RSA", "TLS"],
+        short: "키로 잠그고 키로 푸는 양방향 변환", analogy: "금고 열쇠",
+        detail: "해싱은 고기 분쇄기(돌이킬 수 없음)인데, 암호화는 금고야. 키로 잠그면 아무도 내용 못 보지만, 같은(또는 짝꿍) 키로 다시 열 수 있어. 양방향이라는 게 핵심.\n\n대칭키(AES) — 같은 키로 잠그고 풀어. 빠르고 간단. 파일 암호화에 많이 써. 비대칭키(RSA) — 공개키로 잠그면 개인키로만 풀 수 있어. HTTPS(TLS)가 이걸로 안전 통신해. 사장님이 1688/CJ/네이버 API 호출할 때 https://로 시작하면 자동으로 TLS 암호화 통신이 돼서 중간에서 누가 엿들어도 내용을 못 봐. .env에 저장하는 API 키도 가능하면 추가 암호화하는 게 좋아.",
+        lang: "Security"
+      },
+      {
+        term: "XSS (Cross-Site Scripting)", aliases: ["XSS", "크로스사이트스크립팅"],
+        triggers: ["XSS", "xss", "크로스사이트", "스크립트삽입"],
+        short: "악성 스크립트를 페이지에 심는 공격", analogy: "위조 포스트잇",
+        detail: "네 사이트 게시판에 누가 글을 쓰는데 본문에 `<script>` 태그를 슬쩍 끼워넣었다고 해봐. 다른 방문자가 그 글을 보는 순간 그 스크립트가 그 사람 브라우저에서 실행돼서 쿠키나 로그인 세션을 훔쳐가. 그게 XSS야.\n\n방어법: 사용자 입력은 절대 그대로 화면에 박지 말고, HTML 특수문자(`<`, `>`, `&`, `\"`)를 이스케이프 처리해. React/Vue 같은 모던 프레임워크는 기본적으로 자동 이스케이프해줘서 안전한 편이야. 만약 사장님이 네이버 톡톡 자동응답 봇이나 인스타 댓글 자동화 만든다면, 받은 텍스트를 다른 곳에 출력할 때 꼭 이스케이프하고 dangerouslySetInnerHTML 같은 건 절대 쓰지 마.",
+        lang: "Security/Web"
+      },
+      {
+        term: "CSRF (Cross-Site Request Forgery)", aliases: ["CSRF", "XSRF", "사이트간 요청 위조"],
+        triggers: ["CSRF", "csrf", "XSRF", "csrf token", "사이트간요청위조"],
+        short: "로그인 상태 악용해 위조 요청 보내는 공격", analogy: "타인 도장 몰래 찍기",
+        detail: "네가 네이버 스토어센터에 로그인된 상태에서 다른 악성 사이트를 방문했어. 그 사이트가 몰래 '네이버 스토어센터로 정산금 송금' 요청을 만들어서 보내. 브라우저는 자동으로 네 로그인 쿠키를 같이 보내니까 서버는 사장님이 보낸 거라고 착각해. 이게 CSRF야.\n\n방어법: 1) CSRF 토큰 — 폼마다 랜덤 토큰을 넣고 서버가 검증. 2) SameSite 쿠키 — 다른 사이트에서 출발한 요청에는 쿠키 안 보냄. 3) 중요한 작업은 추가 인증(비번 재입력, OTP). XSS랑 자주 헷갈리는데 — XSS는 스크립트 삽입, CSRF는 위조 요청이야.",
+        lang: "Security/Web"
+      },
+      {
+        term: "SQL 인젝션 (SQL Injection)", aliases: ["SQL Injection", "SQLi", "SQL 인젝션", "에스큐엘 인젝션"],
+        triggers: ["sql injection", "SQL 인젝션", "SQLi", "drop table", "OR 1=1"],
+        short: "DB 쿼리에 악성 SQL 끼워넣는 공격", analogy: "은행 입금 서류에 출금 명령 끼워쓰기",
+        detail: "사용자 입력을 SQL 쿼리에 그대로 박아 넣을 때 생기는 공격이야. 예를 들어 검색창에 `'; DROP TABLE orders; --` 같은 걸 입력했는데 코드가 이걸 그대로 SQL로 합치면? 주문 테이블이 통째로 날아가버려. 'OR 1=1' 같은 트릭으로 비번 우회 로그인도 가능해.\n\n방어법: 절대 문자열 합치기로 SQL 만들지 말고 반드시 파라미터 바인딩(prepared statement) 써. 예: `db.query('SELECT * FROM orders WHERE id = ?', [userInput])` 이렇게. 사장님 자동화 코드에서 1688 SKU나 네이버 주문번호 같은 외부 입력을 DB에 넣을 때 이거 안 지키면 한순간에 데이터 다 날아가. ORM(Sequelize, Prisma)을 쓰면 기본적으로 안전하게 처리돼.",
+        example: "// 안전: 파라미터 바인딩\ndb.query('SELECT * FROM users WHERE id=?', [id]);",
+        lang: "Security/DB"
+      },
+      {
+        term: "API 키 (API Key)", aliases: ["API Key", "API 키", "에이피아이 키", "API token"],
+        triggers: ["api key", "API키", "API 키", "x-api-key", "client_secret"],
+        short: "API 호출 자격을 증명하는 비밀 문자열", analogy: "회원제 헬스장 카드키",
+        detail: "헬스장 카드키 같은 거야. 그게 있으면 회원 자격 인증되고, 잃어버리면 누구나 들어갈 수 있어서 위험해. API 키는 보통 긴 랜덤 문자열이고 헤더(Authorization, x-api-key)나 쿼리 파라미터로 같이 보내.\n\n절대 하지 말아야 할 것: 1) GitHub 공개 저장소에 푸시 — 봇이 30초 안에 긁어가서 도용해. 2) 프론트엔드 코드에 박기 — 개발자 도구 열면 다 보여. 3) 평문으로 채팅·이메일 공유.\n\n해야 할 것: .env 파일에 저장하고 .gitignore에 등록, 권한은 최소한만(읽기 전용 키 따로 발급), 정기적으로 로테이션, 노출됐다 싶으면 즉시 폐기/재발급. CJ DX API, 네이버 커머스, 1688, 토스 모두 키 관리가 핵심 보안 작업이야.",
+        example: "// .env\nCJ_API_KEY=xxxxxxxxxxxx\n// 코드\nprocess.env.CJ_API_KEY",
+        lang: "Security"
+      },
+      {
+        term: "Rate Limiting (요청 제한)", aliases: ["Rate Limiting", "요청 제한", "rate limit", "throttle"],
+        triggers: ["rate limit", "rate limiting", "요청제한", "throttle", "429", "Too Many Requests"],
+        short: "단위 시간당 요청 횟수 제한", analogy: "ATM 일일 인출 한도",
+        detail: "ATM에서 하루에 얼마 이상 못 뽑게 한도 걸어두잖아. API도 똑같아. 1초에 10번까지, 1분에 600번까지, 하루 10만번까지 — 이런 식으로 호출 횟수를 제한해. 서버 보호하고 공정 사용 보장하려고.\n\n넘으면 429 Too Many Requests 에러를 돌려줘. 1688 OpenAPI는 초당 호출 제한이 빡빡하고, 네이버 커머스 API도 분당 호출 한도가 있어. CJ DX API도 마찬가지. 사장님이 주문 1000건 자동발주 돌리다 429 만나면 보통 setTimeout이나 p-limit 같은 라이브러리로 동시 호출수를 줄이고, 지수 백오프(실패하면 점점 더 길게 기다렸다 재시도)를 적용해. Retry-After 응답 헤더가 오면 그만큼 기다렸다 다시 시도하면 돼.",
+        example: "// 1초당 5건으로 제한\nconst limit = pLimit(5);\nawait Promise.all(orders.map(o => limit(() => api(o))));",
+        lang: "Security/API"
+      },
+      {
+        term: "솔트 (Salt)", aliases: ["Salt", "솔트"],
+        triggers: ["salt", "솔트", "rainbow table", "레인보우테이블"],
+        short: "해시에 추가하는 임의의 무작위 값", analogy: "도장 옆 랜덤 무늬",
+        detail: "비밀번호 해싱할 때 같은 비번 'kojon1234'를 똑같이 해싱하면 결과도 똑같아. 그러면 해커가 미리 만들어둔 '비번 → 해시' 사전(레인보우 테이블)으로 한 방에 뚫려. 솔트는 사용자마다 다른 랜덤 문자열을 비번에 섞어서 해싱하는 거야. 그러면 같은 비번이라도 솔트가 다르면 해시 결과가 완전 달라져.\n\n예: 비번 'kojon1234' + 솔트 'a8x2k1' → bcrypt 해싱. 솔트는 비밀이 아니야 — DB에 해시랑 같이 저장해도 돼. 핵심은 '사람마다 다르다'는 점이지. bcrypt는 솔트 자동 생성/저장을 해시 결과에 같이 넣어줘서 사장님은 신경 안 써도 알아서 처리돼. 그래도 개념은 알고 있어야 코드 리뷰할 때 보여.",
+        lang: "Security"
+      }
+    ]
+  },
+  {
+    id: "frontend",
+    label: "프론트 심화",
+    color: "var(--c-frontend)",
+    terms: [
+      {
+        term: "DOM (Document Object Model)", aliases: ["돔", "Document Object Model", "문서 객체 모델"],
+        triggers: ["DOM", "돔", "document.", "getElementBy"],
+        short: "HTML을 자바스크립트가 다룰 수 있는 형태", analogy: "집의 평면도",
+        detail: "브라우저는 HTML 문서를 받으면 그걸 트리(나무) 구조로 메모리에 펼쳐놔. 이 트리가 DOM이야. 자바스크립트는 이 트리를 보고 'h1 태그 글자 바꿔', '버튼 추가해' 같은 조작을 할 수 있어.\n\n집을 지을 때 종이 도면(HTML)이랑 별개로, 가구 위치까지 표시된 평면도(DOM)가 있다고 보면 돼. 인테리어 업자(자바스크립트)는 종이가 아니라 평면도를 보고 '소파를 여기로 옮겨' 같은 명령을 내려.\n\nClaude가 만든 토스/네이버 같은 사이트도 결국 DOM을 조작해서 화면을 바꾸는 거야. document.getElementById 같은 코드가 다 DOM 만지는 거지.",
+        example: "document.getElementById('btn').textContent = '주문';",
+        lang: "JS/Web"
+      },
+      {
+        term: "가상 DOM (Virtual DOM)", aliases: ["Virtual DOM", "vdom", "버추얼 돔"],
+        triggers: ["가상DOM", "Virtual DOM", "vdom", "가상 돔"],
+        short: "DOM의 메모리 속 복사본", analogy: "리모델링 미니어처",
+        detail: "진짜 DOM을 직접 수정하면 브라우저가 화면을 다시 그리느라 무거워. React 같은 라이브러리는 머릿속에 'DOM 복사본(가상 DOM)'을 가지고 있다가, 거기서 먼저 변경을 다 시뮬레이션해본 다음, 진짜 DOM에는 바뀐 부분만 콕 집어 반영해.\n\n인테리어 할 때 진짜 거실 가구를 매번 옮기지 말고, 미니어처로 먼저 배치해보다가 최종 안만 진짜 거실에 적용하는 거랑 같아. 훨씬 빠르고 효율적이지.\n\n사장님이 React로 뭔가 만들 때 알아서 해주니까 직접 코드 짤 일은 없어. 그냥 '왜 React가 빠르냐'의 답이 가상 DOM이라고 알면 돼.",
+        example: "// React가 내부적으로 가상 DOM 비교 후 갱신",
+        lang: "React/Vue"
+      },
+      {
+        term: "컴포넌트 (Component)", aliases: ["component", "컴포넌트", "구성요소"],
+        triggers: ["컴포넌트", "component", "Component"],
+        short: "재사용 가능한 UI 조각", analogy: "조립식 가구 모듈",
+        detail: "컴포넌트는 화면을 이루는 한 조각이야. 버튼 하나, 상품 카드 하나, 헤더 하나가 다 컴포넌트가 될 수 있어. 한 번 잘 만들어두면 여기저기 가져다 쓸 수 있지.\n\n이케아 가구를 떠올려봐. 서랍 모듈, 다리 모듈, 상판 모듈이 따로 있고, 조합해서 책상도 만들고 화장대도 만들잖아. 컴포넌트가 그 모듈이야. 스마트스토어 상품 카드를 한 번 컴포넌트로 만들어두면, 메인 페이지에서도 검색 결과에서도 추천 영역에서도 같은 카드를 그냥 갖다 쓰면 돼.\n\n속성(props)으로 제목/가격을 다르게 넣으면 같은 카드가 여러 모습으로 변신해. React, Vue, Svelte 다 이 개념이 핵심이야.",
+        example: "<ProductCard title=\"상품A\" price={9900} />",
+        lang: "React/Vue"
+      },
+      {
+        term: "상태 관리 (State / State Management)", aliases: ["state", "상태", "state management", "Redux", "Zustand"],
+        triggers: ["상태", "state", "Redux", "Zustand", "상태관리"],
+        short: "화면이 기억해야 할 데이터", analogy: "거실 분위기 스위치",
+        detail: "상태(state)는 '지금 이 화면이 어떤 모습이어야 하는지'를 결정하는 데이터야. 장바구니에 담긴 상품 수, 로그인 여부, 모달이 열려있는지 닫혀있는지 같은 거.\n\n거실의 조명 밝기, 음악 볼륨, 에어컨 온도 같은 게 다 거실의 '상태'잖아. 이걸 잘 관리해야 거실 분위기가 일관되지. 컴포넌트가 많아지면 '장바구니 개수'를 헤더도 알아야 하고, 카트 페이지도 알아야 하고, 결제 페이지도 알아야 해. 이걸 한 곳에서 통일되게 다루는 게 상태 관리야.\n\n간단하면 React의 useState로 충분하고, 커지면 Redux, Zustand, Recoil 같은 전문 도구를 쓰지. 토스 같은 큰 서비스는 다 상태 관리 도구를 써.",
+        example: "const [count, setCount] = useState(0);",
+        lang: "React/Vue"
+      },
+      {
+        term: "훅 (Hook / useState)", aliases: ["Hook", "useState", "useEffect", "훅스", "리액트 훅"],
+        triggers: ["훅", "Hook", "useState", "useEffect", "리액트훅"],
+        short: "함수형 컴포넌트의 능력 부여", analogy: "마법 도구 끼우기",
+        detail: "원래 React 컴포넌트는 '클래스'로 길게 써야 상태도 가지고 부수 효과도 처리할 수 있었어. 그런데 너무 복잡했지. 그래서 나온 게 훅(Hook). 함수형 컴포넌트에 useState, useEffect 같은 함수를 끼워서 같은 능력을 간단히 부여하는 방법이야.\n\n이름 그대로 '갈고리(hook)'를 걸어 능력을 가져온다고 보면 돼. useState는 '이 컴포넌트한테 기억력 줘', useEffect는 '화면이 바뀔 때마다 이 일 해' 같은 식.\n\n규칙 하나만 기억해. 훅은 컴포넌트 함수 맨 위에서만 호출하고, if문 안이나 반복문 안에서 부르면 안 돼. 순서가 꼬이면 React가 누가 누군지 못 찾거든.",
+        example: "const [name, setName] = useState('');",
+        lang: "React"
+      },
+      {
+        term: "SPA / SSR / CSR (렌더링 방식)", aliases: ["SPA", "SSR", "CSR", "렌더링", "Single Page App"],
+        triggers: ["SPA", "SSR", "CSR", "렌더링", "Server Side"],
+        short: "화면을 어디서 만들지 방식", analogy: "조리법 배달 vs 매장조리",
+        detail: "웹사이트 화면을 '누가, 어디서' 만드냐의 차이야.\n\nCSR(Client Side Rendering)은 빈 껍데기 HTML을 받고 브라우저(클라이언트)에서 자바스크립트가 다 그려. 첫 로딩은 느리지만 한 번 뜨면 페이지 이동이 빨라. SPA(Single Page Application)가 보통 이 방식이지. 페이지를 새로고침 없이 휙휙 바꾸는 토스 앱 느낌.\n\nSSR(Server Side Rendering)은 서버에서 HTML을 미리 다 만들어 보내. 첫 화면이 빨리 뜨고 검색엔진(구글)도 잘 읽어. 네이버 쇼핑 상품 페이지가 이 방식.\n\n둘 다 장단이 있어서 요즘은 Next.js 같은 프레임워크로 섞어 쓰는 게 대세야. 첫 화면은 SSR로 빨리 띄우고, 그 뒤는 CSR로 빠릿빠릿하게.",
+        example: "// Next.js: getServerSideProps → SSR",
+        lang: "Web"
+      },
+      {
+        term: "hydration", aliases: ["하이드레이션", "수화", "hydrate"],
+        triggers: ["hydration", "하이드레이션", "hydrate"],
+        short: "정적 HTML에 자바스크립트 활성화", analogy: "건어물에 물 붓기",
+        detail: "SSR로 받은 HTML은 그림은 다 그려져 있는데 버튼을 눌러도 반응이 없어. 자바스크립트가 아직 안 붙었거든. 이 정적인 화면에 React 코드를 입혀서 '이제 버튼도 누르면 동작해' 상태로 만드는 과정이 hydration이야.\n\n건조 미역에 물 부으면 흐물흐물 살아나잖아. 그거랑 같아. 화면(HTML)에 자바스크립트(물)를 부어서 살아 움직이게 하는 거지.\n\n이게 늦어지면 '화면은 보이는데 버튼 눌러도 안 먹히는' 답답한 상태가 잠깐 생겨. 그래서 요즘은 'partial hydration', 'islands architecture' 같은 기법으로 필요한 부분만 빠르게 살려내는 게 트렌드야. Astro, Qwik 같은 프레임워크가 이걸 잘해.",
+        example: "// Next.js, Remix가 자동으로 hydration 처리",
+        lang: "React/Next.js"
+      },
+      {
+        term: "라우터 (Router / React Router)", aliases: ["router", "React Router", "Vue Router", "라우팅", "routing"],
+        triggers: ["router", "라우터", "라우팅", "routing", "React Router"],
+        short: "URL에 따라 화면 바꾸기", analogy: "건물 안내판",
+        detail: "사용자가 /home, /products, /cart로 주소를 바꿀 때마다 어떤 화면을 보여줄지 정해주는 게 라우터야. SPA는 페이지 이동을 새로고침 없이 처리해야 하니까 자체 라우터가 필요해.\n\n큰 건물에 들어갔을 때 '101호 사무실, 102호 회의실' 안내판이 있잖아. 라우터가 그 안내판이야. /products 들어오면 상품 화면 컴포넌트, /cart 들어오면 장바구니 컴포넌트를 갈아끼워줘.\n\nReact는 React Router, Vue는 Vue Router, Next.js는 파일 폴더 구조 자체가 라우터(폴더 = URL)가 되는 식이지. 사장님이 스마트스토어 상품 페이지 URL이 /products/123 같이 동적으로 바뀌는 것도 다 라우터가 처리하는 거야.",
+        example: "<Route path=\"/cart\" element={<Cart/>} />",
+        lang: "React/Vue"
+      }
+    ]
+  },
+  {
+    id: "format",
+    label: "데이터 형식",
+    color: "var(--c-format)",
+    terms: [
+      {
+        term: "CSV", aliases: ["csv", "쉼표 구분", "comma-separated"],
+        triggers: ["CSV", "csv", "쉼표", "엑셀 변환"],
+        short: "쉼표로 칸 구분한 텍스트 표", analogy: "초간단 엑셀",
+        detail: "엑셀 파일(xlsx)은 서식, 색깔, 수식까지 다 담겨서 무겁고 복잡해. CSV는 그걸 다 빼고 '값만' 쉼표로 구분한 메모장이야. 첫 줄이 칸 이름, 그 아래는 값. 메모장으로 열어도 보이고, 엑셀로 열면 표로 보여.\n\n네가 스마트스토어에서 주문 다운받으면 xlsx로 떨어지지만, CJ DX API에 업로드할 땐 CSV가 더 편할 때가 많아. 한국어/한자 들어가면 인코딩(UTF-8 또는 EUC-KR) 신경 써야 하는데, 엑셀이 기본으로 EUC-KR로 열려서 UTF-8 CSV 열면 한글 깨질 때 있어. 그럴 땐 'UTF-8 BOM' 붙여서 저장하면 엑셀이 알아봐. Node.js에선 csv-parse 라이브러리로 읽고 쓰기 쉬워.",
+        example: "order_no,customer,sku,qty\n20260510-001,홍길동,A001,2\n20260510-002,김영희,B002,1",
+        lang: "데이터"
+      },
+      {
+        term: "XML", aliases: ["xml", "엑스엠엘", "Extensible Markup Language"],
+        triggers: ["XML", "xml", "태그", "RSS", "SOAP"],
+        short: "태그로 둘러싼 데이터 형식", analogy: "HTML의 형제",
+        detail: "HTML이 웹페이지 그리는 태그라면, XML은 데이터 표현용 태그야. 모든 값을 여닫는 태그로 감싸. 사람도 읽을 수 있고 컴퓨터도 파싱할 수 있어.\n\n요즘은 JSON에 밀려서 새 API는 거의 JSON이지만, 옛날 시스템(은행 SOAP API, 일부 정부 API, RSS 피드, 워드/엑셀 내부 구조)은 아직도 XML을 써. xlsx 파일도 사실 압축 풀면 안에 XML 파일들이 들어있어. 엑셀 라이브러리(xlsx, exceljs)가 그 XML을 읽어주는 거야. JSON보다 장황해서 용량은 크지만, 스키마 검증(XSD)이 강력해서 금융권에서 아직 사랑받아.",
+        example: "<order>\n  <id>20260510-001</id>\n  <customer>홍길동</customer>\n</order>",
+        lang: "데이터"
+      },
+      {
+        term: "YAML", aliases: ["yaml", "야믈", "YAML Ain't Markup Language"],
+        triggers: ["YAML", "yaml", "yml", "설정 파일"],
+        short: "들여쓰기로 구조 표현하는 형식", analogy: "이쁘게 정렬된 메모",
+        detail: "JSON은 중괄호와 따옴표가 잔뜩이라 사람이 읽기 빡세. YAML은 그걸 들여쓰기로만 표현해서 사람 친화적이야. 콜론으로 키:값, 줄바꿈하고 두 칸 들여쓰면 자식 항목.\n\n주로 설정 파일에 써. GitHub Actions 워크플로우(.github/workflows/*.yml), Docker Compose(docker-compose.yml), 키 등 설정. 네가 1688 자동화 봇 만들 때 config.yml에 [API키, 검색 키워드, 카테고리 우선순위]를 적으면 .json보다 훨씬 보기 좋아. 단점은 들여쓰기 칸 수 하나만 틀려도 파싱 실패해서, 탭/스페이스 섞으면 지옥. 무조건 스페이스만 써야 해.",
+        example: "store:\n  name: 코존코리아\n  api:\n    key: xxx\n    timeout: 30",
+        lang: "데이터 / 설정"
+      },
+      {
+        term: "직렬화 (Serialization)", aliases: ["serialization", "직렬화", "marshalling", "역직렬화", "deserialization"],
+        triggers: ["직렬화", "serialization", "JSON.stringify", "역직렬화"],
+        short: "객체를 저장/전송용 문자열로 변환", analogy: "이삿짐 박스 포장",
+        detail: "네 메모리 안의 자바스크립트 객체 `{ name: '홍길동', items: [...] }`는 그 컴퓨터 메모리에서만 의미 있어. 다른 컴퓨터한테 보내거나 파일로 저장하려면 '글자'로 바꿔야 해. 이게 직렬화야. 반대로 받은 글자를 다시 객체로 풀어내는 게 역직렬화.\n\n이삿짐을 트럭에 실으려면 박스에 넣고 테이프 감잖아(직렬화). 도착해서 열어 정리(역직렬화). JSON.stringify(객체)가 직렬화, JSON.parse(문자열)가 역직렬화. 네가 CJ DX API에 주문 보낼 때 자바스크립트 객체를 JSON 문자열로 직렬화해서 HTTP body에 실어 보내고, 응답으로 온 JSON 문자열을 다시 객체로 파싱해 쓰는 거야. 함수나 Date 같은 건 그냥 직렬화하면 사라지니까 주의.",
+        example: "const order = { id: 1, date: new Date() };\nconst json = JSON.stringify(order); // 직렬화\nconst back = JSON.parse(json);       // 역직렬화",
+        lang: "JavaScript / 공통"
+      },
+      {
+        term: "파싱 (Parsing / Parser)", aliases: ["parsing", "parser", "파서", "구문 분석"],
+        triggers: ["파싱", "parse", "parser", "구문 분석", "추출"],
+        short: "텍스트에서 의미를 뽑아내기", analogy: "외국어 문장 구조 분해",
+        detail: "외국어 문장을 들으면 우리 뇌가 '주어/동사/목적어'로 쪼개서 이해하잖아. 그게 파싱이야. 컴퓨터한테 그냥 '주문번호: 20260510-001, 금액: 50000원' 이런 글자를 던지면 모르고, 파서가 '주문번호 = 20260510-001, 금액 = 50000'으로 쪼개줘야 다룰 수 있어.\n\n네 작업에 파싱 자주 나와. CJ가 보낸 JSON 응답 → JSON.parse로 객체 추출. 1688에서 긁은 HTML → cheerio가 파싱해서 상품명/가격 뽑기. 스마트스토어 엑셀 → xlsx 라이브러리가 파싱해서 행/열 객체로. 톡톡 메시지 텍스트 → 정규식으로 주문번호 패턴 추출. 파서가 못 알아듣는 형식이 들어오면 'parse error' 뱉으니까 try/catch로 감싸야 안 죽어.",
+        example: "// 1688 HTML에서 상품명 파싱\nconst $ = cheerio.load(html);\nconst name = $('h1.product-title').text().trim();",
+        lang: "JavaScript / 공통"
+      },
+      {
+        term: "인코딩 / UTF-8", aliases: ["encoding", "인코딩", "UTF-8", "EUC-KR", "CP949", "유니코드"],
+        triggers: ["인코딩", "encoding", "UTF-8", "EUC-KR", "한글 깨짐", "글자 깨짐"],
+        short: "글자를 컴퓨터 숫자로 변환 규칙", analogy: "한글-숫자 변환 약속표",
+        detail: "컴퓨터는 0과 1만 알아. '가'라는 글자도 결국 숫자로 바꿔서 저장해. 어떤 숫자 = 어떤 글자인지 약속한 표가 인코딩이야. UTF-8은 전 세계 문자(한글/한자/이모지) 다 담는 글로벌 표준. EUC-KR/CP949는 한글 전용 옛날 표준.\n\n네가 1688 한자 상품명을 받아왔는데 '?????'로 깨져 보이면 99% 인코딩 문제야. 받을 땐 UTF-8인데 저장은 EUC-KR로 한 거지. 엑셀이 CSV 열 때 기본 EUC-KR로 열어서 UTF-8 CSV가 깨지는 일도 흔해. 해결: (1) 파일 저장은 무조건 UTF-8 (2) 엑셀 호환 필요하면 'UTF-8 with BOM' (3) Node.js에선 fs.writeFile(path, data, 'utf8') 명시. 사장님 메모리/INDEX.md도 다 UTF-8.",
+        example: "// Node.js로 UTF-8 명시 저장\nfs.writeFileSync('orders.csv', csv, { encoding: 'utf8' });",
+        lang: "공통"
+      },
+      {
+        term: "Base64", aliases: ["base64", "베이스64", "베이스식스티포"],
+        triggers: ["Base64", "base64", "이미지 인코딩", "바이너리 텍스트화"],
+        short: "바이너리를 텍스트로 변환", analogy: "사진을 글자로 받아쓰기",
+        detail: "이메일이나 JSON은 텍스트만 다뤄. 근데 이미지나 파일은 바이너리(0/1 덩어리)라 그대로 넣으면 깨져. Base64는 바이너리를 'A-Z, a-z, 0-9, +, /' 64글자로만 표현해서 텍스트 안에 안전하게 끼워 넣을 수 있게 해주는 변환이야.\n\n네가 1688 상품 이미지를 받아서 톡톡 답변에 첨부하려면 (1) 이미지를 base64로 인코딩 (2) JSON에 넣어 API로 전송 (3) 받는 쪽에서 디코딩. 또 .env 파일에 인증서 같은 바이너리를 넣을 때도 base64로. 단점은 원본보다 33% 더 커져서 큰 파일은 비효율. 보통 작은 이미지/아이콘/한 번 쓰고 버리는 데이터에 써. URL에는 +/=가 문제 일으켜서 'base64url' 변형 따로 있어.",
+        example: "// 이미지를 base64로\nconst img = fs.readFileSync('product.jpg');\nconst b64 = img.toString('base64');",
+        lang: "공통"
+      },
+      {
+        term: "마크다운 (Markdown)", aliases: ["markdown", "마크다운", "md", ".md"],
+        triggers: ["마크다운", "markdown", ".md", "README"],
+        short: "기호 몇 개로 꾸미는 텍스트", analogy: "워드의 초경량 사촌",
+        detail: "워드 문서는 굵게/제목/리스트 다 마우스로 클릭해야 하잖아. 마크다운은 그걸 기호로 해. `# 제목`, `**굵게**`, `- 리스트`. 메모장으로 써도 깃허브/노션/옵시디언이 자동으로 예쁘게 렌더링해줘.\n\n네 옵시디언 볼트, memory/INDEX.md, CLAUDE.md, README.md 다 마크다운이야. 손으로 친 평문이지만 옵시디언에서 열면 제목/표/링크가 다 살아 있지. Claude Code도 마크다운으로 메모리 관리해. 장점: (1) 미래에 어떤 도구로 열어도 안 깨짐 - 그냥 텍스트니까 (2) Git diff가 깔끔 (3) 가벼움. 표 그리기는 좀 귀찮은데 그것 빼면 사장님 일에 거의 완벽한 형식이야.",
+        example: "# 오늘 할 일\n- [x] CJ 송장 받기\n- [ ] 1688 발주\n\n**중요**: 재고 확인",
+        lang: "문서"
+      }
+    ]
+  }
+];
+
+// === term-extensions.js 적용 (102개 신규 용어 + 149개 everyday 매핑 + 6개 신설 카테고리) ===
+try {
+  (function applyTermExtensions() {
+    const ext = (typeof window !== 'undefined' && window.__termExtensions) || null;
+    if (!ext) {
+      if (typeof __showError === 'function') __showError('term-extensions.js가 로드되지 않았어요. 같은 폴더에 파일이 있는지 확인해 주세요.');
+      return;
+    }
+    // 1) 기존 카테고리 보강
+    Object.entries(ext.additions || {}).forEach(([catId, terms]) => {
+      const cat = categories.find(c => c.id === catId);
+      if (cat && Array.isArray(terms)) cat.terms.push(...terms);
+    });
+    // 2) 신설 카테고리 — CSS 변수 자동 등록 + categories에 push
+    (ext.newCategories || []).forEach(nc => {
+      if (!nc || !nc.id) return;
+      const varName = '--c-' + nc.id;
+      if (nc.suggestedColorHex) {
+        document.documentElement.style.setProperty(varName, nc.suggestedColorHex);
+      }
+      categories.push({
+        id: nc.id,
+        label: nc.label || nc.id,
+        color: 'var(' + varName + ')',
+        terms: nc.terms || []
+      });
+    });
+    // 3) everyday 매핑 — 기존 용어에 해당 필드가 비어 있을 때만 채움
+    if (ext.everyday) {
+      categories.forEach(c => c.terms.forEach(t => {
+        if (!t.everyday && ext.everyday[t.term]) t.everyday = ext.everyday[t.term];
+      }));
+    }
+  })();
+} catch (e) {
+  if (typeof __showError === 'function') __showError('applyTermExtensions 실패: ' + (e && e.message ? e.message : e));
+  console.error(e);
+}
+
+// 사이드바·titleMap·footer를 신설 카테고리에 맞게 동적 갱신
+try { (function rebuildCategoryUI() {
+  const sidebar = document.querySelector('.sidebar');
+  if (!sidebar) return;
+  const allBtn = sidebar.querySelector('button[data-cat="all"]');
+  if (!allBtn) return;
+  // 기존 데이터-카트 버튼들 모두 제거 후 categories 배열 기준으로 재생성
+  Array.from(sidebar.querySelectorAll('button[data-cat]')).forEach(b => b.remove());
+  // 전체 보기 버튼 재추가
+  const allCount = categories.reduce((s, c) => s + c.terms.length, 0);
+  const allHtml = `
+    <button class="cat-btn active" data-cat="all">
+      <div class="cat-dot" style="background: linear-gradient(135deg, var(--c-structure), var(--c-web));"></div>
+      <span class="cat-label">전체 보기</span>
+      <span class="cat-count">${allCount}</span>
+    </button>
+  `;
+  // "Categories" 섹션 타이틀 다음에 삽입
+  const catTitleNodes = Array.from(sidebar.querySelectorAll('.sidebar-section-title'));
+  const catTitle = catTitleNodes.find(n => n.textContent.trim() === 'Categories');
+  const buttonsHtml = categories.map(c => {
+    const colorVar = (c.color || '').replace('var(', '').replace(')', '').trim();
+    return `
+      <button class="cat-btn" data-cat="${c.id}">
+        <div class="cat-dot" style="background: var(${colorVar});"></div>
+        <span class="cat-label">${c.label}</span>
+        <span class="cat-count">${c.terms.length}</span>
+      </button>
+    `;
+  }).join('');
+  if (catTitle) {
+    catTitle.insertAdjacentHTML('afterend', allHtml + buttonsHtml);
+  }
+
+  // titleMap 갱신은 titleMap 선언 이후 별도 IIFE에서 처리 (TDZ 회피)
+
+  // footer 카테고리 마커 — 기존 6개에 신설 추가
+  const footerCategories = document.querySelector('.footer-categories');
+  if (footerCategories) {
+    const existingIds = new Set(Array.from(footerCategories.querySelectorAll('.footer-cat-mark')).map(el => {
+      const lbl = el.textContent.trim();
+      return lbl;
+    }));
+    categories.forEach(c => {
+      // 기존엔 라벨이 줄여진 형태라 — 신설만 추가하기 위해 id 기반으로 판단
+      const knownIds = ['structure','code','async','web','tools','db','deploy','test','security','frontend','format'];
+      if (knownIds.includes(c.id)) return;
+      const colorVar = (c.color || '').replace('var(', '').replace(')', '').trim();
+      const shortLabel = c.label.split(/[\/·]/)[0].trim();
+      footerCategories.insertAdjacentHTML('beforeend',
+        `<span class="footer-cat-mark"><span class="pip" style="background:var(${colorVar})"></span>${shortLabel}</span>`
+      );
+    });
+  }
+
+  // 헤더 카운트 갱신
+  const termCountEl2 = document.getElementById('termCount');
+  if (termCountEl2) termCountEl2.innerHTML = `${allCount} terms · ${categories.length} categories`;
+})(); } catch (e) { if (typeof __showError === 'function') __showError('rebuildCategoryUI 실패: ' + (e && e.message ? e.message : e)); console.error(e); }
+
+// State
+let activeCat = "all";
+let activeTerm = null;
+let searchQuery = "";
+
+const content = document.getElementById('content');
+const searchInput = document.getElementById('searchInput');
+const visibleCountEl = document.getElementById('visibleCount');
+const mainEyebrow = document.getElementById('mainEyebrow');
+const mainTitle = document.getElementById('mainTitle');
+const mainSubtitle = document.getElementById('mainSubtitle');
+const termCountEl = document.getElementById('termCount');
+
+const totalTerms = categories.reduce((s, c) => s + c.terms.length, 0);
+termCountEl.innerHTML = `${totalTerms} terms · ${categories.length} categories`;
+
+// Header titles
+const titleMap = {
+  all: { eyebrow: 'All Categories', title: '개발 용어 한눈에 보기', sub: '비유로 이해하는 개발 기초 — 모니터에 띄워두고 필요할 때 펼쳐 보세요' },
+  structure: { eyebrow: '01 · Structure', title: '구조 / 환경', sub: '서비스가 돌아가는 그림 자체 — 클라이언트, 서버, DB, 배포까지 큰 흐름' },
+  code: { eyebrow: '02 · Fundamentals', title: '코드 기본', sub: '변수, 함수, 클래스, 조건/반복 — 어떤 언어에서도 통하는 공통 문법' },
+  async: { eyebrow: '03 · Flow', title: '실행 흐름', sub: '동기/비동기, Promise, async/await — 코드가 시간 위에서 어떻게 움직이는가' },
+  web: { eyebrow: '04 · Network', title: '웹 / 네트워크', sub: 'HTTP 메서드, 상태코드, JSON, 토큰 — 서버와 대화하는 방식' },
+  tools: { eyebrow: '05 · Tooling', title: '개발 도구', sub: 'Git, GitHub, 패키지, 라이브러리, 프레임워크 — 일상 작업의 도구함' },
+  db: { eyebrow: '06 · Storage', title: '데이터베이스', sub: 'SQL, 테이블, 쿼리, JOIN — 데이터를 다루는 언어와 구조' },
+  deploy: { eyebrow: '07 · Deploy', title: '배포 / 운영', sub: 'CI/CD, 로깅, 모니터링, 롤백 — 서비스를 띄우고 살려두는 일' },
+  test: { eyebrow: '08 · Test', title: '테스트', sub: '단위/통합 테스트, 모킹, 커버리지 — 코드가 망가졌는지 자동으로 확인하기' },
+  security: { eyebrow: '09 · Security', title: '보안', sub: '인증/인가, 해싱, XSS, CSRF, API 키 — 데이터와 사용자를 지키는 기술' },
+  frontend: { eyebrow: '10 · Frontend', title: '프론트 심화', sub: 'DOM, 가상 DOM, 컴포넌트, 훅, SSR/CSR — 모던 웹 화면이 동작하는 원리' },
+  format: { eyebrow: '11 · Format', title: '데이터 형식', sub: 'CSV, XML, YAML, 인코딩, 마크다운 — 데이터를 주고받고 저장하는 모양들' }
+};
+
+// titleMap에 신설 카테고리(algo/ai/cloud/system/collab/mobile 등) 동적 추가 — TDZ 회피용 분리 IIFE
+try {
+  (function fillTitleMap() {
+    let nextNum = 12;
+    categories.forEach(c => {
+      if (titleMap[c.id]) return;
+      const num = String(nextNum).padStart(2, '0');
+      titleMap[c.id] = {
+        eyebrow: num + ' · ' + c.label,
+        title: c.label,
+        sub: c.label + ' 관련 용어 모음'
+      };
+      nextNum++;
+    });
+  })();
+} catch (e) {
+  if (typeof __showError === 'function') __showError('titleMap 갱신 실패: ' + (e && e.message ? e.message : e));
+  console.error(e);
+}
+
+function highlight(text, q) {
+  if (!q) return escapeHtml(text);
+  const re = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+  return escapeHtml(text).replace(re, '<span class="highlight">$1</span>');
+}
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+function termCardHTML(t, catColor, idx) {
+  const isOpen = activeTerm === t.term;
+  const detailHtml = escapeHtml(t.detail).split('\n\n').map(p => `<p>${p}</p>`).join('');
+  const everydayHtml = t.everyday ? `<div class="card-everyday">🏠 ${highlight(t.everyday, searchQuery)}</div>` : '';
+  return `
+    <div class="term-card ${isOpen ? 'selected' : ''}" data-term="${escapeHtml(t.term)}"
+         style="--card-color: ${catColor}; animation-delay: ${idx * 18}ms;">
+      <div class="term-card-head">
+        <div class="term-card-title">${highlight(t.term, searchQuery)}</div>
+        <div class="term-card-num">${String(idx + 1).padStart(2, '0')}</div>
+      </div>
+      <div class="term-card-short">${highlight(t.short, searchQuery)}</div>
+      <div class="analogy-chip" style="color: ${catColor};">${highlight(t.analogy, searchQuery)}</div>
+      <div class="term-card-tech">${highlight(t.lang, searchQuery)}</div>
+      <div class="term-card-detail">
+        <div class="term-card-detail-inner">
+          ${everydayHtml}
+          ${detailHtml}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function matchesSearch(t, q) {
+  if (!q) return true;
+  q = q.toLowerCase();
+  return [t.term, t.short, t.analogy, t.detail, t.lang].some(s => s.toLowerCase().includes(q));
+}
+
+function render() {
+  const map = titleMap[activeCat] || titleMap.all;
+  mainEyebrow.textContent = map.eyebrow;
+  mainTitle.textContent = map.title;
+  mainSubtitle.textContent = map.sub;
+
+  let visibleTerms = 0;
+  let html = '';
+
+  if (activeCat === 'all') {
+    for (const cat of categories) {
+      const filtered = cat.terms.filter(t => matchesSearch(t, searchQuery));
+      if (filtered.length === 0) continue;
+      visibleTerms += filtered.length;
+      const catColorVal = cat.color;
+      const cssVar = catColorVal.replace('var(', '').replace(')', '');
+      const cssColorComputed = getComputedStyle(document.documentElement).getPropertyValue(cssVar);
+      html += `
+        <div class="cat-section">
+          <div class="cat-section-title">
+            <span class="pip" style="background:${cssColorComputed}"></span>
+            <span class="label">${cat.label}</span>
+            <span class="count">${filtered.length} of ${cat.terms.length}</span>
+          </div>
+          <div class="grid">
+            ${filtered.map((t, i) => termCardHTML(t, cssColorComputed, i)).join('')}
+          </div>
+        </div>
+      `;
+    }
+  } else {
+    const cat = categories.find(c => c.id === activeCat);
+    if (cat) {
+      const filtered = cat.terms.filter(t => matchesSearch(t, searchQuery));
+      visibleTerms = filtered.length;
+      const cssVar = cat.color.replace('var(', '').replace(')', '');
+      const cssColorComputed = getComputedStyle(document.documentElement).getPropertyValue(cssVar);
+      html += `<div class="grid">${filtered.map((t, i) => termCardHTML(t, cssColorComputed, i)).join('')}</div>`;
+    }
+  }
+
+  if (visibleTerms === 0) {
+    html = `
+      <div class="empty">
+        <div class="empty-mono">$ no terms matched "${escapeHtml(searchQuery)}"</div>
+        <div class="empty-sub">검색어를 바꿔보거나, 카테고리를 다시 골라 보세요</div>
+      </div>
+    `;
+  }
+
+  content.innerHTML = html;
+  visibleCountEl.textContent = visibleTerms;
+
+  // Bind clicks
+  content.querySelectorAll('.term-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const term = card.getAttribute('data-term');
+      activeTerm = activeTerm === term ? null : term;
+      render();
+    });
+  });
+}
+
+// Sidebar binds — categories only (이벤트 위임 방식: rebuildCategoryUI 후에도 안전)
+try {
+  document.querySelector('.sidebar').addEventListener('click', (e) => {
+    try {
+      const btn = e.target.closest && e.target.closest('button[data-cat]');
+      if (!btn) return;
+      document.querySelectorAll('[data-cat]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeCat = btn.getAttribute('data-cat');
+      activeTerm = null;
+      render();
+      const mainEl = document.getElementById('main');
+      if (mainEl) mainEl.scrollTop = 0;
+    } catch (err) {
+      if (typeof __showError === 'function') __showError('카테고리 클릭 처리 실패: ' + (err && err.message ? err.message : err));
+    }
+  });
+} catch (e) {
+  if (typeof __showError === 'function') __showError('카테고리 위임 바인딩 실패: ' + (e && e.message ? e.message : e));
+  console.error(e);
+}
+
+// Mode toggle — dictionary vs interpret (이벤트 위임 방식)
+try {
+  document.querySelector('.sidebar').addEventListener('click', (e) => {
+    try {
+      const btn = e.target.closest && e.target.closest('button.mode-btn');
+      if (!btn) return;
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const mode = btn.getAttribute('data-mode');
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      const targetView = document.getElementById(mode === 'interpret' ? 'viewInterpreter' : 'viewDictionary');
+      if (targetView) targetView.classList.add('active');
+      const mainEl = document.getElementById('main');
+      if (mainEl) mainEl.scrollTop = 0;
+    } catch (err) {
+      if (typeof __showError === 'function') __showError('모드 토글 처리 실패: ' + (err && err.message ? err.message : err));
+    }
+  });
+} catch (e) {
+  if (typeof __showError === 'function') __showError('모드 위임 바인딩 실패: ' + (e && e.message ? e.message : e));
+  console.error(e);
+}
+
+// === Code Interpreter ===
+
+// 모든 용어를 평탄화한 인덱스 (인스펙터 + 매칭용)
+const allTermsList = [];
+categories.forEach(cat => {
+  cat.terms.forEach(term => {
+    allTermsList.push(Object.assign({ _cat: cat }, term));
+  });
+});
+
+// 용어 매칭 키 인덱스 (긴 키 우선)
+const termLookup = (() => {
+  const items = [];
+  const seenKey = new Set();
+  allTermsList.forEach(t => {
+    const keys = new Set();
+    keys.add(t.term.replace(/\s*\([^)]*\)\s*/g, '').trim()); // 괄호 제거 본명
+    keys.add(t.term);
+    if (Array.isArray(t.aliases)) t.aliases.forEach(a => keys.add(a));
+    if (Array.isArray(t.triggers)) t.triggers.forEach(tr => keys.add(tr));
+    keys.forEach(k => {
+      const key = (k || '').trim();
+      if (key.length < 2) return;
+      const dedup = key.toLowerCase() + '|' + t.term;
+      if (seenKey.has(dedup)) return;
+      seenKey.add(dedup);
+      items.push({ key: key, lower: key.toLowerCase(), term: t });
+    });
+  });
+  items.sort((a, b) => b.key.length - a.key.length);
+  return items;
+})();
+
+const allTermsByName = new Map(allTermsList.map(t => [t.term, t]));
+
+function escapeRegex(s) {
+  return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+function escapeAttr(s) {
+  return String(s).replace(/"/g, '&quot;').replace(/</g, '&lt;');
+}
+
+// 단일 패스 매칭. 모든 후보를 원문에서 위치 기반으로 수집하고, 겹치면 먼저 등록된 매치를 보호한다.
+// 짧은 용어가 이미 감싸진 span 안의 텍스트를 다시 매칭하는 중첩 오염이 발생하지 않는다.
+function linkifyTerms(naturalText, foundSet) {
+  if (!naturalText) return '';
+  const matches = [];
+  const matchedTerms = new Set();
+  const isWordChar = (ch) => ch != null && /[\p{L}\p{N}_]/u.test(ch);
+
+  for (const item of termLookup) {
+    if (matchedTerms.has(item.term.term)) continue;
+    if (item.lower.length < 2) continue;
+    const isWordlike = /^[\p{L}\p{N}_]+$/u.test(item.key);
+    const flag = /^[a-z0-9]+$/i.test(item.key) ? 'gi' : 'g';
+    const pattern = new RegExp(escapeRegex(item.key), flag);
+    let m;
+    let firstAccepted = null;
+    while ((m = pattern.exec(naturalText)) !== null) {
+      if (m[0].length === 0) { pattern.lastIndex++; continue; }
+      const start = m.index;
+      const end = start + m[0].length;
+      // Unicode 친화적 단어 경계 체크 (한글/영문/숫자/CJK 모두 커버)
+      if (isWordlike) {
+        const before = start > 0 ? naturalText[start - 1] : null;
+        const after = end < naturalText.length ? naturalText[end] : null;
+        if (isWordChar(before) || isWordChar(after)) continue;
+      }
+      // 겹치는 매치는 스킵 — 먼저 등록된(긴 키) 매치를 보호
+      const overlapped = matches.some(x => start < x.end && end > x.start);
+      if (!overlapped) {
+        firstAccepted = { start, end, text: m[0], termObj: item.term };
+        break;
+      }
+    }
+    if (firstAccepted) {
+      matches.push(firstAccepted);
+      matchedTerms.add(item.term.term);
+      if (foundSet) foundSet.add(item.term.term);
+    }
+  }
+
+  matches.sort((a, b) => a.start - b.start);
+
+  // 단일 패스 렌더링 — span 내부엔 원문 슬라이스만 들어가므로 중첩 오염 불가
+  let html = '';
+  let cursor = 0;
+  for (const m of matches) {
+    html += escapeHtml(naturalText.slice(cursor, m.start));
+    html += `<span class="inline-term" data-term="${escapeAttr(m.termObj.term)}">${escapeHtml(m.text)}</span>`;
+    cursor = m.end;
+  }
+  html += escapeHtml(naturalText.slice(cursor));
+
+  // **굵게** 마크다운은 escapeHtml 후에도 ** 그대로 남으므로 마지막에 변환
+  html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  return html;
+}
+
+// 입력 형식 감지 — 점수 기반으로 false positive를 줄인다.
+// 단순 키워드 검사 대신 "코드처럼 생긴 라인"의 비율과 강한 시그니처 가중치를 따진다.
+function detectInputType(input) {
+  const trimmed = input.trim();
+  // 1) 강한 시그니처: 거의 확실하게 단일 형식
+  if (/^(Update|Edit|Write|Read)\s*\(/m.test(trimmed)) return 'diff';
+  if (/^@@.*@@/m.test(trimmed) || /^[+\-]{3}\s/m.test(trimmed)) return 'diff';
+  if (/^\s*<!DOCTYPE/i.test(trimmed) || /^\s*<html\b/i.test(trimmed)) return 'html';
+  if (/^\s*[{[]/.test(trimmed) && /[}\]]\s*$/.test(trimmed)) {
+    try { JSON.parse(trimmed); return 'json'; } catch (e) { /* fallthrough */ }
+  }
+
+  // 2) 점수 기반 분류
+  const scores = { html: 0, javascript: 0, css: 0, sql: 0, python: 0, yaml: 0, markdown: 0 };
+  // 줄 단위 코드 형태 신호
+  const lines = trimmed.split(/\r?\n/);
+  let codeLikeLines = 0;
+  for (const ln of lines) {
+    const t = ln.trim();
+    if (!t) continue;
+    if (/[{};]\s*$/.test(t)) codeLikeLines++;
+    else if (/^[\w$]+\s*\(.*\)\s*[{;]?\s*$/.test(t)) codeLikeLines++;
+    else if (/^\/\//.test(t)) codeLikeLines++;
+  }
+  const codeLineRatio = lines.length ? codeLikeLines / lines.length : 0;
+
+  // HTML 신호 (열린 태그 + 닫힌 태그가 모두 있어야)
+  if (/<\w+[\s>]/.test(trimmed) && /<\/\w+>/.test(trimmed)) scores.html += 4;
+  if (/<(div|span|button|input|form|section|main|header|footer|nav|aside|table|li|ul|ol|h[1-6])\b/i.test(trimmed)) scores.html += 2;
+
+  // JS 신호 (\b 경계 + 호출/선언 형태)
+  if (/\bfunction\s+\w+\s*\(/.test(trimmed)) scores.javascript += 4;
+  if (/\b(const|let|var)\s+\w+\s*=/.test(trimmed)) scores.javascript += 3;
+  if (/=>\s*[{(]/.test(trimmed) || /=>\s*\w/.test(trimmed)) scores.javascript += 2;
+  if (/\bawait\s+\w/.test(trimmed)) scores.javascript += 2;
+  if (/\basync\s+(function|\()/.test(trimmed)) scores.javascript += 2;
+  if (/\brequire\s*\(/.test(trimmed)) scores.javascript += 2;
+  if (/\bconsole\.(log|error|warn|info)\s*\(/.test(trimmed)) scores.javascript += 2;
+  if (/\bdocument\.\w+/.test(trimmed)) scores.javascript += 2;
+
+  // CSS 신호
+  if (/\{[^}]*:[^}]+;[\s\S]*\}/.test(trimmed)) scores.css += 3;
+  if (/var\(--/.test(trimmed) || /@media/.test(trimmed)) scores.css += 2;
+
+  // SQL 신호 (\b 경계 강제)
+  if (/\bSELECT\b[\s\S]*\bFROM\b/i.test(trimmed)) scores.sql += 5;
+  if (/\b(INSERT\s+INTO|UPDATE\s+\w+\s+SET|DELETE\s+FROM|CREATE\s+TABLE|ALTER\s+TABLE)\b/i.test(trimmed)) scores.sql += 4;
+
+  // Python 신호
+  if (/^\s*def\s+\w+\s*\(/m.test(trimmed)) scores.python += 4;
+  if (/^\s*import\s+\w+/m.test(trimmed) && !/\bfrom\s+['"]/.test(trimmed)) scores.python += 2;
+  if (/^\s*print\s*\(/m.test(trimmed)) scores.python += 2;
+
+  // YAML 신호
+  const yamlLikeLines = lines.filter(l => /^[\w-]+:\s*\S/.test(l)).length;
+  if (yamlLikeLines >= 2 && /\n\s{2,}\S/.test(trimmed)) scores.yaml += 4;
+
+  // Markdown 신호
+  if (/^#{1,6}\s+\S/m.test(trimmed)) scores.markdown += 3;
+  if (/^[\-*+]\s+\S/m.test(trimmed)) scores.markdown += 1;
+  if (/```/.test(trimmed)) scores.markdown += 2;
+
+  // 코드 라인 비율 보너스 (자연어 텍스트는 코드 라인 비율이 낮음)
+  if (codeLineRatio >= 0.3) {
+    scores.javascript += Math.round(codeLineRatio * 4);
+    scores.css += codeLineRatio > 0.5 ? 1 : 0;
+  }
+
+  // 최고 점수 형식
+  let bestType = 'unknown', bestScore = 2; // 최소 임계값
+  for (const [k, v] of Object.entries(scores)) {
+    if (v > bestScore) { bestScore = v; bestType = k; }
+  }
+  return bestType;
+}
+
+// 코드 안에서 사용된 기술/패턴 식별 — \b 경계와 호출 형태 강제로 false positive 축소.
+function detectStack(input) {
+  // 주석/문자열 일부 제거 후 검사 (완벽하진 않지만 자연어 예시 안에서 매칭되는 경우 줄임)
+  const cleaned = input
+    .replace(/\/\/[^\n]*/g, ' ')      // // 라인 주석
+    .replace(/\/\*[\s\S]*?\*\//g, ' '); // /* 블록 주석 */
+  const sigs = [
+    { re: /\bfetch\s*\(|\baxios\.(get|post|put|patch|delete)\s*\(/, label: 'HTTP 요청 (fetch/axios)' },
+    { re: /\.addEventListener\s*\(\s*['"]\w+['"]/, label: 'DOM 이벤트 리스너' },
+    { re: /\b(document|window)\.\w+|\bgetElementById\s*\(|\bquerySelector(All)?\s*\(/, label: 'DOM 조작' },
+    { re: /\basync\s+(function|\()|=>\s*\{[^}]*\bawait\b|\bawait\s+\w/, label: '비동기 처리 (async/await)' },
+    { re: /\bnew\s+Promise\s*\(|Promise\.(all|race|resolve|reject)\s*\(/, label: 'Promise' },
+    { re: /^\s*import\s+.+\s+from\s+['"]|^\s*export\s+(default|const|function|class)\b/m, label: 'ES Modules' },
+    { re: /\brequire\s*\(\s*['"]/, label: 'CommonJS' },
+    { re: /\b(useState|useEffect|useMemo|useRef|useCallback)\s*\(/, label: 'React Hooks' },
+    { re: /<(div|span|button|input|form|section|main|header|footer)\b/i, label: 'HTML / JSX' },
+    { re: /\{[^}]*:[^}]+;[\s\S]*\}|@media|var\(--/, label: 'CSS' },
+    { re: /\bcron\.schedule\s*\(|\bnode-cron\b/, label: '스케줄러 (cron)' },
+    { re: /\bSentry\.(captureException|init)\s*\(/, label: 'Sentry 에러 추적' },
+    { re: /\b(jest|vitest)\.\w+\s*\(|\bexpect\s*\([^)]*\)\.\w+/, label: '테스트 (Jest/Vitest)' },
+    { re: /\bcheerio\.load\s*\(|\$\(\s*['"]/, label: 'cheerio HTML 파싱' },
+    { re: /\b(xlsx|exceljs)\b\.\w+|require\(['"](xlsx|exceljs)['"]\)/, label: '엑셀 라이브러리' },
+    { re: /\bbcrypt\.(hash|compare)\s*\(/, label: 'bcrypt 해싱' },
+    { re: /\b(prisma|sequelize)\b\.\w+|\bnew\s+(Sequelize|PrismaClient)\b/, label: 'ORM' },
+    { re: /\bSELECT\b[\s\S]*\bFROM\b/i, label: 'SQL 쿼리' },
+    { re: /\btry\s*\{[\s\S]*?\bcatch\s*\(/, label: 'try/catch 에러 처리' },
+    { re: /\bsetTimeout\s*\(|\bsetInterval\s*\(/, label: '타이머' },
+    { re: /\bconsole\.(log|error|warn|info)\s*\(/, label: '콘솔 로깅' },
+    { re: /\bprocess\.env\.\w+/, label: '환경변수 (.env)' },
+    { re: /\bJSON\.(parse|stringify)\s*\(/, label: 'JSON 직렬화' },
+    { re: /^\s*(GET|POST|PUT|PATCH|DELETE)\s+\/\w/m, label: 'REST API 엔드포인트' },
+  ];
+  const found = [];
+  sigs.forEach(s => { if (s.re.test(cleaned)) found.push(s.label); });
+  return found;
+}
+
+function splitChunks(input, type) {
+  if (type === 'diff') {
+    const parts = input.split(/(?=^(?:Update|Edit|Write|Read)\s*\()/m).filter(p => p.trim());
+    if (parts.length > 1) return parts.map((p, i) => ({ idx: i, raw: p, kind: 'diff hunk' }));
+    const hunks = input.split(/(?=^@@.*@@)/m).filter(p => p.trim());
+    if (hunks.length > 1) return hunks.map((p, i) => ({ idx: i, raw: p, kind: 'diff hunk' }));
+    return [{ idx: 0, raw: input, kind: 'diff' }];
+  }
+  if (type === 'javascript') {
+    const fnRe = /(?:^|\n)(?:export\s+)?(?:async\s+)?function\s+\w+|(?:^|\n)const\s+\w+\s*=\s*(?:async\s*)?\(?[^=\n]*=>/g;
+    const positions = [];
+    let m;
+    while ((m = fnRe.exec(input))) positions.push(m.index);
+    if (positions.length < 2) return [{ idx: 0, raw: input, kind: 'js block' }];
+    const chunks = [];
+    for (let i = 0; i < positions.length; i++) {
+      const start = positions[i];
+      const end = positions[i+1] != null ? positions[i+1] : input.length;
+      chunks.push({ idx: i, raw: input.slice(start, end).trim(), kind: 'function' });
+    }
+    return chunks;
+  }
+  if (type === 'html') {
+    const sectionRe = /<(main|header|footer|nav|aside|section|article|form|table)[\s>][\s\S]*?<\/\1>/gi;
+    const found = input.match(sectionRe);
+    if (found && found.length >= 2) {
+      return found.map((s, i) => ({ idx: i, raw: s, kind: 'html section' }));
+    }
+    return [{ idx: 0, raw: input, kind: 'html' }];
+  }
+  if (input.length > 1500) {
+    const chunks = [];
+    for (let i = 0; i * 1200 < input.length; i++) {
+      chunks.push({ idx: i, raw: input.slice(i * 1200, (i + 1) * 1200), kind: 'block' });
+    }
+    return chunks;
+  }
+  return [{ idx: 0, raw: input, kind: type }];
+}
+
+function summarizeChunk(chunk, type) {
+  const text = chunk.raw;
+  const lines = [];
+
+  if (type === 'diff') {
+    const upd = text.match(/^(Update|Edit|Write|Read)\s*\(([^)]+)\)/m);
+    if (upd) lines.push(`**${upd[2]}** 파일을 ${upd[1] === 'Read' ? '읽었어요' : '수정했어요'}.`);
+    const added = text.match(/Added (\d+) lines?/);
+    const removed = text.match(/removed (\d+) lines?/);
+    if (added || removed) {
+      const a = added ? added[1] : '0';
+      const r = removed ? removed[1] : '0';
+      lines.push(`총 ${a}줄 추가, ${r}줄 제거됐어요.`);
+    }
+    if (/<style|var\(--|@media|:hover/.test(text)) lines.push("CSS 스타일이 추가/수정됐어요. 색상 변수, 미디어 쿼리, 호버 효과 같은 게 들어갔을 가능성이 높아요.");
+    if (/<div|<button|<input|<textarea|<aside|<main/i.test(text)) lines.push("HTML 요소가 새로 추가됐어요. 박스, 버튼, 입력칸 같은 화면 구성 조각이 늘었습니다.");
+    if (/data-\w+/.test(text)) lines.push("HTML data-속성이 등장해요. 자바스크립트가 이 속성을 읽어 동작을 분기할 거예요.");
+    if (/addEventListener|onclick|onchange/.test(text)) lines.push("이벤트 리스너가 등록됐어요. 사용자 클릭/입력에 반응하는 코드가 추가됐다는 뜻입니다.");
+    if (/fetch\s*\(|axios/.test(text)) lines.push("서버에 HTTP 요청을 보내는 코드가 들어갔어요. API와 통신하기 위해서입니다.");
+    if (/async|await/.test(text)) lines.push("비동기 처리 키워드가 들어갔어요. 외부 호출이나 시간이 걸리는 작업을 다루기 위함입니다.");
+    if (/try\s*\{[\s\S]*catch/.test(text)) lines.push("try/catch 에러 처리가 추가됐어요. 실패 상황을 안전하게 잡아내려는 의도입니다.");
+    if (/\.env|process\.env/.test(text)) lines.push("환경변수를 사용해요. API 키 같은 민감정보를 코드에서 분리하려는 안전 패턴이에요.");
+    if (/\bconst\s+\w+\s*=\s*\{|\bconst\s+\w+\s*=\s*\[/.test(text)) lines.push("새로운 상수 데이터(객체/배열)가 정의됐어요. 설정값이나 데이터셋일 가능성이 큽니다.");
+  } else if (type === 'javascript') {
+    const fn = text.match(/function\s+(\w+)|const\s+(\w+)\s*=/);
+    if (fn) lines.push(`**${fn[1] || fn[2]}** 함수가 정의돼요.`);
+    if (/await\s+fetch/.test(text)) lines.push("`await fetch`로 서버에 요청을 보내고 응답을 기다려요.");
+    else if (/fetch\s*\(/.test(text)) lines.push("fetch로 서버 요청을 보내요.");
+    if (/\.json\(\)/.test(text)) lines.push("응답을 JSON으로 파싱해서 객체로 다뤄요.");
+    if (/try\s*\{[\s\S]*catch/.test(text)) lines.push("try/catch 블록으로 실패 가능성을 막아요.");
+    if (/setTimeout/.test(text)) lines.push("setTimeout으로 일정 시간 뒤 실행되도록 예약해요.");
+    if (/setInterval/.test(text)) lines.push("setInterval로 주기적 반복 실행을 등록해요.");
+    if (/cron\.schedule/.test(text)) lines.push("cron 스케줄러로 정해진 시각에 자동 실행되도록 등록해요.");
+    if (/addEventListener/.test(text)) lines.push("addEventListener로 이벤트(클릭/입력 등)에 반응하도록 연결해요.");
+    if (/document\.querySelector|getElementById/.test(text)) lines.push("DOM에서 특정 요소를 찾아 조작해요.");
+    if (/\.map\(|\.filter\(|\.reduce\(/.test(text)) lines.push("배열 메서드(map/filter/reduce)로 데이터를 변환해요.");
+    if (/JSON\.parse|JSON\.stringify/.test(text)) lines.push("JSON 직렬화/역직렬화를 해요.");
+    if (/process\.env\./.test(text)) lines.push("환경변수에서 값을 읽어와요.");
+  } else if (type === 'html') {
+    const tags = (text.match(/<(\w+)/g) || []).map(t => t.slice(1).toLowerCase());
+    const uniq = Array.from(new Set(tags)).slice(0, 8);
+    if (uniq.length) lines.push(`주요 태그: ${uniq.join(', ')}`);
+    if (/data-\w+/.test(text)) lines.push("data-속성이 사용돼요. 자바스크립트가 읽을 메타데이터입니다.");
+    if (/class=/.test(text)) lines.push("CSS 클래스가 적용돼요.");
+    if (/<form/.test(text)) lines.push("폼이 들어 있어요. 사용자 입력을 받아 서버에 전송할 가능성이 큽니다.");
+    if (/<button/.test(text)) lines.push("버튼이 있어요. 클릭 이벤트로 동작이 트리거될 거예요.");
+  } else if (type === 'css') {
+    if (/var\(--/.test(text)) lines.push("CSS 변수를 사용해요. 색상/크기 같은 토큰을 한 곳에서 관리하려는 패턴입니다.");
+    if (/@media/.test(text)) lines.push("미디어 쿼리로 반응형 처리가 들어 있어요.");
+    if (/display:\s*(flex|grid)/.test(text)) lines.push("플렉스/그리드 레이아웃이 사용돼요.");
+  } else if (type === 'sql') {
+    if (/SELECT/i.test(text)) lines.push("SELECT 문으로 데이터를 조회해요.");
+    if (/INSERT/i.test(text)) lines.push("INSERT 문으로 데이터를 추가해요.");
+    if (/UPDATE/i.test(text)) lines.push("UPDATE 문으로 기존 데이터를 수정해요.");
+    if (/DELETE/i.test(text)) lines.push("DELETE 문으로 데이터를 삭제해요. WHERE 절을 꼭 확인하세요.");
+    if (/JOIN/i.test(text)) lines.push("JOIN으로 여러 테이블을 연결해 조회해요.");
+    if (/CREATE\s+(TABLE|INDEX)/i.test(text)) lines.push("테이블/인덱스를 새로 만들어요.");
+    if (/TRANSACTION|BEGIN|COMMIT/i.test(text)) lines.push("트랜잭션으로 묶음 처리해요.");
+  } else if (type === 'json') {
+    lines.push("JSON 데이터입니다. 키-값 구조로 정리된 데이터를 담고 있어요.");
+  } else if (type === 'yaml') {
+    lines.push("YAML 설정 파일입니다. 들여쓰기로 구조를 표현해요.");
+  } else if (type === 'markdown') {
+    lines.push("마크다운 문서입니다. 기호로 서식을 표현하는 평문이에요.");
+  }
+
+  if (lines.length === 0) lines.push("이 부분은 자동 식별 패턴에 안 걸려서 원문을 그대로 읽어주세요.");
+  return lines.join('\n\n');
+}
+
+// 전체 코드를 한 번에 보고 "이 코드는 어떤 흐름으로 동작하는가"를 자연어로 풀어냄.
+// 청크별 부분 요약이 아니라 전체 input 기준으로 트리거→수집→처리→출력→안전장치 시퀀스를 추론한다.
+function summarizeWhole(input, type, stack) {
+  // 주석 제거 (자연어 매칭 노이즈 줄이기)
+  const cleaned = input
+    .replace(/\/\/[^\n]*/g, ' ')
+    .replace(/\/\*[\s\S]*?\*\//g, ' ');
+
+  const flow = {
+    purpose: [],   // 코드의 큰 목적 (diff면 "수정")
+    trigger: [],   // 언제 시작되는가
+    fetch: [],     // 데이터 가져오기
+    process: [],   // 처리·변환
+    persist: [],   // 저장·기록
+    output: [],    // 결과 출력
+    safety: [],    // 에러·시크릿 처리
+  };
+
+  // 1) 입력 형식별 큰 목적
+  if (type === 'diff') {
+    const files = Array.from(input.matchAll(/^(Update|Edit|Write|Read)\s*\(([^)]+)\)/gm));
+    if (files.length) {
+      const action = files[0][1] === 'Read' ? '읽었어요' : '수정·작성했어요';
+      const fileList = files.map(f => f[2].split(/[\\/]/).pop()).slice(0, 5).join(', ');
+      flow.purpose.push(`총 ${files.length}개 파일을 ${action} (${fileList}${files.length > 5 ? ' …' : ''}).`);
+    }
+    const adds = Array.from(input.matchAll(/Added (\d+) lines?/g)).reduce((s, m) => s + Number(m[1]), 0);
+    const dels = Array.from(input.matchAll(/removed (\d+) lines?/g)).reduce((s, m) => s + Number(m[1]), 0);
+    if (adds || dels) flow.purpose.push(`총 ${adds}줄 추가, ${dels}줄 제거됐어요.`);
+  } else if (type === 'html') {
+    const tags = Array.from(new Set((cleaned.match(/<(\w+)/g) || []).map(t => t.slice(1).toLowerCase())));
+    if (tags.length) flow.purpose.push(`HTML 화면 마크업이에요. 주요 태그: ${tags.slice(0, 10).join(', ')}.`);
+  } else if (type === 'css') {
+    flow.purpose.push("CSS 스타일 정의예요. 색상·여백·반응형 같은 시각 규칙을 담고 있습니다.");
+  } else if (type === 'sql') {
+    flow.purpose.push("SQL 쿼리/스키마예요. 데이터베이스를 조회·수정·구성하는 명령입니다.");
+  } else if (type === 'json') {
+    flow.purpose.push("JSON 데이터예요. 키-값 구조로 정리된 데이터 묶음입니다.");
+  } else if (type === 'yaml') {
+    flow.purpose.push("YAML 설정 파일이에요. 들여쓰기로 구조를 표현합니다.");
+  } else if (type === 'markdown') {
+    flow.purpose.push("마크다운 문서예요. 기호로 서식을 표현하는 평문입니다.");
+  } else if (type === 'javascript') {
+    const fns = Array.from(input.matchAll(/(?:^|\n)\s*(?:export\s+)?(?:async\s+)?function\s+(\w+)|(?:^|\n)\s*const\s+(\w+)\s*=\s*(?:async\s*)?\(/g))
+      .map(m => m[1] || m[2]).filter(Boolean);
+    const uniqFns = Array.from(new Set(fns));
+    if (uniqFns.length) flow.purpose.push(`${uniqFns.length}개 함수가 정의돼요${uniqFns.length <= 6 ? ` (${uniqFns.join(', ')})` : ''}.`);
+  }
+
+  // 2) 트리거 — 언제 코드가 동작하기 시작하는가
+  if (/\bcron\.schedule\s*\(/.test(cleaned)) flow.trigger.push("cron 스케줄러로 정해진 시각마다 자동 실행돼요.");
+  if (/\bsetInterval\s*\(/.test(cleaned)) flow.trigger.push("setInterval로 일정 주기마다 반복 실행돼요.");
+  if (/\bsetTimeout\s*\(/.test(cleaned)) flow.trigger.push("setTimeout으로 지연 후 실행돼요.");
+  if (/\.addEventListener\s*\(\s*['"]\w+['"]/.test(cleaned)) flow.trigger.push("사용자 이벤트(클릭·입력·스크롤 등)에 반응해서 시작돼요.");
+  if (/^\s*(GET|POST|PUT|PATCH|DELETE)\s+\/\w/m.test(cleaned)) flow.trigger.push("REST API 엔드포인트로 호출이 들어오면 시작돼요.");
+  if (/\bapp\.(get|post|put|patch|delete|use)\s*\(/.test(cleaned)) flow.trigger.push("Express 라우트가 정의돼 있어 HTTP 요청에 응답해요.");
+  if (/\bon\s*\(\s*['"](message|connection|open|close)['"]/.test(cleaned)) flow.trigger.push("WebSocket/이벤트 emitter 메시지를 받으면 동작해요.");
+
+  // 3) 데이터 수집
+  if (/\bawait\s+fetch\s*\(/.test(cleaned) || /\bfetch\s*\(/.test(cleaned)) flow.fetch.push("fetch로 외부 서버에 HTTP 요청을 보내 데이터를 받아와요.");
+  if (/\baxios\.(get|post|put|patch|delete)\s*\(/.test(cleaned)) flow.fetch.push("axios로 외부 서버에 요청을 보내요.");
+  if (/\bcheerio\.load\s*\(/.test(cleaned)) flow.fetch.push("cheerio로 HTML 페이지를 파싱해 원하는 정보를 긁어와요.");
+  if (/\b(xlsx|exceljs)\b\.\w+/.test(cleaned)) flow.fetch.push("엑셀 파일을 읽거나 써요.");
+  if (/\b(readFile|readFileSync)\s*\(/.test(cleaned)) flow.fetch.push("파일 시스템에서 파일을 읽어요.");
+
+  // 4) 처리
+  if (/\bJSON\.parse\s*\(|\.json\s*\(\s*\)/.test(cleaned)) flow.process.push("응답을 JSON으로 파싱해서 객체로 다뤄요.");
+  if (/\.map\s*\(/.test(cleaned)) flow.process.push("배열을 .map()으로 변환해요.");
+  if (/\.filter\s*\(/.test(cleaned)) flow.process.push("배열을 .filter()로 조건에 맞는 것만 골라내요.");
+  if (/\.reduce\s*\(/.test(cleaned)) flow.process.push("배열을 .reduce()로 집계·요약해요.");
+  if (/\b(prisma|sequelize)\b\.\w+/.test(cleaned)) flow.process.push("ORM(Prisma/Sequelize)으로 DB 데이터를 다뤄요.");
+  if (/\bSELECT\b[\s\S]*\bFROM\b/i.test(cleaned)) flow.process.push("SQL SELECT 쿼리로 DB를 조회해요.");
+  if (/\b(INSERT\s+INTO|UPDATE\s+\w+\s+SET)\b/i.test(cleaned)) flow.process.push("SQL INSERT/UPDATE로 DB에 데이터를 추가·수정해요.");
+  if (/\bbcrypt\.(hash|compare)\s*\(/.test(cleaned)) flow.process.push("bcrypt로 비밀번호를 해싱·검증해요.");
+
+  // 5) 저장·전달
+  if (/\b(writeFile|writeFileSync|appendFile)\s*\(/.test(cleaned)) flow.persist.push("파일 시스템에 결과를 저장해요.");
+  if (/\bres\.(send|json|status)\s*\(/.test(cleaned)) flow.persist.push("HTTP 응답으로 결과를 클라이언트에 돌려줘요.");
+  if (/\b(localStorage|sessionStorage)\.\w+/.test(cleaned)) flow.persist.push("브라우저 스토리지에 데이터를 저장해요.");
+
+  // 6) 출력
+  if (/\bdocument\.\w+|\bgetElementById\s*\(|\bquerySelector(All)?\s*\(/.test(cleaned)) flow.output.push("DOM을 조작해 화면에 결과를 표시해요.");
+  if (/\binnerHTML\s*=/.test(cleaned)) flow.output.push("innerHTML로 HTML을 직접 그려요. (XSS 주의)");
+  if (/\bSentry\.(captureException|init)\s*\(/.test(cleaned)) flow.output.push("Sentry로 에러를 외부 모니터링에 보내요.");
+
+  // 7) 안전 장치
+  if (/\btry\s*\{[\s\S]*?\bcatch\s*\(/.test(cleaned)) flow.safety.push("try/catch로 실패 가능성을 잡아요.");
+  if (/\bprocess\.env\.\w+/.test(cleaned)) flow.safety.push("시크릿은 .env 환경변수에서 읽어와요. (코드 하드코딩 회피)");
+  if (/\b(jest|vitest|expect)\b/.test(cleaned)) flow.safety.push("테스트 코드(Jest/Vitest)로 동작을 검증해요.");
+
+  // 결과 합치기
+  const sections = [];
+  if (flow.purpose.length) sections.push({ label: '큰 그림', items: flow.purpose });
+  if (flow.trigger.length) sections.push({ label: '시작 시점', items: flow.trigger });
+  if (flow.fetch.length) sections.push({ label: '데이터 수집', items: flow.fetch });
+  if (flow.process.length) sections.push({ label: '처리·변환', items: flow.process });
+  if (flow.persist.length) sections.push({ label: '저장·전달', items: flow.persist });
+  if (flow.output.length) sections.push({ label: '출력', items: flow.output });
+  if (flow.safety.length) sections.push({ label: '안전 장치', items: flow.safety });
+
+  if (sections.length === 0) {
+    sections.push({ label: '큰 그림', items: ['이 코드의 패턴이 자동 식별기에 안 걸렸어요. 원문을 직접 읽어보시는 게 나을 것 같아요.'] });
+  }
+  return sections;
+}
+
+function analyzeCode(input) {
+  const type = detectInputType(input);
+  const stack = detectStack(input);
+  const chunks = splitChunks(input, type);
+  const wholeSections = summarizeWhole(input, type, stack);
+  return { type, stack, chunks, wholeSections };
+}
+
+// === Gemini API (무료 티어) 연결 ===
+const GEMINI_KEY_STORAGE = 'kojon_gemini_api_key_v1';
+const GEMINI_MODEL_STORAGE = 'kojon_gemini_model_v1';
+// 모델 deprecated 대비 폴백 체인: 첫 모델이 404면 다음으로 자동 시도, 성공한 모델은 캐시
+const GEMINI_MODEL_CHAIN = [
+  'gemini-2.5-flash',        // 2025~2026 표준, 한국어·코드 분석 우수, 무료 티어
+  'gemini-flash-latest',     // 자동 업데이트 별칭
+  'gemini-2.0-flash',        // 1단계 폴백
+  'gemini-2.5-flash-lite',   // 더 가벼운 버전
+];
+const GEMINI_ENDPOINT = (key, model) => `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`;
+
+function getGeminiKey() {
+  try { return localStorage.getItem(GEMINI_KEY_STORAGE) || ''; } catch (e) { return ''; }
+}
+function setGeminiKey(k) {
+  try { localStorage.setItem(GEMINI_KEY_STORAGE, k || ''); } catch (e) {}
+}
+function getCachedGeminiModel() {
+  try { return localStorage.getItem(GEMINI_MODEL_STORAGE) || ''; } catch (e) { return ''; }
+}
+function setCachedGeminiModel(m) {
+  try { localStorage.setItem(GEMINI_MODEL_STORAGE, m || ''); } catch (e) {}
+}
+
+async function callGeminiOnce(code, type, stack, key, model) {
+  const stackHint = stack.length ? `\n\n자동 식별된 기술: ${stack.join(', ')}` : '';
+  const prompt = `당신은 코존코리아 사업주(코딩 입문~중급)에게 코드를 친근한 한국어 반말체로 풀어주는 도우미입니다.\n\n아래 코드/diff를 분석해서 정확히 이 형식의 마크다운으로만 답해주세요. 다른 말 추가 금지:\n\n## 큰 그림\n- (이 코드가 무엇을 위한 것인지 1~3줄)\n\n## 시작 시점\n- (언제·어떻게 트리거되는지)\n\n## 데이터 수집\n- (외부에서 무엇을 가져오는지)\n\n## 처리·변환\n- (어떤 가공·계산이 일어나는지)\n\n## 저장·전달\n- (어디에 저장하거나 누구에게 전달하는지)\n\n## 출력\n- (사용자/시스템에게 어떻게 결과를 보여주는지)\n\n## 안전 장치\n- (에러 처리, 환경변수, 테스트 등)\n\n각 섹션은 해당 사항이 없으면 "- (해당 없음)"으로 표시하세요. 식당/택배/창고 같은 일상 비유를 적극 활용하고, 한 항목당 1~2줄로 짧게.${stackHint}\n\n=== 코드 시작 ===\n${code}\n=== 코드 끝 ===`;
+  const body = {
+    contents: [{ role: 'user', parts: [{ text: prompt }] }],
+    generationConfig: { temperature: 0.4, maxOutputTokens: 2048 }
+  };
+  const res = await fetch(GEMINI_ENDPOINT(key, model), {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  });
+  if (!res.ok) {
+    const errText = await res.text().catch(() => '');
+    if (res.status === 400 && /API key not valid/i.test(errText)) throw new Error('BAD_KEY');
+    if (res.status === 429) throw new Error('RATE_LIMIT');
+    throw new Error('HTTP_' + res.status);
+  }
+  const data = await res.json();
+  const text = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text || '';
+  if (!text) throw new Error('EMPTY');
+  return text;
+}
+
+async function callGemini(code, type, stack) {
+  const key = getGeminiKey();
+  if (!key) throw new Error('NO_KEY');
+  // 캐시된 모델이 있으면 우선 시도 (보통 한 번 성공한 모델은 계속 잘 됨)
+  const cached = getCachedGeminiModel();
+  const chain = cached
+    ? [cached, ...GEMINI_MODEL_CHAIN.filter(m => m !== cached)]
+    : GEMINI_MODEL_CHAIN.slice();
+  let lastErr;
+  for (const model of chain) {
+    try {
+      const text = await callGeminiOnce(code, type, stack, key, model);
+      setCachedGeminiModel(model);
+      return text;
+    } catch (err) {
+      lastErr = err;
+      // 모델 자체 문제(404)가 아니면 즉시 종료 — 키 문제, 한도 초과 등은 다음 모델로 우회 불가
+      if (err.message !== 'HTTP_404') throw err;
+      // 404면 캐시 무효화하고 다음 모델 시도
+      if (cached === model) setCachedGeminiModel('');
+    }
+  }
+  throw lastErr || new Error('NO_MODEL_AVAILABLE');
+}
+
+// LLM 마크다운 응답 → wholeSections 형식으로 파싱
+function parseGeminiMarkdownToSections(md) {
+  const sectionMap = [
+    { label: '큰 그림', re: /^##\s*큰\s*그림/m },
+    { label: '시작 시점', re: /^##\s*시작\s*시점/m },
+    { label: '데이터 수집', re: /^##\s*데이터\s*수집/m },
+    { label: '처리·변환', re: /^##\s*처리[·\s]*변환/m },
+    { label: '저장·전달', re: /^##\s*저장[·\s]*전달/m },
+    { label: '출력', re: /^##\s*출력/m },
+    { label: '안전 장치', re: /^##\s*안전\s*장치/m },
+  ];
+  // 헤더 위치 찾기
+  const positions = sectionMap.map(s => {
+    const m = s.re.exec(md);
+    return m ? { label: s.label, start: m.index, headerLen: m[0].length } : null;
+  }).filter(Boolean);
+  positions.sort((a, b) => a.start - b.start);
+
+  const sections = [];
+  for (let i = 0; i < positions.length; i++) {
+    const cur = positions[i];
+    const next = positions[i + 1];
+    const body = md.slice(cur.start + cur.headerLen, next ? next.start : md.length);
+    const items = body.split('\n')
+      .map(l => l.replace(/^[-*•]\s+/, '').trim())
+      .filter(l => l && !/^\(해당\s*없음\)/.test(l));
+    if (items.length) sections.push({ label: cur.label, items });
+  }
+  if (sections.length === 0) {
+    // 마크다운 파싱 실패 시 한 덩어리로
+    sections.push({ label: '전체 분석', items: [md.trim()] });
+  }
+  return sections;
+}
+
+async function renderInterpretWithGemini(input) {
+  const result = document.getElementById('interpretResult');
+  const a = analyzeCode(input);
+  // 로딩 표시
+  result.innerHTML = `<div class="gemini-loading"><span class="dot"></span>Gemini로 코드를 분석 중이에요... (보통 2~5초)</div>`;
+  try {
+    const md = await callGemini(input, a.type, a.stack);
+    const llmSections = parseGeminiMarkdownToSections(md);
+    renderInterpretResultFinal(input, a, { sections: llmSections, source: 'gemini' });
+  } catch (err) {
+    let note = '';
+    if (err.message === 'NO_KEY') note = '키가 없어 키워드 매칭으로 대체했어요.';
+    else if (err.message === 'BAD_KEY') note = 'Gemini 키가 유효하지 않아 키워드 매칭으로 대체했어요. 키를 다시 확인해 주세요.';
+    else if (err.message === 'RATE_LIMIT') note = 'Gemini 무료 한도 초과 (분당 15요청). 잠시 후 다시 시도하시거나 키워드 매칭 결과를 봐주세요.';
+    else note = `Gemini 호출 실패(${err.message}). 키워드 매칭으로 대체했어요.`;
+    renderInterpretResultFinal(input, a, { sections: a.wholeSections, source: 'fallback', note });
+  }
+}
+
+function renderInterpretResult(input) {
+  const result = document.getElementById('interpretResult');
+  const text = (input || '').trim();
+  if (!text) {
+    // 빈 입력에서도 키 박스는 표시 (사장님이 키부터 등록할 수 있도록)
+    result.innerHTML = buildGeminiKeyBoxHtml() + '<div class="interpret-empty">$ 코드를 붙여넣고 🔍 버튼을 눌러주세요.</div>';
+    bindGeminiKeyBox(() => renderInterpretResult(input));
+    return;
+  }
+  // 키가 있으면 Gemini 호출 (비동기), 없으면 즉시 폴백 렌더
+  if (getGeminiKey()) {
+    renderInterpretWithGemini(text);
+  } else {
+    const a = analyzeCode(text);
+    renderInterpretResultFinal(text, a, { sections: a.wholeSections, source: 'fallback', note: 'Gemini API 키를 입력하시면 자연어 설명이 훨씬 풍부해져요. (위 키 입력란 참고)' });
+  }
+}
+
+function buildGeminiKeyBoxHtml() {
+  const key = getGeminiKey();
+  const masked = key ? key.slice(0, 6) + '…' + key.slice(-4) : '';
+  return `
+    <div class="gemini-key-box">
+      <div class="label">🔑 Gemini API 무료 연결</div>
+      <div class="desc">${
+        key
+          ? `현재 키 등록됨 (<code style="color:var(--text-1);">${escapeHtml(masked)}</code>) — 자연어 설명은 Gemini로 생성됩니다.`
+          : `<a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Google AI Studio</a>에서 무료 API 키를 발급받아 한 번만 입력해 주세요. 키는 사장님 브라우저에만 저장되고 외부 전송되지 않습니다.`
+      }</div>
+      <div class="gemini-key-row">
+        <input class="gemini-key-input" id="geminiKeyInput" type="password" placeholder="AIza...로 시작하는 39자 키" value="${key ? escapeAttr(key) : ''}" autocomplete="off">
+        <button class="forge-btn-ghost" id="geminiKeySave">${key ? '키 변경' : '저장'}</button>
+        ${key ? '<button class="forge-btn-ghost" id="geminiKeyClear">키 삭제</button>' : ''}
+      </div>
+      <div class="gemini-key-status" id="geminiKeyStatus"></div>
+    </div>
+  `;
+}
+
+function bindGeminiKeyBox(rerender) {
+  const input = document.getElementById('geminiKeyInput');
+  const saveBtn = document.getElementById('geminiKeySave');
+  const clearBtn = document.getElementById('geminiKeyClear');
+  const status = document.getElementById('geminiKeyStatus');
+  if (saveBtn) saveBtn.addEventListener('click', () => {
+    const v = (input.value || '').trim();
+    if (!v) { status.textContent = '키를 입력해 주세요.'; status.className = 'gemini-key-status err'; return; }
+    if (!/^AIza[A-Za-z0-9_\-]{30,}$/.test(v)) { status.textContent = '키 형식이 올바르지 않은 것 같아요. 다시 확인해 주세요.'; status.className = 'gemini-key-status err'; return; }
+    setGeminiKey(v);
+    status.textContent = '키 저장됨. 다시 분석해 보세요.';
+    status.className = 'gemini-key-status ok';
+    if (typeof rerender === 'function') rerender();
+  });
+  if (clearBtn) clearBtn.addEventListener('click', () => {
+    setGeminiKey('');
+    status.textContent = '키 삭제됨.';
+    status.className = 'gemini-key-status';
+    if (typeof rerender === 'function') rerender();
+  });
+}
+
+function renderInterpretResultFinal(text, a, opts) {
+  const result = document.getElementById('interpretResult');
+  const allFound = new Set();
+  const sections = (opts && opts.sections) || a.wholeSections;
+  const source = opts && opts.source;
+
+  // 키 입력 박스 (항상 표시)
+  let html = buildGeminiKeyBoxHtml();
+
+  // STEP 01 — 입력 종류 + 사용 기술
+  const stackChips = a.stack.length
+    ? a.stack.map(s => `<span class="stack-chip">${escapeHtml(s)}</span>`).join('')
+    : '<span class="stack-chip" style="color:var(--text-4)">자동 식별된 기술 없음</span>';
+
+  html += `
+    <div class="interpret-block">
+      <div class="interpret-step-title"><span class="step">STEP 01</span>입력 종류 & 사용 기술</div>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <div>입력 형식: <span class="input-type-pill">${escapeHtml(a.type)}</span> · 분량: ${text.length.toLocaleString()}자 / ${text.split(/\r?\n/).length.toLocaleString()}줄</div>
+        <div class="stack-chip-row">${stackChips}</div>
+      </div>
+    </div>
+  `;
+
+  // STEP 02 — 전체 프로세스 설명
+  const sectionsHtml = sections.map(sec => {
+    const itemsHtml = sec.items.map(item => {
+      // **굵게** 마크다운은 linkifyTerms 안에서 변환됨
+      const linked = linkifyTerms(item, allFound);
+      return `<li>${linked}</li>`;
+    }).join('');
+    return `
+      <div class="flow-section">
+        <div class="flow-section-label">${escapeHtml(sec.label)}</div>
+        <ul class="flow-section-list">${itemsHtml}</ul>
+      </div>
+    `;
+  }).join('');
+  const sourceLabel = source === 'gemini' ? '(Gemini 분석)' : '(키워드 매칭)';
+  const sourceColor = source === 'gemini' ? 'var(--c-async)' : 'var(--text-4)';
+  const noteHtml = opts && opts.note ? `<div style="font-size:11.5px; color:var(--text-3); margin-bottom:10px;">${escapeHtml(opts.note)}</div>` : '';
+  html += `
+    <div class="interpret-block">
+      <div class="interpret-step-title">
+        <span class="step">STEP 02</span>전체 프로세스 — 이 코드는 무엇을 하는가
+        <span style="margin-left:auto; font-family:'JetBrains Mono', monospace; font-size:10px; color:${sourceColor}; font-weight:500;">${sourceLabel}</span>
+      </div>
+      ${noteHtml}
+      <div class="flow-sections">${sectionsHtml}</div>
+    </div>
+  `;
+
+  // STEP 03 — 코드 발췌 (참고용, 너무 긴 경우 잘라서 표시)
+  html += `<div class="interpret-block"><div class="interpret-step-title"><span class="step">STEP 03</span>코드 발췌 (참고)</div>`;
+  if (a.chunks.length === 1) {
+    const c = a.chunks[0];
+    const codePreview = c.raw.length > 1500 ? c.raw.slice(0, 1500) + '\n\n... (이하 ' + (c.raw.length - 1500).toLocaleString() + '자 생략 — 위 STEP 02는 전체 코드를 분석한 결과예요)' : c.raw;
+    html += `
+      <div class="chunk-card">
+        <div class="chunk-head">
+          <span class="chunk-num">전체 코드</span>
+          <span class="chunk-kind">${escapeHtml(c.kind)}</span>
+        </div>
+        <pre class="chunk-code">${escapeHtml(codePreview)}</pre>
+      </div>
+    `;
+  } else {
+    a.chunks.forEach((c, i) => {
+      const codePreview = c.raw.length > 800 ? c.raw.slice(0, 800) + '\n\n... (이하 ' + (c.raw.length - 800).toLocaleString() + '자 생략)' : c.raw;
+      html += `
+        <div class="chunk-card">
+          <div class="chunk-head">
+            <span class="chunk-num">조각 ${i + 1} / ${a.chunks.length}</span>
+            <span class="chunk-kind">${escapeHtml(c.kind)}</span>
+          </div>
+          <pre class="chunk-code">${escapeHtml(codePreview)}</pre>
+        </div>
+      `;
+    });
+  }
+  html += `</div>`;
+
+  // STEP 04 — 등장한 핵심 용어 모음
+  if (allFound.size) {
+    const chips = Array.from(allFound).map(name => {
+      const t = allTermsByName.get(name);
+      return t ? `<span class="inline-term" data-term="${escapeAttr(name)}">${escapeHtml(t.term)}</span>` : '';
+    }).join(' ');
+    html += `
+      <div class="interpret-block">
+        <div class="interpret-step-title"><span class="step">STEP 04</span>등장한 핵심 용어 (${allFound.size}개)</div>
+        <div class="term-grid-mini">${chips}</div>
+      </div>
+    `;
+  }
+
+  result.innerHTML = html;
+  // 키 입력란만 매번 새로 바인딩 (재진입 시 분석 다시 호출)
+  bindGeminiKeyBox(() => renderInterpretResult(text));
+  // 인라인 용어 클릭 핸들러는 init 단계에서 이벤트 위임으로 등록됨
+}
+
+function showInspector(termName) {
+  const t = allTermsByName.get(termName);
+  const inspector = document.getElementById('inspector');
+  if (!t) {
+    inspector.innerHTML = '<div class="inspector-default">용어 정보를 찾지 못했어요.</div>';
+    return;
+  }
+  const cssVar = (t._cat.color || '').replace('var(', '').replace(')', '').trim();
+  const colorVal = cssVar ? getComputedStyle(document.documentElement).getPropertyValue(cssVar).trim() : '#888';
+  const detailHtml = escapeHtml(t.detail || '').split('\n\n').map(p => `<p>${p.replace(/\n/g, '<br>')}</p>`).join('');
+  const exampleHtml = t.example ? `
+    <div class="inspector-example">
+      <div class="inspector-example-title">코드 예시</div>
+      <pre>${escapeHtml(t.example)}</pre>
+    </div>` : '';
+  const everydayHtml = t.everyday ? `
+    <div class="inspector-everyday">
+      <div class="inspector-everyday-title">🏠 일상 비유</div>
+      <div class="inspector-everyday-text">${escapeHtml(t.everyday)}</div>
+    </div>` : '';
+  inspector.innerHTML = `
+    <button class="inspector-close" id="inspectorClose" title="닫기">×</button>
+    <div class="inspector-color-bar" style="background:${colorVal}"></div>
+    <div class="inspector-cat">${escapeHtml(t._cat.label)}</div>
+    <h2 class="inspector-term">${escapeHtml(t.term)}</h2>
+    <div class="inspector-analogy" style="color:${colorVal}">${escapeHtml(t.analogy || '')}</div>
+    ${everydayHtml}
+    <div class="inspector-short">${escapeHtml(t.short || '')}</div>
+    <div class="inspector-detail">${detailHtml}</div>
+    ${exampleHtml}
+    ${t.lang ? `<div class="inspector-lang">${escapeHtml(t.lang)}</div>` : ''}
+  `;
+  const closeBtn = document.getElementById('inspectorClose');
+  if (closeBtn) closeBtn.addEventListener('click', resetInspector);
+}
+
+function resetInspector() {
+  const inspector = document.getElementById('inspector');
+  inspector.innerHTML = `
+    <div class="inspector-default">
+      <div class="icon">📖</div>
+      결과에 표시된 <strong style="color:var(--text-2)">밑줄 친 용어</strong>를 클릭하면<br>여기에 비유와 정의가 펼쳐져요.
+    </div>
+  `;
+  document.querySelectorAll('.inline-term.active').forEach(x => x.classList.remove('active'));
+}
+
+const sampleCode = `Update(C:/Users/MYCOM/Documents/1. 크롬다운로드/dev-terms-dashboard.html)
+  Added 12 lines, removed 3 lines
+
+  async function 주문가져오기() {
+    try {
+      const res = await fetch('https://api.commerce.naver.com/external/v1/orders');
+      const data = await res.json();
+      data.contents.forEach(order => {
+        console.log(order.orderId);
+      });
+    } catch (err) {
+      console.error('주문 조회 실패:', err);
+    }
+  }
+
+  cron.schedule('0 9 * * *', 주문가져오기);
+  document.getElementById('btn').addEventListener('click', 주문가져오기);`;
+
+// 결과 컨테이너에 이벤트 위임 한 번만 등록 — innerHTML 재생성에도 핸들러 살아있고,
+// CSS.escape의 셀렉터 escape 버그(따옴표·백슬래시·]를 포함한 term명에서 깨짐)도 회피.
+try {
+  (function bindInterpretResultDelegation() {
+    const container = document.getElementById('interpretResult');
+    if (!container || container.dataset.delegated === '1') return;
+    container.dataset.delegated = '1';
+    container.addEventListener('click', (e) => {
+      try {
+        const target = e.target.closest && e.target.closest('.inline-term');
+        if (!target || !container.contains(target)) return;
+        const name = target.getAttribute('data-term');
+        if (!name) return;
+        container.querySelectorAll('.inline-term').forEach(x => {
+          if (x.getAttribute('data-term') === name) x.classList.add('active');
+          else x.classList.remove('active');
+        });
+        showInspector(name);
+      } catch (err) {
+        if (typeof __showError === 'function') __showError('인라인 용어 클릭 처리 실패: ' + (err && err.message ? err.message : err));
+      }
+    });
+  })();
+} catch (e) {
+  if (typeof __showError === 'function') __showError('bindInterpretResultDelegation 실패: ' + (e && e.message ? e.message : e));
+  console.error(e);
+}
+
+try {
+  const _runBtn = document.getElementById('interpretRun');
+  if (_runBtn) _runBtn.addEventListener('click', () => {
+    renderInterpretResult(document.getElementById('interpretInput').value);
+  });
+  const _clearBtn = document.getElementById('interpretClear');
+  if (_clearBtn) _clearBtn.addEventListener('click', () => {
+    document.getElementById('interpretInput').value = '';
+    renderInterpretResult('');
+    resetInspector();
+    document.getElementById('interpretInput').focus();
+  });
+  const _sampleBtn = document.getElementById('interpretSample');
+  if (_sampleBtn) _sampleBtn.addEventListener('click', () => {
+    document.getElementById('interpretInput').value = sampleCode;
+    renderInterpretResult(sampleCode);
+  });
+  const _inputEl = document.getElementById('interpretInput');
+  if (_inputEl) _inputEl.addEventListener('keydown', e => {
+    if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+      e.preventDefault();
+      renderInterpretResult(document.getElementById('interpretInput').value);
+    }
+  });
+} catch (e) {
+  if (typeof __showError === 'function') __showError('interpret 이벤트 바인딩 실패: ' + (e && e.message ? e.message : e));
+  console.error(e);
+}
+
+
+// Search
+let searchTimer = null;
+searchInput.addEventListener('input', e => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    searchQuery = e.target.value.trim();
+    render();
+  }, 80);
+});
+
+// Keyboard shortcuts
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && document.activeElement !== searchInput) {
+    e.preventDefault();
+    searchInput.focus();
+  }
+  if (e.key === 'Escape') {
+    if (document.activeElement === searchInput) {
+      searchInput.value = '';
+      searchQuery = '';
+      searchInput.blur();
+      render();
+    } else if (activeTerm) {
+      activeTerm = null;
+      render();
+    }
+  }
+});
+
+// Footer time clock
+function tick() {
+  const now = new Date();
+  const pad = n => String(n).padStart(2, '0');
+  const t = `${now.getFullYear()}.${pad(now.getMonth()+1)}.${pad(now.getDate())}  ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+  document.getElementById('footerTime').textContent = t;
+}
+tick();
+setInterval(tick, 1000);
+
+render();
+</script>
+</body>
+</html>

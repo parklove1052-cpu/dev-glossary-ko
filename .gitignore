@@ -1,0 +1,19 @@
+# 개인 API 키·시크릿이 들어간 로컬 전용 JS는 절대 git에 안 올라감
+*.local.js
+gemini-key.local.js
+.env
+.env.local
+
+# OS 메타
+.DS_Store
+Thumbs.db
+
+# 에디터 임시 파일
+.vscode/
+.idea/
+*.swp
+*~
+
+# 노드 (혹시 나중에 빌드 도구 추가될 경우 대비)
+node_modules/
+package-lock.json.bak
